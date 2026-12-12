@@ -80,7 +80,7 @@ android {
 
     applicationVariants.configureEach { variant ->
         variant.outputs.configureEach { output ->
-            output.outputFileName = "DX-Vivo-WiFi-Music-Sandbox-v${variant.versionName}.apk"
+            output.outputFileName = "DX-VWSBox-v${variant.versionName}.apk"
         }
     }
 }

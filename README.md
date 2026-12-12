@@ -8,7 +8,7 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-FBBF24?style=for-the-badge)](LICENSE)
 
 - **中英雙語介面 / Bilingual UI**：繁體中文 & English（支援跟隨系統或於設定內即時切換）
-- **下載最新正式版 APK / Download Latest Release APK**：👉 **[Releases 頁面下載](https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox/releases/latest)**
+- **下載最新正式版 APK / Download Latest Release APK**：👉 **[Releases 頁面下載 (`DX-VWSBox-v*.apk`)](https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox/releases/latest)**
 
 ---
 

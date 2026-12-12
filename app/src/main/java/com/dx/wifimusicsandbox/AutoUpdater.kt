@@ -161,7 +161,7 @@ object AutoUpdater {
             val fileResult = withContext(Dispatchers.IO) {
                 runCatching {
                     val dir = File(activity.cacheDir, "updates").apply { mkdirs() }
-                    val outFile = File(dir, "DX-Vivo-WiFi-Music-Sandbox-${rel.versionName}.apk")
+                    val outFile = File(dir, "DX-VWSBox-v${rel.versionName}.apk")
                     val conn = (URL(rel.apkUrl).openConnection() as HttpURLConnection).apply {
                         instanceFollowRedirects = true
                         connectTimeout = 15000
