@@ -205,9 +205,11 @@ public class PackageManagerCompat {
         if (BuildCompat.isPie()) {
             if ((flags & PackageManager.GET_SIGNING_CERTIFICATES) != 0) {
                 if (base == null) {
-                    PackageParser.SigningDetails signingDetails = PackageParser.SigningDetails.UNKNOWN;
-                    BRPackageParserSigningDetails.get(signingDetails)._set_signatures(p.mSigningDetails.signatures);
-                    pi.signingInfo = BRSigningInfo.get()._new(signingDetails);
+                    if (p.mSigningDetails != null && p.mSigningDetails.signatures != null) {
+                        PackageParser.SigningDetails signingDetails = PackageParser.SigningDetails.UNKNOWN;
+                        BRPackageParserSigningDetails.get(signingDetails)._set_signatures(p.mSigningDetails.signatures);
+                        pi.signingInfo = BRSigningInfo.get()._new(signingDetails);
+                    }
                 } else {
                     pi.signingInfo = base.signingInfo;
                 }

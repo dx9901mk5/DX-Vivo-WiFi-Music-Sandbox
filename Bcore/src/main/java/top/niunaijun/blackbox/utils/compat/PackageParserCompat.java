@@ -52,7 +52,28 @@ public class PackageParserCompat {
 
     public static void collectCertificates(PackageParser parser, Package p, int flags) throws Throwable {
         if (BuildCompat.isPie()) {
-            BRPackageParserPie.getWithException().collectCertificates(p, true);
+            try {
+                BRPackageParserPie.getWithException().collectCertificates(p, true);
+                return;
+            } catch (Throwable ignored) {
+                try {
+                    java.lang.reflect.Method m = PackageParser.class.getDeclaredMethod("collectCertificates", Package.class, boolean.class);
+                    m.setAccessible(true);
+                    m.invoke(null, p, true);
+                    return;
+                } catch (Throwable ignored2) {
+                }
+            }
+            // Android 14–16 removed PackageParser.collectCertificates(Package, boolean) in favor of SigningDetails / ArchiveInfo.
+            // Do not throw; PackageManagerCompat already attaches host/archive signingInfo when queried.
+            try {
+                android.content.pm.PackageInfo archiveInfo = top.niunaijun.blackbox.BlackBoxCore.getPackageManager()
+                        .getPackageArchiveInfo(p.baseCodePath, android.content.pm.PackageManager.GET_SIGNATURES);
+                if (archiveInfo != null && archiveInfo.signatures != null) {
+                    p.mSignatures = archiveInfo.signatures;
+                }
+            } catch (Throwable ignored3) {
+            }
         } else if (API_LEVEL >= N) {
             BRPackageParserNougat.getWithException().collectCertificates(p, flags);
         } else if (API_LEVEL >= M) {

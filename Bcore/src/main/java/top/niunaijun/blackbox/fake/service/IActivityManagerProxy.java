@@ -213,23 +213,27 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                 if (auth.equals("settings")
                         || auth.equals("media")
                         || auth.equals("telephony")
-                        || ((String) auth).contains("com.google.android.gms")
-                        || ((String) auth).contains("com.android.vending")
-                        || ((String) auth).contains("com.google.android.gsf")
-                        || auth.equals("com.google.android.gms.chimera")
                         || auth.equals("com.huawei.android.launcher.settings")
                         || auth.equals("com.hihonor.android.launcher.settings")) {
                     content = method.invoke(who, args);
                     ContentProviderDelegate.update(content, (String) auth);
                     return content;
                 } else {
-                    
-
                     ProviderInfo providerInfo = BlackBoxCore.getBPackageManager()
                             .resolveContentProvider(
                                     (String) auth, GET_META_DATA, BActivityThread.getUserId());
                     if (providerInfo == null) {
-                        
+                        // Fallback to outer host provider ONLY if it is NOT installed inside BlackBox
+                        if (((String) auth).contains("com.google.android.gms")
+                                || ((String) auth).contains("com.android.vending")
+                                || ((String) auth).contains("com.google.android.gsf")
+                                || auth.equals("com.google.android.gms.chimera")) {
+                            content = method.invoke(who, args);
+                            if (content != null) {
+                                ContentProviderDelegate.update(content, (String) auth);
+                            }
+                            return content;
+                        }
                         return null;
                     }
 

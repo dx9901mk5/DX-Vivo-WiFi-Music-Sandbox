@@ -54,38 +54,19 @@ public class ContentProviderStub extends ClassInvocationStub implements BContent
         
         
         if ("call".equals(methodName)) {
-            if (args != null) {
-                Class<?> attributionSourceClass = BRAttributionSource.getRealClass();
-                for (Object arg : args) {
-                    if (arg != null
-                            && attributionSourceClass != null
-                            && arg.getClass().getName().equals(attributionSourceClass.getName())) {
-                        ContextCompat.fixAttributionSourceState(
-                                arg,
-                                mAppPkg != null ? mAppPkg : BlackBoxCore.getHostPkg(),
-                                BlackBoxCore.getHostUid());
-                    }
-                }
-            }
-            AttributionSourceUtils.fixAttributionSourceInArgs(args);
+            String targetPkg = (mAppPkg != null && !mAppPkg.isEmpty()) ? mAppPkg : BlackBoxCore.getHostPkg();
+            AttributionSourceUtils.fixAttributionSourceInArgs(args, targetPkg, BlackBoxCore.getHostUid());
             replaceCallingPackageStringsForCall(args);
             maybeLogSamsungAccountCall("before", args, null);
         } else {
-            
+            String targetPkg = (mAppPkg != null && !mAppPkg.isEmpty()) ? mAppPkg : BlackBoxCore.getHostPkg();
             if (args != null && args.length > 0) {
-                for (int i = 0; i < args.length; i++) {
-                    Object arg = args[i];
-                    if (arg instanceof String) {
-                        String strArg = (String) arg;
-                        
-                        if (!isSystemProviderAuthority(strArg)) {
-                            
-                            args[i] = mAppPkg;
-                        }
-                    }
+                // Only rewrite index 0 if it is the legacy String callingPkg argument (pre-Android 12),
+                // NEVER corrupt SQL selection, sortOrder, or column projection String arguments!
+                if (args[0] instanceof String && !isSystemProviderAuthority((String) args[0])) {
+                    args[0] = targetPkg;
                 }
-                
-                AttributionSourceUtils.fixAttributionSourceInArgs(args);
+                AttributionSourceUtils.fixAttributionSourceInArgs(args, targetPkg, BlackBoxCore.getHostUid());
             }
         }
         
@@ -197,11 +178,9 @@ public class ContentProviderStub extends ClassInvocationStub implements BContent
         String message = error.getMessage();
         if (message == null) return false;
         
-        
-        return message.contains("Calling uid") && 
-               message.contains("doesn't match source uid") ||
-               message.contains("uid") && 
-               message.contains("permission") ||
+        return (message.contains("Calling uid") && message.contains("doesn't match source uid")) ||
+               message.contains("does not belong to") ||
+               (message.contains("uid") && message.contains("permission")) ||
                message.contains("SecurityException") ||
                message.contains("UID mismatch");
     }

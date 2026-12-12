@@ -47,6 +47,18 @@ public class ContentProviderDelegate {
         if ("settings".equals(auth)) {
             return BlackBoxCore.getHostPkg();
         }
+        if (auth != null) {
+            try {
+                // If this provider is NOT virtualized inside BlackBox, it lives on the outer Android 16 host!
+                // Any call from our sandbox process arrives with host UID (com.xs.fm.lite), so its
+                // AttributionSource MUST declare BlackBoxCore.getHostPkg() or Android 16 throws:
+                // SecurityException: Package <virtualPkg> does not belong to <hostUid>!
+                if (BlackBoxCore.getBPackageManager().resolveContentProvider(auth, 0, BActivityThread.getUserId()) == null) {
+                    return BlackBoxCore.getHostPkg();
+                }
+            } catch (Throwable ignored) {
+            }
+        }
         return resolveCallerPackage();
     }
 

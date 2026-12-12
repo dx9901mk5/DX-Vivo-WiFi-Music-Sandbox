@@ -73,7 +73,6 @@ public class GmsCore {
 
         InstallResult installResult = installPackages(googleApps, userId);
         if (!installResult.success) {
-            uninstallGApps(userId);
             return installResult;
         }
         return installResult;
