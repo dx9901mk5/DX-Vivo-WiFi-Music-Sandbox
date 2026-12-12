@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DXMusicSandbox" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#38BDF8</item>
+        <item name="colorPrimaryVariant">#0284C7</item>
+        <item name="colorOnPrimary">#08101D</item>
+        <item name="colorSecondary">#FBBF24</item>
+        <item name="colorOnSecondary">#08101D</item>
+        <item name="android:statusBarColor">#0B111E</item>
+        <item name="android:navigationBarColor">#0B111E</item>
+        <item name="android:windowBackground">#0B111E</item>
+    </style>
+</resources>

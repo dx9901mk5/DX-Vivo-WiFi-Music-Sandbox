@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi Music Sandbox</string>
+    <string name="subtitle_host_pkg">vivo xPlay Wi-Fi Audio Container (com.xs.fm.lite)</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">Guide</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_import_app">+ Import Music App from System</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">Wi-Fi Audio &amp; SRC Live Monitor</string>
+    <string name="monitor_refresh">Refresh</string>
+    <string name="monitor_shizuku_enable">Shizuku HAL Precision</string>
+    <string name="monitor_shizuku_active">HAL Precision ON</string>
+    <string name="label_wifi_status">Wi-Fi Channel</string>
+    <string name="label_source_rate">Source Audio</string>
+    <string name="label_output_rate">Output Audio</string>
+    <string name="label_src_status">SRC Bypass</string>
+
+    <string name="wifi_active_p2p">Active (5GHz Wi-Fi Direct / xPlay)</string>
+    <string name="wifi_active_route">Active (Wi-Fi Audio Whitelist ON)</string>
+    <string name="wifi_standby">Standby / Bluetooth (Play inside sandbox to trigger)</string>
+    <string name="wifi_switch_off">Disabled (Turn on Wi-Fi Audio in vivo Earbuds Settings)</string>
+
+    <string name="audio_idle">Idle (Waiting for sandbox playback)</string>
+    <string name="src_bypassed">Bypassed (Native Sample Rate Aligned)</string>
+    <string name="src_bypassed_spatial">Bypassed 48kHz SRC (Native Hz · Spatializer ON)</string>
+    <string name="src_resampled">Resampled (%1$s → %2$s)</string>
+    <string name="src_waiting">Waiting for playback</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">Quick Usage &amp; Sandbox Notes</string>
+    <string name="guide_body">1. Import &amp; Play: Tap \"+ Import Music App\" to copy an installed music app into this sandbox, then launch it to route audio through vivo 5GHz Wi-Fi Audio.\n\n2. Separate Google / Account Login: The sandbox has isolated storage. You must sign into your music app (and Google account via Sandbox Google Services in Settings, or GmsCore) separately inside the sandbox.\n\n3. Updating Music Apps: When you update a music app on your phone, open this sandbox and tap \"Sync Update\" on that app to upgrade it while keeping your login &amp; data.\n\n4. Desktop Shortcut (V): Tap \"Shortcut (V)\" on any app to add a direct home-screen shortcut named \"AppName(V)\" with a bottom-right \"V\" badge (allow Desktop Shortcut permission on vivo).\n\n5. Wi-Fi Tips: Wear both earbuds on a supported China-ROM vivo/iQOO phone. Home 5GHz Wi-Fi works best on Ch 149–165 (or 2.4GHz). Pause 3s or skip track if switching from Bluetooth.</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">Sandboxed Music Apps (%1$d)</string>
+    <string name="empty_sandbox_hint">No music apps imported yet.\nTap \"+ Import Music App from System\" below to copy YT Music, KKBOX, Spotify, Tidal, etc. into the Wi-Fi Audio sandbox.</string>
+    <string name="btn_play">Launch</string>
+    <string name="btn_shortcut_v">Shortcut (V)</string>
+    <string name="btn_more">More</string>
+    <string name="badge_update_available">Update Available (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">Sync Update from System App</string>
+    <string name="menu_stop_app">Force Stop</string>
+    <string name="menu_clear_data">Clear Sandbox Data</string>
+    <string name="menu_remove_app">Remove from Sandbox</string>
+
+    <string name="shortcut_dialog_title">Create Desktop Shortcut (V)</string>
+    <string name="shortcut_dialog_hint">Shortcut Name</string>
+    <string name="shortcut_dialog_desc">Adds a direct launcher shortcut with a bottom-right \"V\" badge on the original icon. Please allow \"Desktop Shortcut\" permission in vivo Settings if it does not appear.</string>
+    <string name="shortcut_created_toast">Shortcut \"%1$s\" requested! Check your home screen.</string>
+    <string name="shortcut_not_supported">Launcher does not support pinned shortcuts.</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">Import Installed App into Sandbox</string>
+    <string name="picker_search_hint">Search app name or package...</string>
+    <string name="picker_show_system">Show system apps</string>
+    <string name="picker_tag_imported">Imported (Tap to Sync Update)</string>
+    <string name="picker_importing">Copying \"%1$s\" into sandbox...</string>
+    <string name="picker_import_ok">\"%1$s\" imported / updated!</string>
+    <string name="picker_import_fail">Import failed: %1$s</string>
+    <string name="launching_app">Launching %1$s...</string>
+    <string name="launch_failed">Failed to launch %1$s</string>
+    <string name="clear_confirm_msg">Clear all login and cached data for \"%1$s\" inside the sandbox?</string>
+    <string name="remove_confirm_msg">Remove \"%1$s\" from the sandbox?</string>
+    <string name="action_done">Done</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_open_settings">App Permissions</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">Settings &amp; About</string>
+    <string name="pref_language">Language / 語言</string>
+    <string name="lang_system">System Default</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">Sandbox Google Services (GMS)</string>
+    <string name="pref_gms_desc">Enable Google Play Services inside the sandbox so apps requiring Google sign-in can log in separately.</string>
+    <string name="gms_installing">Configuring Sandbox Google Services...</string>
+    <string name="gms_enabled_toast">Sandbox Google Services enabled</string>
+    <string name="gms_disabled_toast">Sandbox Google Services disabled</string>
+
+    <string name="pref_auto_update_switch">Auto-check updates on startup</string>
+    <string name="pref_check_update_now">Check for Updates Now (GitHub)</string>
+    <string name="update_checking">Checking GitHub Releases...</string>
+    <string name="update_latest_toast">You are on the latest version (v%1$s).</string>
+    <string name="update_found_title">New Version Available: %1$s</string>
+    <string name="update_btn_download">Download &amp; Install</string>
+    <string name="update_downloading">Downloading update (%1$d%%)...</string>
+    <string name="update_error">Update check failed: %1$s</string>
+
+    <string name="about_title">About Developer / 關於我</string>
+    <string name="about_body">Developer: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\nProject: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nContact: dx9901mk5@gmail.com\n\nIndependently crafted by DX Ecosystem for audiophiles using vivo TWS 5 Pro &amp; OriginOS Wi-Fi Audio (xPlay). Fixed release signature enabled for seamless OTA updates. Virtualization core powered by open-source BlackBox Bcore (Apache-2.0).</string>
+    <string name="btn_open_github">Open GitHub</string>
+</resources>
