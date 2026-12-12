@@ -16,7 +16,7 @@
 
 ### ✨ 功能亮點
 1. **免 Root 萬用音樂白名單沙盒**：
-   - 宿主採用 vivo 系統內建黃金音訊白名單包名（`com.xs.fm.lite`，具備「忽略 MV 播放狀態、只要播放即走 Wi-Fi 音訊」特性）。
+   - 宿主採用 vivo 系統內建黃金音訊白名單包名（偽裝成 **`com.xs.fm.lite`：番茄暢聽音樂版／汽水音樂極速版**，具備「忽略 MV 播放狀態、只要播放即走 Wi-Fi 音訊」最高特權；**⚠ 請勿透過 vivo 應用商店安裝或更新「番茄暢聽音樂版／汽水音樂極速版」，以免包名衝突**）。
    - 直接從手機已安裝的系統 App 清單（或本機 `.apk` 檔）一鍵將 **YouTube Music、KKBOX、Spotify、Tidal、Qobuz** 等音樂 App 複製拉入沙盒播放，音訊原汁原味經系統 `AudioTrack / AAudio` 直通 5GHz Wi-Fi Direct（96kHz / 24-bit），無二次錄音重編碼損耗。
 2. **頂部即時監測面板（Wi-Fi ‧ 外部非沙盒播放偵測 ‧ 碼率 ‧ SRC）**：
    - 即時檢查 **Wi-Fi 音訊通道是否運行成功**（5GHz Wi-Fi Direct / `wlan_audio_status`）。
@@ -54,7 +54,7 @@
 
 ### ✨ Key Features
 1. **No-Root Universal Wi-Fi Audio Sandbox**:
-   - Built with vivo's golden Wi-Fi Audio whitelist package ID (`com.xs.fm.lite`, which bypasses MV playback-state checks so audio always routes over Wi-Fi).
+   - Built with vivo's golden Wi-Fi Audio whitelist package ID (disguised as **`com.xs.fm.lite`: Fanqie Music Lite / Soda Music Lite — 番茄暢聽音樂版／汽水音樂極速版**, which bypasses MV playback-state checks so audio always routes over Wi-Fi; **⚠ Do NOT install or update Fanqie/Soda Music Lite from the vivo App Store to avoid package conflicts**).
    - Copy any installed music app (**YouTube Music, KKBOX, Spotify, Tidal, Qobuz**, etc.) directly from your phone's app list (or local `.apk`) into the sandbox. Native PCM streams pass straight through `AudioTrack / AAudio` to vivo 5GHz Wi-Fi Direct (up to 96kHz / 24-bit) with zero re-encoding loss.
 2. **Top Live Monitor (Wi-Fi · Non-Sandbox Playback Alert · Bitrate · SRC Bypass)**:
    - Real-time check for **5GHz Wi-Fi Audio active state** (`wlan_audio_status` & P2P link).

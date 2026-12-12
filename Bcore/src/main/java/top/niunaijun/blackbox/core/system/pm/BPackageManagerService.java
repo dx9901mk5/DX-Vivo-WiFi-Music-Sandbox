@@ -863,7 +863,13 @@ public class BPackageManagerService extends IBPackageManagerService.Stub impleme
             return true;
         }
         // Fallback: some document providers strip/rename extensions. Detect by zip content.
+        // CRITICAL: A normal Android APK (like com.google.android.gms/base.apk!) ALWAYS contains
+        // a root "AndroidManifest.xml" AND may embed internal module .apk files under assets/chimera-modules/!
+        // If root "AndroidManifest.xml" exists, it is a valid standalone APK, NEVER an .apks split archive!
         try (ZipFile zipFile = new ZipFile(file)) {
+            if (zipFile.getEntry("AndroidManifest.xml") != null) {
+                return false;
+            }
             Enumeration<? extends ZipEntry> entries = zipFile.entries();
             int apkCount = 0;
             while (entries.hasMoreElements()) {

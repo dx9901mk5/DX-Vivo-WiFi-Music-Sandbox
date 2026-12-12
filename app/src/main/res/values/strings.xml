@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DX Wi-Fi Music Sandbox</string>
-    <string name="subtitle_host_pkg">vivo xPlay Wi-Fi Audio Container (com.xs.fm.lite)</string>
+    <string name="subtitle_host_pkg">Disguised as Fanqie/Soda Music Lite (Do NOT install it from vivo App Store)</string>
 
     <!-- Top Actions -->
     <string name="btn_guide">Guide</string>
@@ -45,7 +45,7 @@
 
     <!-- Quick Guide -->
     <string name="guide_title">Quick Usage &amp; Sandbox Notes</string>
-    <string name="guide_body">1. Import &amp; Play: Tap \"+ Import Music App\" to copy an installed music app into this sandbox, then launch it to route audio through vivo 5GHz Wi-Fi Audio.\n\n2. Separate Google Account Login: The sandbox has isolated storage. Tap \"Google Account Sign-In\" in the System &amp; GMS section (or Settings) to log into Google inside the sandbox. (For YouTube Music, importing a ReVanced/GmsCore-patched APK is also supported and bridges cleanly).\n\n3. Non-Sandbox Playback Alert: The top monitor automatically detects if an outer non-sandbox music app is currently playing and offers a 1-tap switch into the sandbox.\n\n4. Updating Music Apps: When you update a music app on your phone, open this sandbox and tap \"Sync Update\" on that app to upgrade it while keeping your login &amp; data.\n\n5. Desktop Shortcut (V): Tap \"Shortcut (V)\" on any app to add a direct home-screen shortcut named \"AppName(V)\" with a bottom-right \"V\" badge (allow Desktop Shortcut permission on vivo).\n\n6. Wi-Fi Tips: Wear both earbuds on a supported China-ROM vivo/iQOO phone. Home 5GHz Wi-Fi works best on Ch 149–165 (or 2.4GHz).</string>
+    <string name="guide_body">⚠ Important Disguise Notice: This sandbox disguises its package ID as \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\" to unlock vivo\'s highest Wi-Fi Audio whitelist privilege. Do NOT install or update that app from the vivo App Store, or it will conflict with this sandbox!\n\n1. Import &amp; Play: Tap \"+ Import Music App\" to copy an installed music app into this sandbox, then launch it to route audio through vivo 5GHz Wi-Fi Audio.\n\n2. Separate Google Account Login: The sandbox has isolated storage. Tap \"Google Account Sign-In\" in the System &amp; GMS section (or Settings) to log into Google inside the sandbox.\n\n3. Non-Sandbox Playback Alert: The top monitor automatically detects if an outer non-sandbox music app is currently playing.\n\n4. Updating Music Apps: When you update a music app on your phone, open this sandbox and tap \"Sync Update\" on that app to upgrade it while keeping your login &amp; data.\n\n5. Desktop Shortcut (V): Tap \"Shortcut (V)\" on any app to add a direct home-screen shortcut named \"AppName(V)\" with a bottom-right \"V\" badge (allow Desktop Shortcut permission on vivo).\n\n6. Wi-Fi Tips: Wear both earbuds on a supported China-ROM vivo/iQOO phone. Home 5GHz Wi-Fi works best on Ch 149–165 (or 2.4GHz).</string>
 
     <!-- App List -->
     <string name="section_sandbox_apps">Sandboxed Music Apps (%1$d)</string>

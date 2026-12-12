@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DX Wi-Fi 音樂沙盒</string>
-    <string name="subtitle_host_pkg">vivo xPlay Wi-Fi 音訊萬用容器 (com.xs.fm.lite)</string>
+    <string name="subtitle_host_pkg">偽裝為：番茄暢聽音樂版／汽水極速版 (請勿於 vivo 商店安裝或更新此包名)</string>
 
     <!-- Top Actions -->
     <string name="btn_guide">用法說明</string>
@@ -45,7 +45,7 @@
 
     <!-- Quick Guide -->
     <string name="guide_title">簡要用法與沙盒說明</string>
-    <string name="guide_body">1. 拉入與播放：點下方「＋從系統清單拉入音樂 App」將手機已安裝的音樂 App 複製進沙盒，直接啟動播放即可觸發 vivo 5GHz Wi-Fi 無損音訊。\n\n2. 沙盒獨立登入（Google 帳號）：沙盒為獨立隔離空間，不會共用外層登入狀態；請點擊下方「系統與 Google 基礎組件」區塊（或設定內）的「🔑 登入沙盒 Google 帳號」完成登入。（若為 YouTube Music，亦支援直接匯入 ReVanced / GmsCore 版 APK 搭配外層 microG 登入）。\n\n3. 非沙盒外部播放偵測：頂部監測面板會自動偵測當下是否誤用「外層非沙盒音樂 App」播放，並提供一鍵切換至沙盒內播放。\n\n4. 更新音樂 App：當外層音樂 App 在商店更新後，打開沙盒點該 App 選單的「同步更新」即可覆蓋升級並保留登入資料。\n\n5. 桌面捷徑 (V)：點「捷徑 (V)」可在桌面建立右下角帶「V」字標記、名稱自動改為「App名稱(V)」的直達捷徑（vivo 首次需允許「桌面捷徑」權限）。\n\n6. Wi-Fi 觸發提醒：需陸版 vivo/iQOO 支援機型並雙耳配戴；家用 5GHz Wi-Fi 建議 149~165 頻道（或連 2.4GHz），若從藍牙切換過來，暫停 3 秒或切下一首即生效。</string>
+    <string name="guide_body">⚠ 重要提醒（白名單偽裝）：本沙盒底層偽裝成「番茄暢聽音樂版／汽水音樂極速版 (com.xs.fm.lite)」以取得 vivo 最高等級 Wi-Fi 音訊白名單（忽略 MV 狀態）。請勿在 vivo 應用商店安裝或更新「番茄暢聽音樂版／汽水音樂極速版」，以免包名與簽章衝突！\n\n1. 拉入與播放：點下方「＋從系統清單拉入音樂 App」將手機已安裝的音樂 App 複製進沙盒，直接啟動播放即可觸發 vivo 5GHz Wi-Fi 無損音訊。\n\n2. 沙盒獨立登入（Google 帳號）：沙盒為獨立隔離空間，不會共用外層登入狀態；請點擊下方「系統與 Google 基礎組件」區塊（或設定內）的「🔑 登入／管理沙盒 Google 帳號」完成登入。\n\n3. 非沙盒外部播放偵測：頂部監測面板會自動偵測當下是否誤用「外層非沙盒音樂 App」播放，並提供提醒與切換。\n\n4. 更新音樂 App：當外層音樂 App 在商店更新後，打開沙盒點該 App 選單的「同步更新」即可覆蓋升級並保留登入資料。\n\n5. 桌面捷徑 (V)：點「捷徑 (V)」可在桌面建立右下角帶「V」字標記、名稱自動改為「App名稱(V)」的直達捷徑（vivo 首次需允許「桌面捷徑」權限）。\n\n6. Wi-Fi 觸發提醒：需陸版 vivo/iQOO 支援機型並雙耳配戴；家用 5GHz Wi-Fi 建議 149~165 頻道（或連 2.4GHz），若從藍牙切換過來，暫停 3 秒或切下一首即生效。</string>
 
     <!-- App List -->
     <string name="section_sandbox_apps">沙盒內音樂 App (%1$d)</string>

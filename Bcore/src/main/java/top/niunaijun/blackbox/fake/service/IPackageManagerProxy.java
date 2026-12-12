@@ -549,7 +549,7 @@ public class IPackageManagerProxy extends BinderInvocationStub {
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             int flags = MethodParameterUtils.toInt(args[0]);
             List<ApplicationInfo> installedApplications = BlackBoxCore.getBPackageManager().getInstalledApplications(flags, BlackBoxCore.getUserId());
-            return ParceledListSliceCompat.create(installedApplications);
+            return ParceledListSliceCompat.create(installedApplications, method);
         }
     }
 
@@ -560,7 +560,7 @@ public class IPackageManagerProxy extends BinderInvocationStub {
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             int flags = MethodParameterUtils.toInt(args[0]);
             List<PackageInfo> installedPackages = BlackBoxCore.getBPackageManager().getInstalledPackages(flags, BlackBoxCore.getUserId());
-            return ParceledListSliceCompat.create(installedPackages);
+            return ParceledListSliceCompat.create(installedPackages, method);
         }
     }
 
@@ -597,7 +597,7 @@ public class IPackageManagerProxy extends BinderInvocationStub {
             int flags = MethodParameterUtils.toInt(args[2]);
             List<ProviderInfo> providers = BlackBoxCore.getBPackageManager().
                     queryContentProviders(BlackBoxCore.getAppProcessName(), BlackBoxCore.getBUid(), flags, BlackBoxCore.getUserId());
-            return ParceledListSliceCompat.create(providers);
+            return ParceledListSliceCompat.create(providers, method);
         }
     }
 
@@ -618,7 +618,7 @@ public class IPackageManagerProxy extends BinderInvocationStub {
                     resolves = filterOutSamsungAccountActivities(resolves);
                 }
                 if (BuildCompat.isN()) {
-                    return ParceledListSliceCompat.create(resolves);
+                    return ParceledListSliceCompat.create(resolves, method);
                 }
                 return resolves;
             }
@@ -645,7 +645,7 @@ public class IPackageManagerProxy extends BinderInvocationStub {
                 return hostOut;
             }
             if (BuildCompat.isN()) {
-                return ParceledListSliceCompat.create(hostList);
+                return ParceledListSliceCompat.create(hostList, method);
             }
             return hostList;
         }
@@ -663,7 +663,7 @@ public class IPackageManagerProxy extends BinderInvocationStub {
 
             
             if (BuildCompat.isN()) {
-                return ParceledListSliceCompat.create(resolves);
+                return ParceledListSliceCompat.create(resolves, method);
             }
 
             
@@ -736,7 +736,7 @@ public class IPackageManagerProxy extends BinderInvocationStub {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             
-            return ParceledListSliceCompat.create(new ArrayList<>());
+            return ParceledListSliceCompat.create(new ArrayList<>(), method);
         }
     }
 
