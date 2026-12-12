@@ -331,7 +331,7 @@ class MainActivity : AppCompatActivity() {
             setOnClickListener {
                 val snap = lastSnapshot ?: return@setOnClickListener
                 if (snap.playbackOrigin == PlaybackOrigin.EXTERNAL && !snap.canIdentifyExternalName) {
-                    openNotificationListenerSettings()
+                    requestShizukuIfAvailable()
                 }
             }
         }
@@ -585,6 +585,7 @@ class MainActivity : AppCompatActivity() {
                 tvExternalWarnTitle.text = getString(R.string.external_warn_title, dispName)
 
                 if (snap.activePkg.isNotBlank()) {
+                    btnExternalAction.visibility = View.VISIBLE
                     if (snap.externalInstalledInSandbox) {
                         btnExternalAction.text = "▶ ${getString(R.string.external_btn_switch_sandbox)} ($dispName)"
                         btnExternalAction.setOnClickListener {
@@ -597,13 +598,14 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 } else {
-                    btnExternalAction.text = getString(R.string.external_btn_grant_detect)
-                    btnExternalAction.setOnClickListener {
-                        if (AudioMonitor.isShizukuAvailable() && !AudioMonitor.isShizukuGranted()) {
+                    if (AudioMonitor.isShizukuAvailable() && !AudioMonitor.isShizukuGranted()) {
+                        btnExternalAction.visibility = View.VISIBLE
+                        btnExternalAction.text = getString(R.string.monitor_shizuku_enable)
+                        btnExternalAction.setOnClickListener {
                             requestShizukuIfAvailable()
-                        } else {
-                            openNotificationListenerSettings()
                         }
+                    } else {
+                        btnExternalAction.visibility = View.GONE
                     }
                 }
             } else {
@@ -1528,23 +1530,6 @@ class MainActivity : AppCompatActivity() {
                 ).show()
             }
         }
-
-        // 3. Exact Non-Sandbox Player Name Detection Permission
-        val notifGranted = AudioMonitor.isNotificationListenerEnabled(this)
-        container.addView(TextView(this).apply {
-            text = getString(R.string.pref_notif_detect)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-            typeface = Typeface.DEFAULT_BOLD
-            setPadding(0, dp(4), 0, dp(2))
-            setOnClickListener { openNotificationListenerSettings() }
-        })
-        container.addView(TextView(this).apply {
-            text = getString(if (notifGranted) R.string.pref_notif_detect_on else R.string.pref_notif_detect_off)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-            setTextColor(if (notifGranted) Color.parseColor("#34D399") else Color.parseColor("#FBBF24"))
-            setPadding(0, 0, 0, dp(14))
-            setOnClickListener { openNotificationListenerSettings() }
-        })
 
         // 4. Auto-Update Switch & Check Now Button
         val swAutoUpdate = Switch(this).apply {

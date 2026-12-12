@@ -28,7 +28,7 @@
     <string name="origin_idle">No active music playback</string>
     <string name="origin_sandbox">In-Sandbox: %1$s (Wi-Fi Audio Whitelisted)</string>
     <string name="origin_external_named">Non-Sandbox App: %1$s (Outer system playback)</string>
-    <string name="origin_external_unnamed">Non-Sandbox App Playing (Tap to allow app name detection)</string>
+    <string name="origin_external_unnamed">Non-Sandbox App Playing (Enable Shizuku to show app name)</string>
     <string name="external_warn_title">⚠ Non-Sandbox Music Playback Detected: %1$s</string>
     <string name="external_warn_unnamed">External App</string>
     <string name="external_warn_desc">You are currently playing music from the outer system app instead of the sandbox, so non-whitelisted apps cannot trigger vivo 5GHz Wi-Fi Audio.</string>

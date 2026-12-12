@@ -28,7 +28,7 @@
     <string name="origin_idle">目前無音樂播放</string>
     <string name="origin_sandbox">沙盒內播放：%1$s (已套用 Wi-Fi 白名單)</string>
     <string name="origin_external_named">非沙盒外部播放：%1$s (外層系統直播)</string>
-    <string name="origin_external_unnamed">偵測到非沙盒外部音訊播放中 (點擊授權顯示 App 名稱)</string>
+    <string name="origin_external_unnamed">偵測到非沙盒外部音訊播放中 (啟用 Shizuku 可顯示名稱)</string>
     <string name="external_warn_title">⚠ 偵測到正在播放「非沙盒」音樂：%1$s</string>
     <string name="external_warn_unnamed">外部音樂 App</string>
     <string name="external_warn_desc">目前是由手機外層直接播放，非官方白名單 App 在外層播放不會走 vivo 5GHz Wi-Fi 無損通道，請改由沙盒內啟動播放。</string>

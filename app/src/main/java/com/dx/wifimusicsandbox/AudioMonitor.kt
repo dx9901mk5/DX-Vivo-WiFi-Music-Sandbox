@@ -60,14 +60,8 @@ object AudioMonitor {
         }
     }
 
-    fun isNotificationListenerEnabled(context: Context): Boolean {
-        return try {
-            val flat = Settings.Secure.getString(context.contentResolver, "enabled_notification_listeners") ?: ""
-            val cn = ComponentName(context, ExternalMediaSessionListener::class.java).flattenToString()
-            flat.contains(cn)
-        } catch (_: Throwable) {
-            false
-        }
+    fun isNotificationListenerEnabled(@Suppress("UNUSED_PARAMETER") context: Context): Boolean {
+        return false
     }
 
     fun captureSnapshot(context: Context): AudioStatusSnapshot {
@@ -311,21 +305,8 @@ object AudioMonitor {
         return uids
     }
 
-    private fun queryActiveExternalMediaSessionPkg(context: Context): String? {
-        return try {
-            val msm = context.getSystemService(Context.MEDIA_SESSION_SERVICE) as? MediaSessionManager ?: return null
-            val cn = ComponentName(context, ExternalMediaSessionListener::class.java)
-            val controllers = msm.getActiveSessions(cn)
-            // Note: Sandboxed apps inside BlackBox have their MediaSession package rewritten to host (com.xs.fm.lite)!
-            // So any controller whose packageName != context.packageName and state == STATE_PLAYING is 100% an outer non-sandbox app!
-            controllers.firstOrNull { ctrl ->
-                val state = ctrl.playbackState?.state
-                ctrl.packageName != context.packageName &&
-                    (state == PlaybackState.STATE_PLAYING || state == PlaybackState.STATE_BUFFERING)
-            }?.packageName
-        } catch (_: Throwable) {
-            null
-        }
+    private fun queryActiveExternalMediaSessionPkg(@Suppress("UNUSED_PARAMETER") context: Context): String? {
+        return null
     }
 
     private fun resolvePkgForUid(context: Context, uid: Int): String? {
