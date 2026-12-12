@@ -43,6 +43,11 @@ public class AppSystemEnv {
         sSystemPackages.add("com.coloros.safecenter");
 
         
+        // Allow microG / ReVanced GMS provider bridging if user imports a ReVanced-patched music app
+        sSystemPackages.add("app.revanced.android.gms");
+        sSystemPackages.add("com.mgoogle.android.gms");
+        sSystemPackages.add("org.microg.gms");
+
         sSuPackages.add("com.noshufou.android.su");
         sSuPackages.add("com.noshufou.android.su.elite");
         sSuPackages.add("eu.chainfire.supersu");

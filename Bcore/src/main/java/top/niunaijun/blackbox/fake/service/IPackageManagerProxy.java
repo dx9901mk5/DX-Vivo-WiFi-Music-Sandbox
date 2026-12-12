@@ -343,10 +343,18 @@ public class IPackageManagerProxy extends BinderInvocationStub {
             
             
             if ("com.android.vending".equals(packageName)) {
+                PackageInfo vPkg = BlackBoxCore.getBPackageManager().getPackageInfo(packageName, flags, BlackBoxCore.getUserId());
+                if (vPkg != null) {
+                    if (shouldAttachSigningInfo(flags)) {
+                        PackageInfo real = tryGetRealHostPackageInfo(who, method, args);
+                        if (real != null) {
+                            attachSigningInfo(vPkg, real);
+                        }
+                    }
+                    return vPkg;
+                }
                 PackageInfo fake = createFakeGooglePlayServicesPackageInfo();
-                // Privacy-first (OG): by default keep Play Store fully fake.
-                // If needed for compatibility, allow an explicit opt-in fallback.
-                if (shouldAttachSigningInfo(flags) && isHostSigningFallbackEnabled()) {
+                if (shouldAttachSigningInfo(flags)) {
                     PackageInfo real = tryGetRealHostPackageInfo(who, method, args);
                     if (real != null) {
                         attachSigningInfo(fake, real);
@@ -357,6 +365,12 @@ public class IPackageManagerProxy extends BinderInvocationStub {
             
             PackageInfo packageInfo = BlackBoxCore.getBPackageManager().getPackageInfo(packageName, flags, BlackBoxCore.getUserId());
             if (packageInfo != null) {
+                if (shouldAttachSigningInfo(flags) && (packageName.startsWith("com.google.android.") || "com.android.vending".equals(packageName))) {
+                    PackageInfo real = tryGetRealHostPackageInfo(who, method, args);
+                    if (real != null) {
+                        attachSigningInfo(packageInfo, real);
+                    }
+                }
                 
                 if (packageInfo.requestedPermissions != null && packageInfo.requestedPermissionsFlags != null) {
                     for (int i = 0; i < packageInfo.requestedPermissions.length; i++) {

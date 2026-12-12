@@ -59,34 +59,15 @@ public class GoogleAccountManagerProxy extends ClassInvocationStub {
     public static class GetAccounts extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            boolean gmsEnabled = isGmsEnabledForCurrentUser();
             try {
-                Slog.d(TAG, "GoogleAccountManager: Handling getAccounts call");
-                
-                
                 Object result = method.invoke(who, args);
-                if (result != null && result instanceof Account[]) {
-                    Account[] accounts = (Account[]) result;
-                    if (accounts.length > 0) {
-                        Slog.d(TAG, "GoogleAccountManager: Found " + accounts.length + " real accounts");
-                        return result;
-                    }
+                if (result instanceof Account[]) {
+                    return result;
                 }
-                
-                
-                if (!gmsEnabled) {
-                    return new Account[0];
-                }
-                Slog.d(TAG, "GoogleAccountManager: No real accounts found, returning mock account");
-                return createMockGoogleAccounts();
-                
             } catch (Exception e) {
-                if (!gmsEnabled) {
-                    return new Account[0];
-                }
-                Slog.w(TAG, "GoogleAccountManager: GetAccounts error, returning mock accounts", e);
-                return createMockGoogleAccounts();
+                Slog.w(TAG, "GoogleAccountManager: GetAccounts error", e);
             }
+            return new Account[0];
         }
     }
 
@@ -94,31 +75,15 @@ public class GoogleAccountManagerProxy extends ClassInvocationStub {
     public static class GetAccountsByType extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
-            boolean gmsEnabled = isGmsEnabledForCurrentUser();
             try {
-                Slog.d(TAG, "GoogleAccountManager: Handling getAccountsByType call");
-                
-                if (args != null && args.length > 0) {
-                    String accountType = (String) args[0];
-                    Slog.d(TAG, "GoogleAccountManager: Requesting accounts of type: " + accountType);
-                    
-                    
-                    if ("com.google".equals(accountType) && gmsEnabled) {
-                        Slog.d(TAG, "GoogleAccountManager: Returning mock Google accounts");
-                        return createMockGoogleAccounts();
-                    }
+                Object result = method.invoke(who, args);
+                if (result instanceof Account[]) {
+                    return result;
                 }
-                
-                
-                return method.invoke(who, args);
-                
             } catch (Exception e) {
-                if (!gmsEnabled) {
-                    return new Account[0];
-                }
-                Slog.w(TAG, "GoogleAccountManager: GetAccountsByType error, returning mock accounts", e);
-                return createMockGoogleAccounts();
+                Slog.w(TAG, "GoogleAccountManager: GetAccountsByType error", e);
             }
+            return new Account[0];
         }
     }
 

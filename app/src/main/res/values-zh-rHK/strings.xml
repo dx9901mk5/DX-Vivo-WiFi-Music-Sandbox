@@ -14,6 +14,7 @@
     <string name="monitor_shizuku_enable">Shizuku 精準硬體檢測</string>
     <string name="monitor_shizuku_active">HAL 精準檢測中</string>
     <string name="label_wifi_status">Wi-Fi 運行狀態</string>
+    <string name="label_playing_app">當下播放來源</string>
     <string name="label_source_rate">來源音樂碼率</string>
     <string name="label_output_rate">輸出音樂碼率</string>
     <string name="label_src_status">是否繞過 SRC</string>
@@ -23,7 +24,20 @@
     <string name="wifi_standby">待機 / 藍牙模式 (由沙盒播放音樂後自動切換)</string>
     <string name="wifi_switch_off">未開啟 (請先在 vivo 耳機設定開啟 Wi-Fi 音訊)</string>
 
-    <string name="audio_idle">未播放 (等待沙盒內音樂播放)</string>
+    <!-- Active Playback Origin Detection (Sandbox vs Non-Sandbox) -->
+    <string name="origin_idle">目前無音樂播放</string>
+    <string name="origin_sandbox">沙盒內播放：%1$s (已套用 Wi-Fi 白名單)</string>
+    <string name="origin_external_named">非沙盒外部播放：%1$s (外層系統直播)</string>
+    <string name="origin_external_unnamed">偵測到非沙盒外部音訊播放中 (點擊授權顯示 App 名稱)</string>
+    <string name="external_warn_title">⚠ 偵測到正在播放「非沙盒」音樂：%1$s</string>
+    <string name="external_warn_unnamed">外部音樂 App</string>
+    <string name="external_warn_desc">目前是由手機外層直接播放，非官方白名單 App 在外層播放不會走 vivo 5GHz Wi-Fi 無損通道，請改由沙盒內啟動播放。</string>
+    <string name="external_btn_switch_sandbox">切換至沙盒版播放</string>
+    <string name="external_btn_import_now">立即拉入沙盒</string>
+    <string name="external_btn_grant_detect">授權顯示外部 App 名稱</string>
+
+    <string name="audio_idle">未播放 (等待音樂播放)</string>
+    <string name="audio_external_unknown_rate">外部音訊播放中 (開啟 Shizuku 可讀取精準取樣率)</string>
     <string name="src_bypassed">已繞過強制 SRC (原生取樣率對齊直出)</string>
     <string name="src_bypassed_spatial">已繞過 48kHz SRC (原生取樣率 ‧ Spatializer 混音開)</string>
     <string name="src_resampled">經過 SRC 重採樣 (%1$s → %2$s)</string>
@@ -31,16 +45,30 @@
 
     <!-- Quick Guide -->
     <string name="guide_title">簡要用法與沙盒說明</string>
-    <string name="guide_body">1. 拉入與播放：點下方「＋從系統清單拉入音樂 App」將手機已安裝的音樂 App 複製進沙盒，直接啟動播放即可觸發 vivo 5GHz Wi-Fi 無損音訊。\n\n2. 沙盒獨立登入（Google 帳號）：沙盒為獨立隔離空間，不會共用外層登入狀態；請在「設定」開啟「沙盒 Google 基礎服務」並在沙盒內的音樂 App 另行登入帳號。\n\n3. 更新音樂 App：當外層音樂 App 在商店更新後，打開沙盒點該 App 選單的「同步更新」即可覆蓋升級並保留登入資料。\n\n4. 桌面捷徑 (V)：點「捷徑 (V)」可在桌面建立右下角帶「V」字標記、名稱自動改為「App名稱(V)」的直達捷徑（vivo 首次需允許「桌面捷徑」權限）。\n\n5. Wi-Fi 觸發提醒：需陸版 vivo/iQOO 支援機型並雙耳配戴；家用 5GHz Wi-Fi 建議 149~165 頻道（或連 2.4GHz），若從藍牙切換過來，暫停 3 秒或切下一首即生效。</string>
+    <string name="guide_body">1. 拉入與播放：點下方「＋從系統清單拉入音樂 App」將手機已安裝的音樂 App 複製進沙盒，直接啟動播放即可觸發 vivo 5GHz Wi-Fi 無損音訊。\n\n2. 沙盒獨立登入（Google 帳號）：沙盒為獨立隔離空間，不會共用外層登入狀態；請點擊下方「系統與 Google 基礎組件」區塊（或設定內）的「🔑 登入沙盒 Google 帳號」完成登入。（若為 YouTube Music，亦支援直接匯入 ReVanced / GmsCore 版 APK 搭配外層 microG 登入）。\n\n3. 非沙盒外部播放偵測：頂部監測面板會自動偵測當下是否誤用「外層非沙盒音樂 App」播放，並提供一鍵切換至沙盒內播放。\n\n4. 更新音樂 App：當外層音樂 App 在商店更新後，打開沙盒點該 App 選單的「同步更新」即可覆蓋升級並保留登入資料。\n\n5. 桌面捷徑 (V)：點「捷徑 (V)」可在桌面建立右下角帶「V」字標記、名稱自動改為「App名稱(V)」的直達捷徑（vivo 首次需允許「桌面捷徑」權限）。\n\n6. Wi-Fi 觸發提醒：需陸版 vivo/iQOO 支援機型並雙耳配戴；家用 5GHz Wi-Fi 建議 149~165 頻道（或連 2.4GHz），若從藍牙切換過來，暫停 3 秒或切下一首即生效。</string>
 
     <!-- App List -->
     <string name="section_sandbox_apps">沙盒內音樂 App (%1$d)</string>
     <string name="empty_sandbox_hint">尚未拉入任何音樂 App。\n請點擊下方「＋ 從系統清單拉入音樂 App」，將手機內的 YT Music、KKBOX、Spotify、Tidal 等複製進 Wi-Fi 音訊沙盒。</string>
     <string name="btn_play">播放</string>
+    <string name="btn_open_tool">開啟</string>
     <string name="btn_shortcut_v">捷徑 (V)</string>
     <string name="btn_more">更多</string>
     <string name="badge_update_available">可同步更新 (%1$s → %2$s)</string>
     <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ 系統與 Google 基礎組件 (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ 系統與 Google 基礎組件 (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">此區專門收納沙盒運作與 Google 帳號登入所需的非音樂系統組件，不與上方音樂 App 混排。</string>
+    <string name="btn_google_login">🔑 登入／管理沙盒 Google 帳號</string>
+    <string name="btn_enable_gms_first">⚡ 一鍵啟用 Google 服務並登入帳號</string>
+    <string name="btn_clean_extra_gms">🧹 清理非必要附屬組件 (%1$d)</string>
+    <string name="clean_extra_gms_done">已清理 %1$d 個非必要附屬系統組件。</string>
+    <string name="google_accounts_logged_in">沙盒已登入 Google：%1$s</string>
+    <string name="google_accounts_none">沙盒內尚未登入 Google 帳號</string>
+    <string name="google_login_launching">正在開啟沙盒 Google 帳號登入畫面...</string>
+    <string name="google_login_fail">無法開啟 Google 登入元件，請確認手機系統已安裝 Google Play 服務與 Play 商店。</string>
 
     <!-- App Menu & Dialogs -->
     <string name="menu_sync_update">從系統同步更新此音樂 App</string>
@@ -57,7 +85,8 @@
     <!-- Import Picker -->
     <string name="picker_title">選擇系統已安裝 App 拉入沙盒</string>
     <string name="picker_search_hint">搜尋 App 名稱或套件名...</string>
-    <string name="picker_show_system">顯示系統內建 App</string>
+    <string name="picker_show_system">顯示系統內建／非音樂組件</string>
+    <string name="picker_btn_apk_file">📁 從檔案匯入本機 .APK (例如修改版 YT Music)</string>
     <string name="picker_tag_imported">已在沙盒內 (點擊可同步更新)</string>
     <string name="picker_importing">正在將「%1$s」複製至沙盒...</string>
     <string name="picker_import_ok">「%1$s」已拉入／同步更新完成！</string>
@@ -83,6 +112,10 @@
     <string name="gms_installing">正在設定沙盒 Google 服務...</string>
     <string name="gms_enabled_toast">已啟用沙盒 Google 基礎服務</string>
     <string name="gms_disabled_toast">已停用沙盒 Google 基礎服務</string>
+
+    <string name="pref_notif_detect">精準辨識外部非沙盒播放器 (通知/媒體存取權)</string>
+    <string name="pref_notif_detect_on">已授權：無須 Shizuku 亦可精準顯示外部播放中的音樂 App 名稱</string>
+    <string name="pref_notif_detect_off">點擊前往開啟通知存取權，即可在無 Shizuku 時辨識外部正在播放哪款音樂 App</string>
 
     <string name="pref_auto_update_switch">啟動時自動檢查新版本</string>
     <string name="pref_check_update_now">立即檢查更新 (GitHub 自動下載安裝)</string>

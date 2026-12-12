@@ -2,6 +2,7 @@ package com.dx.wifimusicsandbox
 
 import android.app.AlertDialog
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -16,6 +17,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.text.Editable
 import android.text.TextUtils
 import android.text.TextWatcher
@@ -33,6 +35,7 @@ import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
@@ -48,6 +51,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import rikka.shizuku.Shizuku
 import top.niunaijun.blackbox.BlackBoxCore
+import top.niunaijun.blackbox.fake.frameworks.BAccountManager
 import top.niunaijun.blackbox.utils.AbiUtils
 import top.niunaijun.blackbox.utils.AudioStreamTracker
 import java.io.File
@@ -61,7 +65,10 @@ class MainActivity : AppCompatActivity() {
         val sandboxVersionName: String,
         val sandboxVersionCode: Long,
         val hostVersionName: String?,
-        val hostVersionCode: Long
+        val hostVersionCode: Long,
+        val isSystemOrGmsComponent: Boolean,
+        val isExtraCleanableGms: Boolean,
+        val hasLaunchIntent: Boolean
     ) {
         val hasHostUpdate: Boolean
             get() = hostVersionName != null && hostVersionCode > sandboxVersionCode
@@ -78,16 +85,41 @@ class MainActivity : AppCompatActivity() {
     )
 
     private lateinit var tvWifiValue: TextView
+    private lateinit var tvOriginValue: TextView
     private lateinit var tvSourceValue: TextView
     private lateinit var tvOutputValue: TextView
     private lateinit var tvSrcValue: TextView
     private lateinit var tvShizukuChip: TextView
+
+    // Non-sandbox external playback alert banner
+    private lateinit var externalWarnCard: LinearLayout
+    private lateinit var tvExternalWarnTitle: TextView
+    private lateinit var tvExternalWarnDesc: TextView
+    private lateinit var btnExternalAction: TextView
+
+    // Music Apps section
     private lateinit var tvSectionCount: TextView
     private lateinit var tvEmptyHint: TextView
     private lateinit var appsContainer: LinearLayout
 
+    // Dedicated System & Google (GMS) section
+    private lateinit var systemSectionWrapper: LinearLayout
+    private lateinit var tvSystemHeader: TextView
+    private lateinit var tvGoogleAccountStatus: TextView
+    private lateinit var btnGoogleSignIn: TextView
+    private lateinit var btnCleanExtraGms: TextView
+    private lateinit var systemAppsListContainer: LinearLayout
+    private var isSystemSectionExpanded = false
+
     private val uiHandler = Handler(Looper.getMainLooper())
     private var hasCheckedStartupUpdate = false
+    private var lastSnapshot: AudioStatusSnapshot? = null
+
+    private val apkFilePicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri != null) {
+            importLocalApkUri(uri)
+        }
+    }
 
     private val shizukuPermListener = Shizuku.OnRequestPermissionResultListener { _, grantResult ->
         if (grantResult == PackageManager.PERMISSION_GRANTED) {
@@ -264,7 +296,7 @@ class MainActivity : AppCompatActivity() {
             setPadding(dp(16), dp(6), dp(16), dp(16))
         }
 
-        // 1. Live Wi-Fi Audio / Bitrate / SRC Monitor Card
+        // 1. Live Wi-Fi Audio / Active Source / Bitrate / SRC Monitor Card
         val monitorCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = cardBg("#121C2E", "#233554", 18)
@@ -295,13 +327,62 @@ class MainActivity : AppCompatActivity() {
         monitorCard.addView(monHeader)
 
         tvWifiValue = addMetricRow(monitorCard, getString(R.string.label_wifi_status), "...")
+        tvOriginValue = addMetricRow(monitorCard, getString(R.string.label_playing_app), "...").apply {
+            setOnClickListener {
+                val snap = lastSnapshot ?: return@setOnClickListener
+                if (snap.playbackOrigin == PlaybackOrigin.EXTERNAL && !snap.canIdentifyExternalName) {
+                    openNotificationListenerSettings()
+                }
+            }
+        }
         tvSourceValue = addMetricRow(monitorCard, getString(R.string.label_source_rate), "...")
         tvOutputValue = addMetricRow(monitorCard, getString(R.string.label_output_rate), "...")
         tvSrcValue = addMetricRow(monitorCard, getString(R.string.label_src_status), "...")
 
         body.addView(monitorCard)
 
-        // 2. Sandboxed Music Apps Header
+        // 1b. Non-Sandbox External Playback Alert Banner (Auto-shown only when non-sandbox app is playing)
+        externalWarnCard = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = cardBg("#2A1810", "", 16)
+            setPadding(dp(15), dp(12), dp(15), dp(12))
+            visibility = View.GONE
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(10) }
+        }
+        tvExternalWarnTitle = TextView(this).apply {
+            setTextColor(Color.parseColor("#FBBF24"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+            typeface = Typeface.DEFAULT_BOLD
+        }
+        externalWarnCard.addView(tvExternalWarnTitle)
+
+        tvExternalWarnDesc = TextView(this).apply {
+            text = getString(R.string.external_warn_desc)
+            setTextColor(Color.parseColor("#FDE68A"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            setPadding(0, dp(4), 0, dp(10))
+        }
+        externalWarnCard.addView(tvExternalWarnDesc)
+
+        btnExternalAction = TextView(this).apply {
+            setTextColor(Color.parseColor("#1C1008"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            background = pillBg("#FBBF24", 14)
+            setPadding(dp(14), dp(8), dp(14), dp(8))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { gravity = Gravity.END }
+        }
+        externalWarnCard.addView(btnExternalAction)
+        body.addView(externalWarnCard)
+
+        // 2. Sandboxed Music Apps Section (Pure User Music Apps ONLY)
         tvSectionCount = TextView(this).apply {
             text = getString(R.string.section_sandbox_apps, 0)
             setTextColor(Color.parseColor("#CBD5E1"))
@@ -317,7 +398,7 @@ class MainActivity : AppCompatActivity() {
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
             gravity = Gravity.CENTER
             background = cardBg("#111827", "#1E293B", 16)
-            setPadding(dp(20), dp(28), dp(20), dp(28))
+            setPadding(dp(20), dp(26), dp(20), dp(26))
         }
         body.addView(tvEmptyHint)
 
@@ -326,10 +407,80 @@ class MainActivity : AppCompatActivity() {
         }
         body.addView(appsContainer)
 
+        // 3. Dedicated System & Google Services (GMS) Zone (Separated from Music Apps!)
+        systemSectionWrapper = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = cardBg("#101827", "", 16)
+            setPadding(dp(15), dp(13), dp(15), dp(13))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(12) }
+        }
+
+        tvSystemHeader = TextView(this).apply {
+            text = getString(R.string.section_system_gms_collapsed, 0)
+            setTextColor(Color.parseColor("#94A3B8"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+            typeface = Typeface.DEFAULT_BOLD
+        }
+        systemSectionWrapper.addView(tvSystemHeader)
+
+        systemSectionWrapper.addView(TextView(this).apply {
+            text = getString(R.string.system_gms_card_desc)
+            setTextColor(Color.parseColor("#64748B"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+            setPadding(0, dp(4), 0, dp(8))
+        })
+
+        tvGoogleAccountStatus = TextView(this).apply {
+            text = getString(R.string.google_accounts_none)
+            setTextColor(Color.parseColor("#38BDF8"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            setPadding(0, 0, 0, dp(10))
+        }
+        systemSectionWrapper.addView(tvGoogleAccountStatus)
+
+        // Prominent Google Account Sign-In Button right on the main screen!
+        btnGoogleSignIn = TextView(this).apply {
+            text = getString(R.string.btn_google_login)
+            setTextColor(Color.parseColor("#08101D"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            background = pillBg("#60A5FA", 14)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            setOnClickListener { handleSandboxGoogleSignIn() }
+        }
+        systemSectionWrapper.addView(btnGoogleSignIn)
+
+        btnCleanExtraGms = TextView(this).apply {
+            setTextColor(Color.parseColor("#FBBF24"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            gravity = Gravity.CENTER
+            background = cardBg("#1E293B", "", 12)
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            visibility = View.GONE
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(8) }
+        }
+        systemSectionWrapper.addView(btnCleanExtraGms)
+
+        systemAppsListContainer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+            setPadding(0, dp(10), 0, 0)
+        }
+        systemSectionWrapper.addView(systemAppsListContainer)
+
+        body.addView(systemSectionWrapper)
+
         scroll.addView(body)
         root.addView(scroll)
 
-        // 3. Bottom Primary Button (+ Import Music App from System)
+        // 4. Bottom Primary Button (+ Import Music App from System)
         val bottomBar = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(10), dp(16), dp(16))
@@ -384,6 +535,12 @@ class MainActivity : AppCompatActivity() {
         return valView
     }
 
+    private fun openNotificationListenerSettings() {
+        runCatching {
+            startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+        }
+    }
+
     private fun requestShizukuIfAvailable() {
         try {
             if (!AudioMonitor.isShizukuAvailable()) {
@@ -401,6 +558,8 @@ class MainActivity : AppCompatActivity() {
     private fun refreshAudioMonitor() {
         lifecycleScope.launch {
             val snap = withContext(Dispatchers.IO) { AudioMonitor.captureSnapshot(this@MainActivity) }
+            lastSnapshot = snap
+
             tvWifiValue.text = snap.wifiDetail
             tvWifiValue.setTextColor(
                 when (snap.wifiStateCode) {
@@ -409,6 +568,47 @@ class MainActivity : AppCompatActivity() {
                     else -> Color.parseColor("#F87171")
                 }
             )
+
+            tvOriginValue.text = snap.originText
+            tvOriginValue.setTextColor(
+                when (snap.playbackOrigin) {
+                    PlaybackOrigin.SANDBOX -> Color.parseColor("#34D399")
+                    PlaybackOrigin.EXTERNAL -> Color.parseColor("#FBBF24")
+                    PlaybackOrigin.IDLE -> Color.parseColor("#94A3B8")
+                }
+            )
+
+            // Non-sandbox external playback banner logic
+            if (snap.playbackOrigin == PlaybackOrigin.EXTERNAL) {
+                externalWarnCard.visibility = View.VISIBLE
+                val dispName = snap.activeAppName.ifBlank { getString(R.string.external_warn_unnamed) }
+                tvExternalWarnTitle.text = getString(R.string.external_warn_title, dispName)
+
+                if (snap.activePkg.isNotBlank()) {
+                    if (snap.externalInstalledInSandbox) {
+                        btnExternalAction.text = "▶ ${getString(R.string.external_btn_switch_sandbox)} ($dispName)"
+                        btnExternalAction.setOnClickListener {
+                            launchPackageByName(snap.activePkg, dispName)
+                        }
+                    } else {
+                        btnExternalAction.text = "＋ ${getString(R.string.external_btn_import_now)} ($dispName)"
+                        btnExternalAction.setOnClickListener {
+                            importOrUpdatePackage(snap.activePkg, dispName)
+                        }
+                    }
+                } else {
+                    btnExternalAction.text = getString(R.string.external_btn_grant_detect)
+                    btnExternalAction.setOnClickListener {
+                        if (AudioMonitor.isShizukuAvailable() && !AudioMonitor.isShizukuGranted()) {
+                            requestShizukuIfAvailable()
+                        } else {
+                            openNotificationListenerSettings()
+                        }
+                    }
+                }
+            } else {
+                externalWarnCard.visibility = View.GONE
+            }
 
             tvSourceValue.text = snap.sourceText
             tvSourceValue.setTextColor(Color.parseColor("#38BDF8"))
@@ -439,25 +639,70 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun isInternalGmsPackage(pkg: String): Boolean {
-        return pkg == "com.google.android.gms" ||
+    /**
+     * Classifies whether a sandboxed package belongs to the dedicated "System & Google Services"
+     * zone instead of the user's "Sandboxed Music Apps" list.
+     */
+    private fun isSystemOrGmsSupportPackage(pkg: String): Boolean {
+        if (pkg == "com.android.vending" ||
+            pkg == "com.google.android.gms" ||
             pkg == "com.google.android.gsf" ||
             pkg == "com.google.android.gsf.login" ||
-            pkg == "com.android.vending" ||
-            pkg == packageName
+            pkg == "com.google.android.configupdater" ||
+            pkg == "com.google.android.ext.services" ||
+            pkg == "com.google.android.backuptransport" ||
+            pkg == "com.google.android.backup" ||
+            pkg == "com.google.android.feedback" ||
+            pkg == "com.google.android.onetimeinitializer" ||
+            pkg == "com.google.android.partnersetup" ||
+            pkg == "com.google.android.setupwizard" ||
+            pkg == "com.google.android.play.games" ||
+            pkg.startsWith("com.google.android.syncadapters.") ||
+            pkg.startsWith("com.google.android.wearable.app") ||
+            pkg.contains("microg") ||
+            pkg == "app.revanced.android.gms" ||
+            pkg == "com.mgoogle.android.gms"
+        ) {
+            return true
+        }
+        return false
+    }
+
+    /**
+     * Legacy non-essential packages that old GmsCore.installGApps() pulled in (Wear OS, Calendar Sync, etc.)
+     * which can be safely cleaned up with 1 tap.
+     */
+    private fun isCleanableExtraGmsPackage(pkg: String): Boolean {
+        return pkg.startsWith("com.google.android.wearable.app") ||
+            pkg.startsWith("com.google.android.syncadapters.") ||
+            pkg == "com.google.android.play.games" ||
+            pkg == "com.google.android.backuptransport" ||
+            pkg == "com.google.android.backup" ||
+            pkg == "com.google.android.feedback" ||
+            pkg == "com.google.android.onetimeinitializer" ||
+            pkg == "com.google.android.partnersetup" ||
+            pkg == "com.google.android.setupwizard"
     }
 
     private fun loadSandboxedApps() {
         lifecycleScope.launch {
-            val items = withContext(Dispatchers.IO) {
-                val result = mutableListOf<SandboxAppItem>()
+            data class LoadedState(
+                val musicItems: List<SandboxAppItem>,
+                val systemItems: List<SandboxAppItem>,
+                val gmsInstalled: Boolean,
+                val googleAccounts: List<String>
+            )
+
+            val state = withContext(Dispatchers.IO) {
+                val musicList = mutableListOf<SandboxAppItem>()
+                val sysList = mutableListOf<SandboxAppItem>()
                 val core = BlackBoxCore.get()
                 val hostPm = packageManager
                 val apps = runCatching { core.getInstalledApplications(0, 0) }.getOrNull() ?: emptyList()
 
                 for (ai in apps) {
                     val pkg = ai?.packageName ?: continue
-                    if (isInternalGmsPackage(pkg)) continue
+                    if (pkg == packageName) continue
 
                     val vPkgInfo = runCatching { BlackBoxCore.getBPackageManager().getPackageInfo(pkg, 0, 0) }.getOrNull()
                     val sVerName = vPkgInfo?.versionName ?: "1.0"
@@ -485,26 +730,50 @@ class MainActivity : AppCompatActivity() {
                             ?: hostPm.getApplicationIcon(ai)
                     }.getOrNull()
 
-                    result.add(
-                        SandboxAppItem(
-                            packageName = pkg,
-                            label = label,
-                            icon = icon,
-                            sandboxVersionName = sVerName,
-                            sandboxVersionCode = sVerCode,
-                            hostVersionName = hVerName,
-                            hostVersionCode = hVerCode
-                        )
+                    val hasLauncher = runCatching {
+                        BlackBoxCore.getBPackageManager().getLaunchIntentForPackage(pkg, 0) != null
+                    }.getOrDefault(false)
+
+                    val isSysGms = isSystemOrGmsSupportPackage(pkg) ||
+                        (!hasLauncher && !isMusicAppCandidate(ai, label))
+
+                    val item = SandboxAppItem(
+                        packageName = pkg,
+                        label = label,
+                        icon = icon,
+                        sandboxVersionName = sVerName,
+                        sandboxVersionCode = sVerCode,
+                        hostVersionName = hVerName,
+                        hostVersionCode = hVerCode,
+                        isSystemOrGmsComponent = isSysGms,
+                        isExtraCleanableGms = isCleanableExtraGmsPackage(pkg),
+                        hasLaunchIntent = hasLauncher
                     )
+
+                    if (isSysGms) sysList.add(item) else musicList.add(item)
                 }
-                result.sortedBy { it.label.lowercase() }
+
+                val gmsOn = runCatching { core.isInstallGms(0) }.getOrDefault(false)
+                val accounts = runCatching {
+                    BAccountManager.get().getAccountsAsUser("com.google")
+                        ?.mapNotNull { it.name?.takeIf { n -> n.isNotBlank() && !n.startsWith("mock") && !n.startsWith("virtual.user") } }
+                        ?: emptyList()
+                }.getOrDefault(emptyList())
+
+                LoadedState(
+                    musicItems = musicList.sortedBy { it.label.lowercase() },
+                    systemItems = sysList.sortedBy { it.label.lowercase() },
+                    gmsInstalled = gmsOn,
+                    googleAccounts = accounts
+                )
             }
 
-            renderSandboxedApps(items)
+            renderSandboxedMusicApps(state.musicItems)
+            renderSystemAndGmsSection(state.systemItems, state.gmsInstalled, state.googleAccounts)
         }
     }
 
-    private fun renderSandboxedApps(items: List<SandboxAppItem>) {
+    private fun renderSandboxedMusicApps(items: List<SandboxAppItem>) {
         tvSectionCount.text = getString(R.string.section_sandbox_apps, items.size)
         tvEmptyHint.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
         appsContainer.removeAllViews()
@@ -568,7 +837,6 @@ class MainActivity : AppCompatActivity() {
             topRow.addView(infoCol)
             card.addView(topRow)
 
-            // Action Buttons Row
             val btnRow = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.END
@@ -628,16 +896,227 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun renderSystemAndGmsSection(
+        sysItems: List<SandboxAppItem>,
+        gmsInstalled: Boolean,
+        googleAccounts: List<String>
+    ) {
+        fun updateHeaderLabel() {
+            tvSystemHeader.text = getString(
+                if (isSystemSectionExpanded) R.string.section_system_gms_expanded else R.string.section_system_gms_collapsed,
+                sysItems.size
+            )
+            systemAppsListContainer.visibility = if (isSystemSectionExpanded && sysItems.isNotEmpty()) View.VISIBLE else View.GONE
+        }
+
+        updateHeaderLabel()
+        tvSystemHeader.setOnClickListener {
+            isSystemSectionExpanded = !isSystemSectionExpanded
+            updateHeaderLabel()
+        }
+
+        if (googleAccounts.isNotEmpty()) {
+            tvGoogleAccountStatus.text = getString(R.string.google_accounts_logged_in, googleAccounts.joinToString(", "))
+            tvGoogleAccountStatus.setTextColor(Color.parseColor("#34D399"))
+        } else {
+            tvGoogleAccountStatus.text = getString(R.string.google_accounts_none)
+            tvGoogleAccountStatus.setTextColor(Color.parseColor("#94A3B8"))
+        }
+
+        btnGoogleSignIn.text = if (gmsInstalled) {
+            getString(R.string.btn_google_login)
+        } else {
+            getString(R.string.btn_enable_gms_first)
+        }
+
+        val cleanable = sysItems.filter { it.isExtraCleanableGms }
+        if (cleanable.isNotEmpty()) {
+            btnCleanExtraGms.visibility = View.VISIBLE
+            btnCleanExtraGms.text = getString(R.string.btn_clean_extra_gms, cleanable.size)
+            btnCleanExtraGms.setOnClickListener {
+                lifecycleScope.launch {
+                    withContext(Dispatchers.IO) {
+                        for (c in cleanable) {
+                            runCatching { BlackBoxCore.get().uninstallPackageAsUser(c.packageName, 0) }
+                        }
+                    }
+                    Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.clean_extra_gms_done, cleanable.size),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    loadSandboxedApps()
+                }
+            }
+        } else {
+            btnCleanExtraGms.visibility = View.GONE
+        }
+
+        systemAppsListContainer.removeAllViews()
+        for (item in sysItems) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                background = cardBg("#162033", "", 12)
+                setPadding(dp(10), dp(8), dp(10), dp(8))
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(6) }
+            }
+
+            row.addView(ImageView(this).apply {
+                setImageDrawable(item.icon)
+                layoutParams = LinearLayout.LayoutParams(dp(34), dp(34))
+            })
+
+            val col = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(10), 0, dp(8), 0)
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            col.addView(TextView(this).apply {
+                text = item.label
+                setTextColor(Color.parseColor("#E2E8F0"))
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+                typeface = Typeface.DEFAULT_BOLD
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+            })
+            col.addView(TextView(this).apply {
+                text = "${item.packageName} · v${item.sandboxVersionName}"
+                setTextColor(Color.parseColor("#64748B"))
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f)
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+            })
+            row.addView(col)
+
+            if (item.hasLaunchIntent) {
+                row.addView(TextView(this).apply {
+                    text = getString(R.string.btn_open_tool)
+                    setTextColor(Color.parseColor("#38BDF8"))
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+                    typeface = Typeface.DEFAULT_BOLD
+                    background = cardBg("#1E293B", "", 10)
+                    setPadding(dp(10), dp(5), dp(10), dp(5))
+                    setOnClickListener { launchSandboxApp(item) }
+                })
+            }
+
+            row.addView(TextView(this).apply {
+                text = "⋮"
+                setTextColor(Color.parseColor("#94A3B8"))
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+                setPadding(dp(10), dp(4), dp(6), dp(4))
+                setOnClickListener { v -> showAppItemMenu(v, item) }
+            })
+
+            systemAppsListContainer.addView(row)
+        }
+    }
+
+    /**
+     * Ensures Sandbox GMS is installed and launches the Google Account Sign-In flow inside the sandbox.
+     */
+    private fun handleSandboxGoogleSignIn() {
+        Toast.makeText(this, R.string.google_login_launching, Toast.LENGTH_SHORT).show()
+        lifecycleScope.launch {
+            val launched = withContext(Dispatchers.IO) {
+                val core = BlackBoxCore.get()
+                if (!core.isInstallGms(0)) {
+                    val res = runCatching { core.installGms(0) }.getOrNull()
+                    if (res == null || !res.success) {
+                        // Try installing GMS & Vending individually if optional GSF is absent on ROM
+                        runCatching { core.installPackageAsUser("com.google.android.gsf", 0) }
+                        runCatching { core.installPackageAsUser("com.google.android.gms", 0) }
+                        runCatching { core.installPackageAsUser("com.android.vending", 0) }
+                    }
+                } else {
+                    // Make sure Play Store is also available if present on host
+                    if (!core.isInstalled("com.android.vending", 0)) {
+                        runCatching { core.installPackageAsUser("com.android.vending", 0) }
+                    }
+                }
+
+                // Attempt 1: Launch Google Play Store inside sandbox (triggers standard Google Sign-In flow cleanly)
+                if (core.isInstalled("com.android.vending", 0)) {
+                    val okVending = runCatching { core.launchApk("com.android.vending", 0) }.getOrDefault(false)
+                    if (okVending) return@withContext true
+                }
+
+                // Attempt 2: Launch GMS MinuteMaid / AddAccount activity directly inside sandbox
+                val candidateIntents = listOf(
+                    Intent("android.settings.ADD_ACCOUNT_SETTINGS").apply {
+                        setPackage("com.google.android.gms")
+                        putExtra("account_types", arrayOf("com.google"))
+                    },
+                    Intent().apply {
+                        component = ComponentName(
+                            "com.google.android.gms",
+                            "com.google.android.gms.auth.uiflows.addaccount.AccountIntroActivity"
+                        )
+                    },
+                    Intent().apply {
+                        component = ComponentName(
+                            "com.google.android.gms",
+                            "com.google.android.gms.app.settings.GoogleSettingsLink"
+                        )
+                    },
+                    Intent().apply {
+                        component = ComponentName(
+                            "com.google.android.gms",
+                            "com.google.android.gms.app.settings.GoogleSettingsIALink"
+                        )
+                    }
+                )
+
+                for (intent in candidateIntents) {
+                    val resolved = runCatching {
+                        BlackBoxCore.getBPackageManager().resolveActivity(intent, 0, null, 0)
+                    }.getOrNull()
+                    if (resolved != null) {
+                        runCatching {
+                            core.startActivity(intent, 0)
+                            return@withContext true
+                        }
+                    }
+                }
+
+                // Attempt 3: Check if outer microG / ReVanced GmsCore is installed on host phone
+                val microgLaunch = packageManager.getLaunchIntentForPackage("app.revanced.android.gms")
+                    ?: packageManager.getLaunchIntentForPackage("com.mgoogle.android.gms")
+                if (microgLaunch != null) {
+                    runCatching {
+                        startActivity(microgLaunch)
+                        return@withContext true
+                    }
+                }
+
+                false
+            }
+
+            loadSandboxedApps()
+            if (!launched) {
+                Toast.makeText(this@MainActivity, R.string.google_login_fail, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     private fun launchSandboxApp(item: SandboxAppItem) {
-        Toast.makeText(this, getString(R.string.launching_app, item.label), Toast.LENGTH_SHORT).show()
+        launchPackageByName(item.packageName, item.label)
+    }
+
+    private fun launchPackageByName(pkg: String, label: String) {
+        Toast.makeText(this, getString(R.string.launching_app, label), Toast.LENGTH_SHORT).show()
         lifecycleScope.launch {
             val ok = withContext(Dispatchers.IO) {
-                runCatching { BlackBoxCore.get().launchApk(item.packageName, 0) }.getOrDefault(false)
+                runCatching { BlackBoxCore.get().launchApk(pkg, 0) }.getOrDefault(false)
             }
             if (!ok) {
                 Toast.makeText(
                     this@MainActivity,
-                    getString(R.string.launch_failed, item.label),
+                    getString(R.string.launch_failed, label),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -692,6 +1171,44 @@ class MainActivity : AppCompatActivity() {
         popup.show()
     }
 
+    private fun importLocalApkUri(uri: Uri) {
+        val progressDlg = AlertDialog.Builder(this)
+            .setCancelable(false)
+            .setMessage(getString(R.string.picker_importing, "APK"))
+            .create()
+        progressDlg.show()
+
+        lifecycleScope.launch {
+            val res = withContext(Dispatchers.IO) {
+                runCatching { BlackBoxCore.get().installPackageAsUser(uri, 0) }
+            }
+            if (!isFinishing && progressDlg.isShowing) progressDlg.dismiss()
+
+            res.onSuccess { ir ->
+                if (ir.success) {
+                    Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.picker_import_ok, ir.packageName ?: "APK"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    loadSandboxedApps()
+                } else {
+                    Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.picker_import_fail, ir.msg ?: "Unknown"),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }.onFailure { err ->
+                Toast.makeText(
+                    this@MainActivity,
+                    getString(R.string.picker_import_fail, err.message ?: "Error"),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
     private fun importOrUpdatePackage(packageName: String, label: String) {
         val progressDlg = AlertDialog.Builder(this)
             .setCancelable(false)
@@ -731,6 +1248,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun isMusicAppCandidate(ai: ApplicationInfo, label: String): Boolean {
+        if (isSystemOrGmsSupportPackage(ai.packageName ?: "")) return false
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && ai.category == ApplicationInfo.CATEGORY_AUDIO) {
             return true
         }
@@ -749,6 +1267,17 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(12), dp(16), dp(8))
         }
+
+        val btnLocalApk = TextView(this).apply {
+            text = getString(R.string.picker_btn_apk_file)
+            setTextColor(Color.parseColor("#38BDF8"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            background = cardBg("#162235", "", 12)
+            setPadding(dp(12), dp(9), dp(12), dp(9))
+        }
+        root.addView(btnLocalApk)
 
         val searchInput = EditText(this).apply {
             hint = getString(R.string.picker_search_hint)
@@ -771,7 +1300,7 @@ class MainActivity : AppCompatActivity() {
             layoutManager = LinearLayoutManager(this@MainActivity)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                dp(420)
+                dp(390)
             )
             visibility = View.GONE
         }
@@ -783,6 +1312,13 @@ class MainActivity : AppCompatActivity() {
             .setNegativeButton(R.string.action_cancel, null)
             .create()
         dlg.show()
+
+        btnLocalApk.setOnClickListener {
+            dlg.dismiss()
+            runCatching {
+                apkFilePicker.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream", "*/*"))
+            }
+        }
 
         var allCandidates: List<HostAppCandidate> = emptyList()
         val adapter = CandidateAdapter { chosen ->
@@ -817,12 +1353,13 @@ class MainActivity : AppCompatActivity() {
 
                 for (ai in installed) {
                     val pkg = ai.packageName ?: continue
-                    if (pkg == packageName || isInternalGmsPackage(pkg)) continue
+                    if (pkg == packageName) continue
                     val srcFile = File(ai.sourceDir ?: continue)
                     if (!srcFile.exists() || !AbiUtils.isSupport(srcFile)) continue
 
-                    val isSys = (ai.flags and ApplicationInfo.FLAG_SYSTEM) != 0 &&
+                    val isSysFlag = (ai.flags and ApplicationInfo.FLAG_SYSTEM) != 0 &&
                         (ai.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0
+                    val isSys = isSysFlag || isSystemOrGmsSupportPackage(pkg)
                     val label = runCatching { pm.getApplicationLabel(ai).toString() }.getOrDefault(pkg)
                     val icon = runCatching { pm.getApplicationIcon(ai) }.getOrNull()
                     val ver = runCatching { pm.getPackageInfo(pkg, 0).versionName ?: "" }.getOrDefault("")
@@ -943,7 +1480,7 @@ class MainActivity : AppCompatActivity() {
         }
         container.addView(btnLang)
 
-        // 2. Sandbox Google Services (GMS) Switch
+        // 2. Sandbox Google Services (GMS) Switch + Direct Google Login Button
         val swGms = Switch(this).apply {
             text = getString(R.string.pref_gms_title)
             isChecked = runCatching { BlackBoxCore.get().isInstallGms(0) }.getOrDefault(false)
@@ -954,8 +1491,23 @@ class MainActivity : AppCompatActivity() {
             text = getString(R.string.pref_gms_desc)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
             setTextColor(Color.GRAY)
-            setPadding(0, 0, 0, dp(14))
+            setPadding(0, 0, 0, dp(10))
         })
+
+        val btnDlgGoogleLogin = TextView(this).apply {
+            text = getString(R.string.btn_google_login)
+            setTextColor(Color.parseColor("#08101D"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            background = pillBg("#60A5FA", 14)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(14) }
+        }
+        container.addView(btnDlgGoogleLogin)
 
         swGms.setOnCheckedChangeListener { buttonView, checked ->
             buttonView.isEnabled = false
@@ -968,6 +1520,7 @@ class MainActivity : AppCompatActivity() {
                     }.getOrDefault(false)
                 }
                 buttonView.isEnabled = true
+                loadSandboxedApps()
                 Toast.makeText(
                     this@MainActivity,
                     if (checked && ok) R.string.gms_enabled_toast else R.string.gms_disabled_toast,
@@ -976,11 +1529,28 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // 3. Auto-Update Switch & Check Now Button
+        // 3. Exact Non-Sandbox Player Name Detection Permission
+        val notifGranted = AudioMonitor.isNotificationListenerEnabled(this)
+        container.addView(TextView(this).apply {
+            text = getString(R.string.pref_notif_detect)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(0, dp(4), 0, dp(2))
+            setOnClickListener { openNotificationListenerSettings() }
+        })
+        container.addView(TextView(this).apply {
+            text = getString(if (notifGranted) R.string.pref_notif_detect_on else R.string.pref_notif_detect_off)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            setTextColor(if (notifGranted) Color.parseColor("#34D399") else Color.parseColor("#FBBF24"))
+            setPadding(0, 0, 0, dp(14))
+            setOnClickListener { openNotificationListenerSettings() }
+        })
+
+        // 4. Auto-Update Switch & Check Now Button
         val swAutoUpdate = Switch(this).apply {
             text = getString(R.string.pref_auto_update_switch)
             isChecked = AutoUpdater.isAutoCheckEnabled(this@MainActivity)
-            setPadding(0, dp(8), 0, dp(12))
+            setPadding(0, dp(6), 0, dp(12))
             setOnCheckedChangeListener { _, isChecked ->
                 AutoUpdater.setAutoCheckEnabled(this@MainActivity, isChecked)
             }
@@ -998,7 +1568,7 @@ class MainActivity : AppCompatActivity() {
         }
         container.addView(btnCheckNow)
 
-        // 4. About Developer (關於我)
+        // 5. About Developer (關於我)
         container.addView(TextView(this).apply {
             text = getString(R.string.about_title)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
@@ -1026,6 +1596,11 @@ class MainActivity : AppCompatActivity() {
             }
             .setPositiveButton(R.string.action_done, null)
             .create()
+
+        btnDlgGoogleLogin.setOnClickListener {
+            dlg.dismiss()
+            handleSandboxGoogleSignIn()
+        }
 
         btnCheckNow.setOnClickListener {
             dlg.dismiss()

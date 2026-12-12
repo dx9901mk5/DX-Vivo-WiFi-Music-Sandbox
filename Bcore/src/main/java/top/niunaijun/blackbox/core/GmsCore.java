@@ -22,23 +22,12 @@ public class GmsCore {
 
     static {
         GOOGLE_APP.add(VENDING_PKG);
-        GOOGLE_APP.add("com.google.android.play.games");
-        GOOGLE_APP.add("com.google.android.wearable.app");
-        GOOGLE_APP.add("com.google.android.wearable.app.cn");
 
-        
         GOOGLE_SERVICE.add(GMS_PKG);
         GOOGLE_SERVICE.add(GSF_PKG);
         GOOGLE_SERVICE.add("com.google.android.gsf.login");
-        GOOGLE_SERVICE.add("com.google.android.backuptransport");
-        GOOGLE_SERVICE.add("com.google.android.backup");
         GOOGLE_SERVICE.add("com.google.android.configupdater");
-        GOOGLE_SERVICE.add("com.google.android.syncadapters.contacts");
-        GOOGLE_SERVICE.add("com.google.android.feedback");
-        GOOGLE_SERVICE.add("com.google.android.onetimeinitializer");
-        GOOGLE_SERVICE.add("com.google.android.partnersetup");
-        GOOGLE_SERVICE.add("com.google.android.setupwizard");
-        GOOGLE_SERVICE.add("com.google.android.syncadapters.calendar");
+        GOOGLE_SERVICE.add("com.google.android.ext.services");
     }
 
     public static boolean isGoogleService(String packageName) {

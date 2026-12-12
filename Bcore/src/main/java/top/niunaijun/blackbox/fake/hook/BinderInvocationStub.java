@@ -9,9 +9,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.FileDescriptor;
+import java.lang.reflect.Method;
 import java.util.Map;
 
 import black.android.os.BRServiceManager;
+import top.niunaijun.blackbox.utils.AttributionSourceUtils;
+import top.niunaijun.blackbox.utils.MethodParameterUtils;
 
 
 public abstract class BinderInvocationStub extends ClassInvocationStub implements IBinder {
@@ -23,6 +26,19 @@ public abstract class BinderInvocationStub extends ClassInvocationStub implement
 
     @Override
     protected void onBindMethod() {
+    }
+
+    @Override
+    public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+        AttributionSourceUtils.fixAttributionSourceInArgs(args);
+        String clsName = getClass().getSimpleName();
+        if (!"IPackageManagerProxy".equals(clsName)
+                && !"IActivityManagerProxy".equals(clsName)
+                && !"IActivityTaskManagerProxy".equals(clsName)
+                && !"IAccountManagerProxy".equals(clsName)) {
+            MethodParameterUtils.replaceAllAppPkg(args);
+        }
+        return super.invoke(proxy, method, args);
     }
 
     @Nullable

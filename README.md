@@ -17,20 +17,23 @@
 ### ✨ 功能亮點
 1. **免 Root 萬用音樂白名單沙盒**：
    - 宿主採用 vivo 系統內建黃金音訊白名單包名（`com.xs.fm.lite`，具備「忽略 MV 播放狀態、只要播放即走 Wi-Fi 音訊」特性）。
-   - 直接從手機已安裝的系統 App 清單一鍵將 **YouTube Music、KKBOX、Spotify、Tidal、Qobuz** 等音樂 App 複製拉入沙盒播放，音訊原汁原味經系統 `AudioTrack / AAudio` 直通 5GHz Wi-Fi Direct（96kHz / 24-bit），無二次錄音重編碼損耗。
-2. **頂部即時監測面板（Wi-Fi ‧ 碼率 ‧ SRC）**：
+   - 直接從手機已安裝的系統 App 清單（或本機 `.apk` 檔）一鍵將 **YouTube Music、KKBOX、Spotify、Tidal、Qobuz** 等音樂 App 複製拉入沙盒播放，音訊原汁原味經系統 `AudioTrack / AAudio` 直通 5GHz Wi-Fi Direct（96kHz / 24-bit），無二次錄音重編碼損耗。
+2. **頂部即時監測面板（Wi-Fi ‧ 外部非沙盒播放偵測 ‧ 碼率 ‧ SRC）**：
    - 即時檢查 **Wi-Fi 音訊通道是否運行成功**（5GHz Wi-Fi Direct / `wlan_audio_status`）。
+   - **非沙盒外部音樂偵測**：自動辨識當下正在播放的音訊是否來自「外層非沙盒音樂 App」，若誤在外層直接播放（無法觸發 Wi-Fi 無損白名單），立即彈出提醒橫幅並支援一鍵切換至沙盒版播放或一鍵拉入沙盒。
    - 底層內建原生 `AudioTrack` 與 `AAudio` 攔截器，即時顯示**來源音樂碼率**（kHz / bit / kbps）、**輸出音樂碼率**與**是否繞過強制 48kHz SRC**（亦支援選配授權 Shizuku 讀取硬體 HAL 層 `AudioFlinger` 精準數據）。
-3. **專屬 `(V)` 角標桌面捷徑**：
-   - 為沙盒內的音樂 App 建立直達桌面捷徑，**原圖示右下角自動加上精緻 `V` 字標記**，捷徑名稱自動命名為 `App名稱(V)`（例如 `YT Music(V)`、`KKBOX(V)`，建立前可自由修改）。
-4. **固定正式簽章 ＋ GitHub 自動更新**：
-   - 採用永久固定簽章（SHA-256：`04:04:39:97:34:00:D5:C4:...`），內建啟動自動檢查更新、一鍵下載進度條與無縫覆蓋安裝。
+3. **音樂 App 與系統／Google 組件分區管理 ＋ 一鍵登入 Google**：
+   - 沙盒內的「音樂 App」與「系統與 Google 基礎組件（GMS）」獨立分區收納，不混排干擾，並內建一鍵清理多餘附屬組件與 **「🔑 登入／管理沙盒 Google 帳號」** 直達入口。
+4. **專屬 `(V)` 角標桌面捷徑**：
+   - 為沙盒內的音樂 App 建立直達桌面捷徑，**原圖示右下角自動加上無邊框 `V` 字標記**，捷徑名稱自動命名為 `App名稱(V)`（例如 `YT Music(V)`、`KKBOX(V)`，建立前可自由修改）。
+5. **固定正式簽章 ＋ R8 混淆精簡 ＋ GitHub 自動更新**：
+   - 採用永久固定簽章（SHA-256：`04:04:39:97:34:00:D5:C4:...`）與 R8 資源混淆壓縮（無邊框沉浸式 UI），內建啟動自動檢查更新、一鍵下載進度條與無縫覆蓋安裝。
 
 ### 📖 簡要用法與注意事項
-1. **拉入與播放**：安裝本 App 後，點擊底部 **「＋ 從系統清單拉入音樂 App」**，點選已安裝在手機上的音樂 App 即可複製進沙盒並啟動播放。
+1. **拉入與播放**：安裝本 App 後，點擊底部 **「＋ 從系統清單拉入音樂 App」**，點選已安裝在手機上的音樂 App（或匯入本機 `.apk`）即可複製進沙盒並啟動播放。
 2. **沙盒獨立登入（Google / 串流帳號）**：
    - 沙盒擁有獨立隔離的儲存空間，**不會與外層手機共用登入狀態**。
-   - 若音樂 App 需要 Google 登入，請先在右上角 **「設定」** 開啟 **「沙盒 Google 基礎服務 (GMS)」**（或搭配 GmsCore），並在沙盒內的音樂 App 另行登入帳號（僅首次需要）。
+   - 若音樂 App 需要 Google 登入，直接點擊主畫面下方「系統與 Google 基礎組件」區塊中的 **「🔑 登入／管理沙盒 Google 帳號」** 即可啟用 GMS 並開啟 Google 登入畫面（針對 YouTube Music 亦完整相容匯入 ReVanced / GmsCore 版 APK 橋接外層 microG 登入）。
 3. **如何更新沙盒內的音樂 App**：
    - 當手機外層的音樂 App 從 Google Play 或應用商店更新版本後，打開本沙盒會自動提示 **「可同步更新」**（也可點擊該 App 右側 **「更多 ⋮ → 從系統同步更新此音樂 App」**），即可將新版複製覆蓋進沙盒並完整保留原有帳號與離線歌曲資料。
 4. **建立 `(V)` 桌面捷徑**：
@@ -52,20 +55,23 @@
 ### ✨ Key Features
 1. **No-Root Universal Wi-Fi Audio Sandbox**:
    - Built with vivo's golden Wi-Fi Audio whitelist package ID (`com.xs.fm.lite`, which bypasses MV playback-state checks so audio always routes over Wi-Fi).
-   - Copy any installed music app (**YouTube Music, KKBOX, Spotify, Tidal, Qobuz**, etc.) directly from your phone's app list into the sandbox. Native PCM streams pass straight through `AudioTrack / AAudio` to vivo 5GHz Wi-Fi Direct (up to 96kHz / 24-bit) with zero re-encoding loss.
-2. **Top Live Monitor (Wi-Fi · Bitrate · SRC Bypass)**:
+   - Copy any installed music app (**YouTube Music, KKBOX, Spotify, Tidal, Qobuz**, etc.) directly from your phone's app list (or local `.apk`) into the sandbox. Native PCM streams pass straight through `AudioTrack / AAudio` to vivo 5GHz Wi-Fi Direct (up to 96kHz / 24-bit) with zero re-encoding loss.
+2. **Top Live Monitor (Wi-Fi · Non-Sandbox Playback Alert · Bitrate · SRC Bypass)**:
    - Real-time check for **5GHz Wi-Fi Audio active state** (`wlan_audio_status` & P2P link).
+   - **Non-Sandbox External Playback Detector**: Automatically detects when music is playing from an outer non-sandbox app instead of the sandbox, displaying an actionable banner to switch to the sandboxed copy or import it in 1 tap.
    - Built-in native `AudioTrack` & `AAudio` stream hooks display live **Source Bitrate** (kHz / bit / kbps), **Output Bitrate**, and **SRC Bypass status** (with optional Shizuku integration for hardware HAL `AudioFlinger` verification).
-3. **Custom `(V)` Badged Home Shortcuts**:
-   - Pin direct launcher shortcuts for any sandboxed music app: automatically overlays a crisp **`V`** badge onto the bottom-right corner of the original icon and renames the shortcut to `AppName(V)` (e.g., `YT Music(V)`, `KKBOX(V)`).
-4. **Fixed Release Signature & GitHub Auto-Updater**:
-   - Signed with a permanent release certificate (`SHA-256: 04:04:39:97:34:00:D5:C4:...`) featuring built-in GitHub Release version checking, in-app progress-bar download, and seamless upgrade installation.
+3. **Separated System / GMS Zone & Direct Google Account Sign-In**:
+   - Non-music system/Google support components are cleanly isolated into a collapsible **"System & Google Services"** zone with a dedicated **"🔑 Google Account Sign-In (Sandbox)"** button and 1-tap cleanup of non-essential components.
+4. **Custom `(V)` Badged Home Shortcuts**:
+   - Pin direct launcher shortcuts for any sandboxed music app: automatically overlays a borderless **`V`** badge onto the bottom-right corner of the original icon and renames the shortcut to `AppName(V)` (e.g., `YT Music(V)`, `KKBOX(V)`).
+5. **Fixed Release Signature, R8 Shrinking & GitHub Auto-Updater**:
+   - Signed with a permanent release certificate (`SHA-256: 04:04:39:97:34:00:D5:C4:...`) with R8 minification, borderless edge-to-edge UI, built-in GitHub Release version checking, in-app progress-bar download, and seamless upgrade installation.
 
 ### 📖 Quick Usage & Notes
-1. **Import & Play**: Tap **"+ Import Music App from System"** at the bottom to copy any installed music app into the sandbox, then tap **Launch**.
+1. **Import & Play**: Tap **"+ Import Music App from System"** at the bottom to copy any installed music app into the sandbox, then tap **Play**.
 2. **Separate Google / Account Sign-In**:
    - The sandbox uses isolated virtual storage and does **not** share your host phone's login state.
-   - For apps requiring Google login, open **Settings** in the top-right corner, enable **"Sandbox Google Services (GMS)"**, and sign into your account separately inside the sandboxed music app.
+   - Tap **"🔑 Google Account Sign-In (Sandbox)"** in the System & Google Services card (or Settings) to enable GMS and sign into Google inside the sandbox (ReVanced/GmsCore-patched YouTube Music APKs are also supported and bridge cleanly to microG).
 3. **Updating Sandboxed Music Apps**:
    - Whenever you update a music app on Google Play / system, open the sandbox and tap **"More ⋮ → Sync Update from System App"** (or the highlighted **Update Available** badge) to upgrade the sandboxed copy while keeping all account data and offline cache.
 4. **Desktop Shortcuts `(V)`**:
