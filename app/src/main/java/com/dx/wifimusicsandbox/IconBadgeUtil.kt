@@ -34,37 +34,26 @@ object IconBadgeUtil {
         val canvas = Canvas(bmp)
 
         if (icon != null) {
-            val pad = (sizePx * 0.04f).toInt()
-            icon.setBounds(pad, pad, sizePx - pad, sizePx - pad)
+            icon.setBounds(0, 0, sizePx, sizePx)
             icon.draw(canvas)
         } else {
             val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#1E293B") }
-            canvas.drawCircle(sizePx / 2f, sizePx / 2f, sizePx * 0.45f, bgPaint)
+            canvas.drawCircle(sizePx / 2f, sizePx / 2f, sizePx * 0.48f, bgPaint)
         }
 
-        // Bottom-right circular badge with bold "V"
-        val radius = sizePx * 0.21f
-        val cx = sizePx - radius - sizePx * 0.04f
-        val cy = sizePx - radius - sizePx * 0.04f
-
-        val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#88000000")
-        }
-        canvas.drawCircle(cx, cy + sizePx * 0.015f, radius * 1.06f, shadowPaint)
-
-        val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FBBF24") // Warm Gold rim
-        }
-        canvas.drawCircle(cx, cy, radius, borderPaint)
+        // Borderless bottom-right circular badge with bold "V"
+        val radius = sizePx * 0.20f
+        val cx = sizePx - radius - sizePx * 0.03f
+        val cy = sizePx - radius - sizePx * 0.03f
 
         val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#0F172A") // Deep Navy fill
+            color = Color.parseColor("#0D1424")
         }
-        canvas.drawCircle(cx, cy, radius * 0.84f, fillPaint)
+        canvas.drawCircle(cx, cy, radius, fillPaint)
 
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#38BDF8") // Bright Sky/Cyan-Gold "V"
-            textSize = radius * 1.25f
+            color = Color.parseColor("#FBBF24")
+            textSize = radius * 1.32f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
             textAlign = Paint.Align.CENTER
         }

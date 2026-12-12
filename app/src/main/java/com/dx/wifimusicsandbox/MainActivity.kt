@@ -36,6 +36,10 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -106,6 +110,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableBorderlessEdgeToEdge()
         try {
             Shizuku.addRequestPermissionResultListener(shizukuPermListener)
         } catch (_: Throwable) {}
@@ -154,15 +159,28 @@ class MainActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
+    private fun enableBorderlessEdgeToEdge() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isStatusBarContrastEnforced = false
+            window.isNavigationBarContrastEnforced = false
+        }
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
+    }
+
     private fun dp(v: Int): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 
-    private fun cardBg(fillHex: String, strokeHex: String, radiusDp: Int = 16): GradientDrawable {
+    private fun cardBg(fillHex: String, @Suppress("UNUSED_PARAMETER") strokeHex: String = "", radiusDp: Int = 18): GradientDrawable {
         return GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
             cornerRadius = dp(radiusDp).toFloat()
             setColor(Color.parseColor(fillHex))
-            setStroke(dp(1), Color.parseColor(strokeHex))
         }
     }
 
@@ -329,6 +347,15 @@ class MainActivity : AppCompatActivity() {
         }
         bottomBar.addView(btnImport)
         root.addView(bottomBar)
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            topBar.setPadding(dp(18) + bars.left, dp(14) + bars.top, dp(18) + bars.right, dp(10))
+            bottomBar.setPadding(dp(16) + bars.left, dp(10), dp(16) + bars.right, dp(16) + bars.bottom)
+            insets
+        }
 
         return root
     }
