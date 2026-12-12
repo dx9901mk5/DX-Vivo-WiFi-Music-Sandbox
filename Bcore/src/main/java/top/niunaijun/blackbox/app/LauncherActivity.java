@@ -28,15 +28,19 @@ public class LauncherActivity extends Activity {
 
     public static void launch(Intent intent, int userId) {
         try {
+            String pkg = intent.getPackage();
+            if (pkg == null && intent.getComponent() != null) {
+                pkg = intent.getComponent().getPackageName();
+            }
             Intent splash = new Intent();
             splash.setClass(BlackBoxCore.getContext(), LauncherActivity.class);
             
             splash.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             splash.putExtra(LauncherActivity.KEY_INTENT, intent);
-            splash.putExtra(LauncherActivity.KEY_PKG, intent.getPackage());
+            splash.putExtra(LauncherActivity.KEY_PKG, pkg);
             splash.putExtra(LauncherActivity.KEY_USER_ID, userId);
             BlackBoxCore.getContext().startActivity(splash);
-            Slog.d(TAG, "LauncherActivity.launch() called for package: " + intent.getPackage());
+            Slog.d(TAG, "LauncherActivity.launch() called for package: " + pkg);
         } catch (Exception e) {
             Slog.e(TAG, "Error in LauncherActivity.launch()", e);
         }
@@ -56,6 +60,12 @@ public class LauncherActivity extends Activity {
             
             Intent launchIntent = intent.getParcelableExtra(KEY_INTENT);
             String packageName = intent.getStringExtra(KEY_PKG);
+            if (packageName == null && launchIntent != null) {
+                packageName = launchIntent.getPackage();
+                if (packageName == null && launchIntent.getComponent() != null) {
+                    packageName = launchIntent.getComponent().getPackageName();
+                }
+            }
             int userId = intent.getIntExtra(KEY_USER_ID, 0);
 
             if (launchIntent == null || packageName == null) {

@@ -22,8 +22,10 @@
    - 即時檢查 **Wi-Fi 音訊通道是否運行成功**（5GHz Wi-Fi Direct / `wlan_audio_status`）。
    - **非沙盒外部音樂偵測**：自動辨識當下正在播放的音訊是否來自「外層非沙盒音樂 App」，若誤在外層直接播放（無法觸發 Wi-Fi 無損白名單），立即彈出提醒橫幅並支援一鍵切換至沙盒版播放或一鍵拉入沙盒。
    - 底層內建原生 `AudioTrack` 與 `AAudio` 攔截器，即時顯示**來源音樂碼率**（kHz / bit / kbps）、**輸出音樂碼率**與**是否繞過強制 48kHz SRC**（亦支援選配授權 Shizuku 讀取硬體 HAL 層 `AudioFlinger` 精準數據）。
-3. **音樂 App 與系統／Google 組件分區管理 ＋ 一鍵登入 Google**：
-   - 沙盒內的「音樂 App」與「系統與 Google 基礎組件（GMS）」獨立分區收納，不混排干擾，並內建一鍵清理多餘附屬組件與 **「🔑 登入／管理沙盒 Google 帳號」** 直達入口。
+3. **音樂 App 與系統／Google 組件分區管理 ＋ 內建輕量 microG 一鍵登入 Google**：
+   - 沙盒內的「音樂 App」與「系統與 Google 基礎組件（microG）」獨立分區收納，不混排干擾。
+   - **免 Root 支援原版 YouTube Music 登入**：點擊「**🔑 登入／管理沙盒 Google 帳號**」會自動於沙盒內部獨立下載安裝輕量開源 `microG Services Core`（搭配沙盒內建 Google 簽章偽裝與 Android 16 權限／跨程序帳號橋接），**完全不影響手機外層原有 Google 服務**，直接從系統清單拉入 Play 商店原版 YouTube Music 即可登入播放！
+   - **亦相容外層 ReVanced microG 本體 App**：若手機外層已安裝 `ReVanced GmsCore / microG`＋`YT Music ReVanced`，直接把 ReVanced YT Music 拉入沙盒即可自動共用外層帳號，免重複登入。
 4. **專屬 `(V)` 角標桌面捷徑**：
    - 為沙盒內的音樂 App 建立直達桌面捷徑，**原圖示右下角自動加上無邊框 `V` 字標記**，捷徑名稱自動命名為 `App名稱(V)`（例如 `YT Music(V)`、`KKBOX(V)`，建立前可自由修改）。
 5. **固定正式簽章 ＋ R8 混淆精簡 ＋ GitHub 自動更新**：
@@ -33,7 +35,7 @@
 1. **拉入與播放**：安裝本 App 後，點擊底部 **「＋ 從系統清單拉入音樂 App」**，點選已安裝在手機上的音樂 App（或匯入本機 `.apk`）即可複製進沙盒並啟動播放。
 2. **沙盒獨立登入（Google / 串流帳號）**：
    - 沙盒擁有獨立隔離的儲存空間，**不會與外層手機共用登入狀態**。
-   - 若音樂 App 需要 Google 登入，直接點擊主畫面下方「系統與 Google 基礎組件」區塊中的 **「🔑 登入／管理沙盒 Google 帳號」** 即可啟用 GMS 並開啟 Google 登入畫面（針對 YouTube Music 亦完整相容匯入 ReVanced / GmsCore 版 APK 橋接外層 microG 登入）。
+   - 若使用 Play 商店原版 YouTube Music 等需要 Google 登入的 App，點擊主畫面下方「系統與 Google 基礎組件」區塊中的 **「⚡ 一鍵啟用 Google 服務並登入帳號」／「🔑 登入／管理沙盒 Google 帳號」**，沙盒會自動在獨立空間配置 `microG` 並開啟 Google 登入畫面（無須另外在手機外層安裝 microG）。若您手機外層原本就使用 `ReVanced microG + YT Music ReVanced`，直接將 ReVanced YT Music 拉入沙盒即可直接橋接外層 microG 帳號使用。
 3. **如何更新沙盒內的音樂 App**：
    - 當手機外層的音樂 App 從 Google Play 或應用商店更新版本後，打開本沙盒會自動提示 **「可同步更新」**（也可點擊該 App 右側 **「更多 ⋮ → 從系統同步更新此音樂 App」**），即可將新版複製覆蓋進沙盒並完整保留原有帳號與離線歌曲資料。
 4. **建立 `(V)` 桌面捷徑**：
@@ -60,8 +62,10 @@
    - Real-time check for **5GHz Wi-Fi Audio active state** (`wlan_audio_status` & P2P link).
    - **Non-Sandbox External Playback Detector**: Automatically detects when music is playing from an outer non-sandbox app instead of the sandbox, displaying an actionable banner to switch to the sandboxed copy or import it in 1 tap.
    - Built-in native `AudioTrack` & `AAudio` stream hooks display live **Source Bitrate** (kHz / bit / kbps), **Output Bitrate**, and **SRC Bypass status** (with optional Shizuku integration for hardware HAL `AudioFlinger` verification).
-3. **Separated System / GMS Zone & Direct Google Account Sign-In**:
-   - Non-music system/Google support components are cleanly isolated into a collapsible **"System & Google Services"** zone with a dedicated **"🔑 Google Account Sign-In (Sandbox)"** button and 1-tap cleanup of non-essential components.
+3. **Separated System / Google Zone & Built-in 1-Tap microG Google Sign-In**:
+   - Non-music system/Google support components are cleanly isolated into a collapsible **"System & Google Services"** zone.
+   - **No-Root Official YouTube Music Sign-In**: Tapping **"🔑 Google Account Sign-In (Sandbox)"** automatically provisions lightweight open-source `microG Services Core` inside the isolated sandbox with built-in Google signature spoofing & Android 16 account IPC bridging — completely isolated from your phone's outer GMS so unpatched Play Store YouTube Music logs in and plays seamlessly!
+   - **Also Compatible with Outer ReVanced microG**: If you already use external `ReVanced GmsCore / microG` + `YT Music ReVanced` on your phone, simply import ReVanced YT Music into the sandbox to share your outer microG login directly.
 4. **Custom `(V)` Badged Home Shortcuts**:
    - Pin direct launcher shortcuts for any sandboxed music app: automatically overlays a borderless **`V`** badge onto the bottom-right corner of the original icon and renames the shortcut to `AppName(V)` (e.g., `YT Music(V)`, `KKBOX(V)`).
 5. **Fixed Release Signature, R8 Shrinking & GitHub Auto-Updater**:
@@ -71,7 +75,7 @@
 1. **Import & Play**: Tap **"+ Import Music App from System"** at the bottom to copy any installed music app into the sandbox, then tap **Play**.
 2. **Separate Google / Account Sign-In**:
    - The sandbox uses isolated virtual storage and does **not** share your host phone's login state.
-   - Tap **"🔑 Google Account Sign-In (Sandbox)"** in the System & Google Services card (or Settings) to enable GMS and sign into Google inside the sandbox (ReVanced/GmsCore-patched YouTube Music APKs are also supported and bridge cleanly to microG).
+   - For unpatched Play Store YouTube Music, tap **"🔑 Google Account Sign-In (Sandbox)"** in the System & Google Services card (or Settings) to auto-configure sandbox `microG` and sign into your Google account (no external microG installation needed). If you already use external `ReVanced microG + YT Music ReVanced`, importing ReVanced YT Music directly bridges to your outer microG login as well.
 3. **Updating Sandboxed Music Apps**:
    - Whenever you update a music app on Google Play / system, open the sandbox and tap **"More ⋮ → Sync Update from System App"** (or the highlighted **Update Available** badge) to upgrade the sandboxed copy while keeping all account data and offline cache.
 4. **Desktop Shortcuts `(V)`**:

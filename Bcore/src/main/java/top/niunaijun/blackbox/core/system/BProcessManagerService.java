@@ -101,11 +101,20 @@ public class BProcessManagerService implements ISystemService {
 
     private int getUsingBPidL() {
         ActivityManager manager = (ActivityManager) BlackBoxCore.getContext().getSystemService(Context.ACTIVITY_SERVICE);
-        List<ActivityManager.RunningAppProcessInfo> runningAppProcesses = manager.getRunningAppProcesses();
+        List<ActivityManager.RunningAppProcessInfo> runningAppProcesses = manager != null ? manager.getRunningAppProcesses() : null;
         Set<Integer> usingPs = new HashSet<>();
-        for (ActivityManager.RunningAppProcessInfo runningAppProcess : runningAppProcesses) {
-            int i = parseBPid(runningAppProcess.processName);
-            usingPs.add(i);
+        if (runningAppProcesses != null) {
+            for (ActivityManager.RunningAppProcessInfo runningAppProcess : runningAppProcesses) {
+                int i = parseBPid(runningAppProcess.processName);
+                if (i >= 0) {
+                    usingPs.add(i);
+                }
+            }
+        }
+        for (ProcessRecord record : mPidsSelfLocked) {
+            if (record != null && record.bpid >= 0) {
+                usingPs.add(record.bpid);
+            }
         }
         for (int i = 0; i < ProxyManifest.FREE_COUNT; i++) {
             if (usingPs.contains(i)) {
@@ -192,10 +201,15 @@ public class BProcessManagerService implements ISystemService {
     public void onProcessDie(ProcessRecord record) {
         synchronized (mProcessLock) {
             record.kill();
-            Map<String, ProcessRecord> process = mProcessMap.get(record.buid);
+            int mapKey = BUserHandle.getUid(record.userId, record.buid);
+            Map<String, ProcessRecord> process = mProcessMap.get(mapKey);
+            if (process == null) {
+                process = mProcessMap.get(record.buid);
+            }
             if (process != null) {
                 process.remove(record.processName);
                 if (process.isEmpty()) {
+                    mProcessMap.remove(mapKey);
                     mProcessMap.remove(record.buid);
                 }
             }

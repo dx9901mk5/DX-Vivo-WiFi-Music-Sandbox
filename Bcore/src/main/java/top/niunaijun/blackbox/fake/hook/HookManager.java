@@ -68,6 +68,7 @@ import top.niunaijun.blackbox.fake.service.AudioPermissionProxy;
 import top.niunaijun.blackbox.fake.service.INetworkManagementServiceProxy;
 import top.niunaijun.blackbox.fake.service.INotificationManagerProxy;
 import top.niunaijun.blackbox.fake.service.IPackageManagerProxy;
+import top.niunaijun.blackbox.fake.service.IPermissionCheckerProxy;
 import top.niunaijun.blackbox.fake.service.IPermissionManagerProxy;
 import top.niunaijun.blackbox.fake.service.IPersistentDataBlockServiceProxy;
 import top.niunaijun.blackbox.fake.service.IPhoneSubInfoProxy;
@@ -206,6 +207,9 @@ public class HookManager {
             
             if (BuildCompat.isR()) {
                 addInjector(new IPermissionManagerProxy());
+            }
+            if (BuildCompat.isS()) {
+                addInjector(new IPermissionCheckerProxy());
             }
             
             if (BuildCompat.isQ()) {

@@ -19,6 +19,28 @@ public class MethodParameterUtils {
         return null;
     }
 
+    private static boolean isVirtualPackageFast(String pkg) {
+        if (pkg == null || pkg.isEmpty()) return false;
+        if (pkg.equals(BlackBoxCore.getHostPkg())) return false;
+        try {
+            String currentAppPkg = BActivityThread.getAppPackageName();
+            if (pkg.equals(currentAppPkg)) {
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        if ("com.google.android.gms".equals(pkg)
+                || "com.google.android.gsf".equals(pkg)
+                || "com.android.vending".equals(pkg)) {
+            return true;
+        }
+        try {
+            return BlackBoxCore.get().isInstalled(pkg, BlackBoxCore.getUserId());
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public static String replaceFirstAppPkg(Object[] args) {
         if (args == null) {
             return null;
@@ -26,7 +48,7 @@ public class MethodParameterUtils {
         for (int i = 0; i < args.length; i++) {
             if (args[i] instanceof String) {
                 String value = (String) args[i];
-                if (BlackBoxCore.get().isInstalled(value, BlackBoxCore.getUserId())) {
+                if (isVirtualPackageFast(value)) {
                     args[i] = BlackBoxCore.getHostPkg();
                     return value;
                 }
@@ -44,7 +66,7 @@ public class MethodParameterUtils {
                 continue;
             if (args[i] instanceof String) {
                 String value = (String) args[i];
-                if (BlackBoxCore.get().isInstalled(value, BlackBoxCore.getUserId())) {
+                if (isVirtualPackageFast(value)) {
                     args[i] = BlackBoxCore.getHostPkg();
                 }
             }

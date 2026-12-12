@@ -123,10 +123,18 @@ public final class AppInstrumentation extends BaseInstrumentationDelegate implem
         ActivityInfo info = BRActivity.get(activity).mActivityInfo();
         ContextCompat.fix(activity);
         forceActivityContextPackage(activity);
-        ensureActivityResourceContext(activity);
+        ensureActivityResourceContext(activity, info);
         ActivityCompat.fix(activity);
-        if (info.theme != 0) {
-            activity.getTheme().applyStyle(info.theme, true);
+        int themeRes = info != null ? info.getThemeResource() : 0;
+        if (themeRes != 0) {
+            try {
+                activity.setTheme(themeRes);
+            } catch (Throwable ignored) {
+            }
+            try {
+                activity.getTheme().applyStyle(themeRes, true);
+            } catch (Throwable ignored) {
+            }
         }
         ActivityManagerCompat.setActivityOrientation(activity, info.screenOrientation);
     }
@@ -161,31 +169,71 @@ public final class AppInstrumentation extends BaseInstrumentationDelegate implem
         }
     }
 
-    private void ensureActivityResourceContext(Activity activity) {
+    private void ensureActivityResourceContext(Activity activity, ActivityInfo info) {
         if (activity == null) {
             return;
         }
 
-        ApplicationInfo appInfo;
-        try {
-            appInfo = activity.getApplicationInfo();
-        } catch (Throwable ignored) {
+        ApplicationInfo appInfo = (info != null && info.applicationInfo != null) ? info.applicationInfo : null;
+        if (appInfo == null) {
+            try {
+                appInfo = activity.getApplicationInfo();
+            } catch (Throwable ignored) {
+                return;
+            }
+        }
+        if (appInfo == null) {
             return;
         }
 
-        if (appInfo == null || appInfo.labelRes == 0) {
+        String pkg = activity.getPackageName();
+        int themeRes = info != null ? info.getThemeResource() : appInfo.theme;
+
+        // For sandboxed microG / FakeStore (whose package name collides with outer OS stock GMS/Vending),
+        // construct a pure AssetManager + Resources directly from the sandbox APK so outer ROM RRO overlays
+        // or cached split resource tables can never corrupt Theme.AppCompat attributes.
+        if (("com.google.android.gms".equals(pkg) || "com.android.vending".equals(pkg))
+                && !TextUtils.isEmpty(appInfo.sourceDir)
+                && !appInfo.sourceDir.startsWith("/data/app/")
+                && !appInfo.sourceDir.startsWith("/product/")
+                && !appInfo.sourceDir.startsWith("/system/")) {
+            try {
+                android.content.res.AssetManager am = android.content.res.AssetManager.class.newInstance();
+                java.lang.reflect.Method addAssetPath = android.content.res.AssetManager.class.getMethod("addAssetPath", String.class);
+                addAssetPath.invoke(am, appInfo.sourceDir);
+                Resources baseRes = activity.getResources();
+                Resources cleanRes = new Resources(
+                        am,
+                        baseRes != null ? baseRes.getDisplayMetrics() : BlackBoxCore.getContext().getResources().getDisplayMetrics(),
+                        baseRes != null ? baseRes.getConfiguration() : BlackBoxCore.getContext().getResources().getConfiguration()
+                );
+                forceResourcesOnContextChain(activity, cleanRes);
+                if (activity.getApplication() != null) {
+                    forceResourcesOnContextChain(activity.getApplication(), cleanRes);
+                }
+                return;
+            } catch (Throwable t) {
+                Log.w(TAG, "Direct AssetManager resource build failed for " + pkg, t);
+            }
+        }
+
+        if (appInfo.labelRes == 0 && themeRes == 0) {
             return;
         }
 
         Resources currentRes;
         try {
             currentRes = activity.getResources();
-            currentRes.getText(appInfo.labelRes);
+            if (appInfo.labelRes != 0) {
+                currentRes.getText(appInfo.labelRes);
+            }
+            if (themeRes != 0) {
+                currentRes.getResourceName(themeRes);
+            }
             return;
         } catch (Throwable ignored) {
         }
 
-        String pkg = activity.getPackageName();
         if (TextUtils.isEmpty(pkg)) {
             return;
         }

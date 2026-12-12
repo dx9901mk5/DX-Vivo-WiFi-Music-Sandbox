@@ -143,7 +143,11 @@ public class ActivityStack {
             return startActivityInNewTaskLocked(userId, intent, activityInfo, resultTo, launchModeFlags);
         }
         
-        mAms.moveTaskToFront(taskRecord.id, 0);
+        try {
+            mAms.moveTaskToFront(taskRecord.id, 0);
+        } catch (Throwable e) {
+            Slog.w(TAG, "moveTaskToFront ignored: " + e.getMessage());
+        }
 
         boolean notStartToFront = false;
         if (clearTop || singleTop || clearTask) {
@@ -308,15 +312,62 @@ public class ActivityStack {
     private int realStartActivityLocked(IInterface appThread, Intent intent, String resolvedType,
                                         IBinder resultTo, String resultWho, int requestCode, int flags,
                                         Bundle options) {
-        try {
-            flags &= ~ActivityManagerCompat.START_FLAG_DEBUG;
-            flags &= ~ActivityManagerCompat.START_FLAG_NATIVE_DEBUGGING;
-            flags &= ~ActivityManagerCompat.START_FLAG_TRACK_ALLOCATION;
+        flags &= ~ActivityManagerCompat.START_FLAG_DEBUG;
+        flags &= ~ActivityManagerCompat.START_FLAG_NATIVE_DEBUGGING;
+        flags &= ~ActivityManagerCompat.START_FLAG_TRACK_ALLOCATION;
 
-            BRIActivityManager.get(BRActivityManagerNative.get().getDefault()).startActivity(appThread, BlackBoxCore.getHostPkg(), intent,
-                    resolvedType, resultTo, resultWho, requestCode, flags, null, options);
+        Object[] serviceCandidates = new Object[2];
+        try {
+            Class<?> atmClass = Class.forName("android.app.ActivityTaskManager");
+            java.lang.reflect.Method getService = atmClass.getDeclaredMethod("getService");
+            getService.setAccessible(true);
+            serviceCandidates[0] = getService.invoke(null);
+        } catch (Throwable ignored) {
+        }
+        try {
+            serviceCandidates[1] = BRActivityManagerNative.get().getDefault();
+        } catch (Throwable ignored) {
+        }
+
+        for (Object service : serviceCandidates) {
+            if (service == null) continue;
+            for (java.lang.reflect.Method m : service.getClass().getMethods()) {
+                if (!"startActivity".equals(m.getName())) continue;
+                Class<?>[] pt = m.getParameterTypes();
+                try {
+                    Object res = null;
+                    if (pt.length == 11) {
+                        res = m.invoke(service, appThread, BlackBoxCore.getHostPkg(), null,
+                                intent, resolvedType, resultTo, resultWho, requestCode, flags, null, options);
+                        if (res instanceof Integer && ((Integer) res) < 0 && resultTo != null) {
+                            Slog.w(TAG, "11-arg startActivity returned " + res + ", retrying with NEW_TASK");
+                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            res = m.invoke(service, appThread, BlackBoxCore.getHostPkg(), null,
+                                    intent, resolvedType, null, null, -1, flags, null, options);
+                        }
+                        if (res instanceof Integer && ((Integer) res) >= 0) {
+                            return (Integer) res;
+                        }
+                    } else if (pt.length == 10) {
+                        res = m.invoke(service, appThread, BlackBoxCore.getHostPkg(),
+                                intent, resolvedType, resultTo, resultWho, requestCode, flags, null, options);
+                        if (res instanceof Integer && ((Integer) res) >= 0) {
+                            return (Integer) res;
+                        }
+                    }
+                } catch (Throwable e) {
+                    Throwable cause = (e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null)
+                            ? e.getCause() : e;
+                    Slog.w(TAG, "realStartActivityLocked via " + service.getClass().getSimpleName() + " failed: " + cause.getMessage());
+                }
+            }
+        }
+
+        try {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            BlackBoxCore.getContext().startActivity(intent, options);
         } catch (Throwable e) {
-            e.printStackTrace();
+            Slog.e(TAG, "Fallback Context.startActivity failed", e);
         }
         return 0;
     }

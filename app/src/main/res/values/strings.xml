@@ -68,7 +68,16 @@
     <string name="google_accounts_logged_in">Signed-in Sandbox Google Account: %1$s</string>
     <string name="google_accounts_none">No Google account signed in inside sandbox yet</string>
     <string name="google_login_launching">Opening Google Sign-In inside sandbox...</string>
-    <string name="google_login_fail">Could not open Google Sign-In. Please ensure Google Play Services / Play Store is installed on your phone.</string>
+    <string name="google_login_fail">Failed to open Sandbox Google Services: %1$s</string>
+    <string name="microg_dialog_title">Setting Up Sandbox Google Services (microG)</string>
+    <string name="microg_status_preparing">Checking sandbox Google Services...</string>
+    <string name="microg_status_cleaning_legacy">Cleaning incompatible legacy GMS packages...</string>
+    <string name="microg_status_downloading_core">Downloading lightweight Sandbox Google Services (microG)... %1$d%%</string>
+    <string name="microg_status_downloading_companion">Downloading Sandbox Play Companion... %1$d%%</string>
+    <string name="microg_status_installing">Installing microG &amp; enabling Google signature spoofing...</string>
+    <string name="microg_manage_title">Manage Sandbox Google Account</string>
+    <string name="microg_opt_add_account">➕ Add / Sign in to Google Account</string>
+    <string name="microg_opt_open_settings">⚙ Open microG Settings &amp; Self-Check</string>
 
     <!-- App Menu & Dialogs -->
     <string name="menu_sync_update">Sync Update from System App</string>

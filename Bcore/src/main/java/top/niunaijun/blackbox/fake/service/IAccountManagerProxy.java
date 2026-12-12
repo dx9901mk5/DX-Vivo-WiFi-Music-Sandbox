@@ -124,6 +124,63 @@ public class IAccountManagerProxy extends BinderInvocationStub {
         }
     }
 
+    @ProxyMethod("getAccounts")
+    public static class getAccounts extends MethodHook {
+
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            String type = (args != null && args.length > 0 && args[0] instanceof String) ? (String) args[0] : null;
+            return BAccountManager.get().getAccountsAsUser(type);
+        }
+    }
+
+    @ProxyMethod("hasFeatures")
+    public static class hasFeatures extends MethodHook {
+
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            final IAccountManagerResponse origResponse = (IAccountManagerResponse) args[0];
+            final Account targetAccount = (Account) args[1];
+            final String[] features = (String[]) args[2];
+            if (origResponse == null || targetAccount == null) {
+                return 0;
+            }
+            IAccountManagerResponse wrapper = new IAccountManagerResponse.Stub() {
+                @Override
+                public void onResult(Bundle value) {
+                    boolean matched = false;
+                    if (value != null) {
+                        android.os.Parcelable[] arr = value.getParcelableArray(android.accounts.AccountManager.KEY_ACCOUNTS);
+                        if (arr != null) {
+                            for (android.os.Parcelable p : arr) {
+                                if (targetAccount.equals(p)) {
+                                    matched = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    Bundle out = new Bundle();
+                    out.putBoolean(android.accounts.AccountManager.KEY_BOOLEAN_RESULT, matched);
+                    try {
+                        origResponse.onResult(out);
+                    } catch (Throwable ignored) {
+                    }
+                }
+
+                @Override
+                public void onError(int errorCode, String errorMessage) {
+                    try {
+                        origResponse.onError(errorCode, errorMessage);
+                    } catch (Throwable ignored) {
+                    }
+                }
+            };
+            BAccountManager.get().getAccountsByFeatures(wrapper, targetAccount.type, features);
+            return 0;
+        }
+    }
+
     @ProxyMethod("addAccountExplicitly")
     public static class addAccountExplicitly extends MethodHook {
 

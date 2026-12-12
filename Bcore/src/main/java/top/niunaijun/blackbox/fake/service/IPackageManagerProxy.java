@@ -349,8 +349,11 @@ public class IPackageManagerProxy extends BinderInvocationStub {
                         PackageInfo real = tryGetRealHostPackageInfo(who, method, args);
                         if (real != null) {
                             attachSigningInfo(vPkg, real);
+                        } else {
+                            attachFakeSignatureFromMetaDataIfPresent(vPkg);
                         }
                     }
+                    grantVirtualSandboxPermissions(vPkg);
                     return vPkg;
                 }
                 PackageInfo fake = createFakeGooglePlayServicesPackageInfo();
@@ -369,20 +372,12 @@ public class IPackageManagerProxy extends BinderInvocationStub {
                     PackageInfo real = tryGetRealHostPackageInfo(who, method, args);
                     if (real != null) {
                         attachSigningInfo(packageInfo, real);
+                    } else {
+                        attachFakeSignatureFromMetaDataIfPresent(packageInfo);
                     }
                 }
                 
-                if (packageInfo.requestedPermissions != null && packageInfo.requestedPermissionsFlags != null) {
-                    for (int i = 0; i < packageInfo.requestedPermissions.length; i++) {
-                        String perm = packageInfo.requestedPermissions[i];
-                        if (perm != null && (perm.equals(android.Manifest.permission.RECORD_AUDIO)
-                                || perm.equals("android.permission.FOREGROUND_SERVICE_MICROPHONE")
-                                || perm.equals(android.Manifest.permission.MODIFY_AUDIO_SETTINGS)
-                                || perm.equals(android.Manifest.permission.CAPTURE_AUDIO_OUTPUT))) {
-                            packageInfo.requestedPermissionsFlags[i] |= PackageInfo.REQUESTED_PERMISSION_GRANTED;
-                        }
-                    }
-                }
+                grantVirtualSandboxPermissions(packageInfo);
                 return packageInfo;
             }
             if (AppSystemEnv.isOpenPackage(packageName)) {
@@ -441,6 +436,72 @@ public class IPackageManagerProxy extends BinderInvocationStub {
             try {
                 if (source.signatures != null && source.signatures.length > 0) {
                     target.signatures = source.signatures;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        private void grantVirtualSandboxPermissions(PackageInfo packageInfo) {
+            if (packageInfo == null || packageInfo.requestedPermissions == null || packageInfo.requestedPermissionsFlags == null) {
+                return;
+            }
+            for (int i = 0; i < packageInfo.requestedPermissions.length && i < packageInfo.requestedPermissionsFlags.length; i++) {
+                String perm = packageInfo.requestedPermissions[i];
+                if (perm != null && (perm.equals(android.Manifest.permission.RECORD_AUDIO)
+                        || perm.equals("android.permission.FOREGROUND_SERVICE_MICROPHONE")
+                        || perm.equals(android.Manifest.permission.MODIFY_AUDIO_SETTINGS)
+                        || perm.equals(android.Manifest.permission.CAPTURE_AUDIO_OUTPUT)
+                        || perm.equals("android.permission.FAKE_PACKAGE_SIGNATURE")
+                        || perm.equals("org.microg.gms.permission.FAKE_PACKAGE_SIGNATURE")
+                        || IPermissionCheckerProxy.isSandboxInternalPermissionGranted(perm))) {
+                    packageInfo.requestedPermissionsFlags[i] |= PackageInfo.REQUESTED_PERMISSION_GRANTED;
+                }
+            }
+        }
+
+        private void attachFakeSignatureFromMetaDataIfPresent(PackageInfo target) {
+            if (target == null) return;
+            try {
+                ApplicationInfo ai = target.applicationInfo;
+                if (ai == null || ai.metaData == null) {
+                    PackageInfo withMeta = BlackBoxCore.getBPackageManager().getPackageInfo(
+                            target.packageName, PackageManager.GET_META_DATA, BlackBoxCore.getUserId());
+                    if (withMeta != null) {
+                        ai = withMeta.applicationInfo;
+                    }
+                }
+                if (ai == null) return;
+                String fakeSig = null;
+                if (ai.metaData != null) {
+                    Object raw = ai.metaData.get("fake-signature");
+                    if (raw instanceof String) {
+                        fakeSig = (String) raw;
+                    } else if (raw instanceof Integer && ((Integer) raw) != 0 && ai.sourceDir != null) {
+                        android.content.res.AssetManager am = android.content.res.AssetManager.class.newInstance();
+                        Method addAssetPath = android.content.res.AssetManager.class.getMethod("addAssetPath", String.class);
+                        addAssetPath.invoke(am, ai.sourceDir);
+                        Context ctx = BlackBoxCore.getContext();
+                        android.content.res.Resources res = new android.content.res.Resources(
+                                am,
+                                ctx != null ? ctx.getResources().getDisplayMetrics() : null,
+                                ctx != null ? ctx.getResources().getConfiguration() : null);
+                        fakeSig = res.getString((Integer) raw);
+                    }
+                }
+                if (fakeSig == null || fakeSig.isEmpty()) return;
+                android.content.pm.Signature sig = new android.content.pm.Signature(fakeSig);
+                target.signatures = new android.content.pm.Signature[]{sig};
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+                    try {
+                        Class<?> sdClass = Class.forName("android.content.pm.PackageParser$SigningDetails");
+                        java.lang.reflect.Constructor<?> sdCtor = sdClass.getConstructor(
+                                android.content.pm.Signature[].class, int.class);
+                        Object sd = sdCtor.newInstance(target.signatures, 2);
+                        java.lang.reflect.Constructor<android.content.pm.SigningInfo> siCtor =
+                                android.content.pm.SigningInfo.class.getConstructor(sdClass);
+                        target.signingInfo = siCtor.newInstance(sd);
+                    } catch (Throwable ignored) {
+                    }
                 }
             } catch (Throwable ignored) {
             }
@@ -713,6 +774,51 @@ public class IPackageManagerProxy extends BinderInvocationStub {
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             int uid = (Integer) args[0];
             if (uid == BlackBoxCore.getHostUid()) {
+                int callingPid = android.os.Binder.getCallingPid();
+                int myPid = android.os.Process.myPid();
+                String selfPkg = BActivityThread.getAppPackageName();
+                boolean isCrossProcess = callingPid > 0 && callingPid != myPid;
+                boolean isGmsOrVending = "com.google.android.gms".equals(selfPkg)
+                        || "com.android.vending".equals(selfPkg);
+
+                if (isCrossProcess || isGmsOrVending) {
+                    java.util.LinkedHashSet<String> pkgs = new java.util.LinkedHashSet<>();
+                    if (isCrossProcess) {
+                        try {
+                            top.niunaijun.blackbox.entity.am.RunningAppProcessInfo running =
+                                    BlackBoxCore.getBActivityManager().getRunningAppProcesses(selfPkg, BlackBoxCore.getUserId());
+                            if (running != null && running.mAppProcessInfoList != null) {
+                                for (android.app.ActivityManager.RunningAppProcessInfo pi : running.mAppProcessInfoList) {
+                                    if (pi != null && pi.pid == callingPid && pi.pkgList != null) {
+                                        for (String p : pi.pkgList) {
+                                            if (p != null && !p.isEmpty()) pkgs.add(p);
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                    if (selfPkg != null && !selfPkg.isEmpty()) {
+                        pkgs.add(selfPkg);
+                    }
+                    try {
+                        List<PackageInfo> installed = BlackBoxCore.getBPackageManager()
+                                .getInstalledPackages(0, BlackBoxCore.getUserId());
+                        if (installed != null) {
+                            for (PackageInfo pi : installed) {
+                                if (pi != null && pi.packageName != null && !pi.packageName.isEmpty()) {
+                                    pkgs.add(pi.packageName);
+                                }
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    if (!pkgs.isEmpty()) {
+                        return pkgs.toArray(new String[0]);
+                    }
+                }
+
                 args[0] = BActivityThread.getBUid();
                 uid = (int) args[0];
             }
@@ -746,12 +852,33 @@ public class IPackageManagerProxy extends BinderInvocationStub {
 
 
 
+    @ProxyMethod("checkUidPermission")
+    public static class CheckUidPermission extends MethodHook {
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            if (args != null && args.length > 0 && args[0] instanceof String) {
+                String permission = (String) args[0];
+                if (IPermissionCheckerProxy.isSandboxInternalPermissionGranted(permission)
+                        || isAudioPermission(permission)
+                        || isStorageOrMediaPermission(permission)
+                        || isNotificationOrXiaomiPermission(permission)) {
+                    return PackageManager.PERMISSION_GRANTED;
+                }
+            }
+            return method.invoke(who, args);
+        }
+    }
+
     @ProxyMethod("checkPermission")
     public static class SimpleAudioPermissionHook extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             String permission = (String) args[0];
             String packageName = (String) args[1];
+
+            if (IPermissionCheckerProxy.isSandboxInternalPermissionGranted(permission)) {
+                return PackageManager.PERMISSION_GRANTED;
+            }
             
             
             if (isAudioPermission(permission)) {

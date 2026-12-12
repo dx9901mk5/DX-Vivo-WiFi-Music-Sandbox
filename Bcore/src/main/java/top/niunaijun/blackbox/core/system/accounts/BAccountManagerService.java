@@ -199,29 +199,30 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
     @Override
     public AuthenticatorDescription[] getAuthenticatorTypes(int userId) throws RemoteException {
-        
-        BUserAccounts userAccounts = getUserAccounts(userId);
-        List<AuthenticatorDescription> authenticatorDescriptions = new ArrayList<>();
-        synchronized (userAccounts.lock) {
-            for (BAccount account : userAccounts.accounts) {
-                AuthenticatorInfo authenticatorInfo = mAuthenticatorCache.authenticators.get(account.account.type);
-                if (authenticatorInfo != null) {
+        synchronized (mAuthenticatorCache.authenticators) {
+            if (mAuthenticatorCache.authenticators.isEmpty()) {
+                loadAuthenticatorCache(null);
+            }
+            List<AuthenticatorDescription> authenticatorDescriptions = new ArrayList<>();
+            for (AuthenticatorInfo authenticatorInfo : mAuthenticatorCache.authenticators.values()) {
+                if (authenticatorInfo != null && authenticatorInfo.desc != null) {
                     authenticatorDescriptions.add(authenticatorInfo.desc);
                 }
             }
+            return authenticatorDescriptions.toArray(new AuthenticatorDescription[0]);
         }
-        return authenticatorDescriptions.toArray(new AuthenticatorDescription[]{});
     }
 
     @Override
     public Account[] getAccountsForPackage(String packageName, int uid, int userId) throws RemoteException {
-        
         BUserAccounts userAccounts = getUserAccounts(userId);
         List<Account> accounts = new ArrayList<>();
         synchronized (userAccounts.lock) {
             for (BAccount account : userAccounts.accounts) {
                 Integer visibility = account.visibility.get(packageName);
-                if (visibility != null && visibility == AccountManager.VISIBILITY_VISIBLE) {
+                if (visibility == null
+                        || visibility == AccountManager.VISIBILITY_VISIBLE
+                        || visibility == AccountManager.VISIBILITY_USER_MANAGED_VISIBLE) {
                     accounts.add(account.account);
                 }
             }
@@ -231,14 +232,15 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
     @Override
     public Account[] getAccountsByTypeForPackage(String type, String packageName, int userId) throws RemoteException {
-        
         BUserAccounts userAccounts = getUserAccounts(userId);
         List<Account> accounts = new ArrayList<>();
         synchronized (userAccounts.lock) {
             for (BAccount account : userAccounts.accounts) {
                 if (account.account.type.equals(type)) {
                     Integer visibility = account.visibility.get(packageName);
-                    if (visibility != null && visibility == AccountManager.VISIBILITY_VISIBLE) {
+                    if (visibility == null
+                            || visibility == AccountManager.VISIBILITY_VISIBLE
+                            || visibility == AccountManager.VISIBILITY_USER_MANAGED_VISIBLE) {
                         accounts.add(account.account);
                     }
                 }
@@ -253,7 +255,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
         List<Account> accounts = new ArrayList<>();
         synchronized (userAccounts.lock) {
             for (BAccount account : userAccounts.accounts) {
-                if (account.account.type.equals(accountType)) {
+                if (accountType == null || account.account.type.equals(accountType)) {
                     accounts.add(account.account);
                 }
             }
@@ -538,10 +540,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
         
         final String callerPkg = loginOptions.getString(AccountManager.KEY_ANDROID_PACKAGE_NAME);
-
-        
-        loginOptions.putInt(AccountManager.KEY_CALLER_UID, Binder.getCallingUid());
-        loginOptions.putInt(AccountManager.KEY_CALLER_PID, Binder.getCallingPid());
+        populateCallerOptions(loginOptions);
 
         if (notifyOnAuthFailure) {
             loginOptions.putBoolean(AccountManagerCompat.KEY_NOTIFY_ON_FAILURE, true);
@@ -654,16 +653,48 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
         }.bind();
     }
 
+    private void populateCallerOptions(Bundle options) {
+        if (options == null) return;
+        int callingPid = Binder.getCallingPid();
+        int callingUid = Binder.getCallingUid();
+        ProcessRecord proc = BProcessManagerService.get().findProcessByPid(callingPid);
+        if (proc != null) {
+            callingUid = BUserHandle.getUid(proc.userId, proc.buid);
+            if (!options.containsKey(AccountManager.KEY_ANDROID_PACKAGE_NAME)) {
+                options.putString(AccountManager.KEY_ANDROID_PACKAGE_NAME, proc.getPackageName());
+            }
+        } else {
+            int vendingAppId = mPms.getAppId("com.android.vending");
+            if (vendingAppId > 0) {
+                callingUid = vendingAppId;
+                if (!options.containsKey(AccountManager.KEY_ANDROID_PACKAGE_NAME)) {
+                    options.putString(AccountManager.KEY_ANDROID_PACKAGE_NAME, "com.android.vending");
+                }
+            } else {
+                int gmsAppId = mPms.getAppId("com.google.android.gms");
+                if (gmsAppId > 0) {
+                    callingUid = gmsAppId;
+                    if (!options.containsKey(AccountManager.KEY_ANDROID_PACKAGE_NAME)) {
+                        options.putString(AccountManager.KEY_ANDROID_PACKAGE_NAME, "com.google.android.gms");
+                    }
+                }
+            }
+        }
+        options.putInt(AccountManager.KEY_CALLER_UID, callingUid);
+        options.putInt(AccountManager.KEY_CALLER_PID, callingPid);
+    }
+
     @Override
     public void addAccount(IAccountManagerResponse response, String accountType, String authTokenType, String[] requiredFeatures, boolean expectActivityLaunch, Bundle optionsIn, int userId) throws RemoteException {
         if (response == null) throw new IllegalArgumentException("response is null");
         if (accountType == null) throw new IllegalArgumentException("accountType is null");
 
-
-
         final Bundle options = (optionsIn == null) ? new Bundle() : optionsIn;
-
-
+        populateCallerOptions(options);
+        Slog.i(TAG, "addAccount: type=" + accountType + " tokenType=" + authTokenType
+                + " expectLaunch=" + expectActivityLaunch
+                + " callerUid=" + options.getInt(AccountManager.KEY_CALLER_UID)
+                + " callerPkg=" + options.getString(AccountManager.KEY_ANDROID_PACKAGE_NAME));
 
         BUserAccounts accounts = getUserAccounts(userId);
         new Session(accounts, response, accountType, expectActivityLaunch,
@@ -671,6 +702,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
                 false , true ) {
             @Override
             public void run() throws RemoteException {
+                Slog.i(TAG, "Session.run -> mAuthenticator.addAccount(" + mAccountType + ")");
                 mAuthenticator.addAccount(this, mAccountType, authTokenType, requiredFeatures,
                         options);
             }
@@ -686,7 +718,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
     @Override
     public void addAccountAsUser(IAccountManagerResponse response, String accountType, String authTokenType, String[] requiredFeatures, boolean expectActivityLaunch, Bundle options, int userId) throws RemoteException {
-        
+        addAccount(response, accountType, authTokenType, requiredFeatures, expectActivityLaunch, options, userId);
     }
 
     @Override
@@ -736,7 +768,21 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
     @Override
     public void confirmCredentialsAsUser(IAccountManagerResponse response, Account account, Bundle options, boolean expectActivityLaunch, int userId) throws RemoteException {
-        
+        if (response == null) throw new IllegalArgumentException("response is null");
+        if (account == null) throw new IllegalArgumentException("account is null");
+        BUserAccounts accounts = getUserAccounts(userId);
+        new Session(accounts, response, account.type, expectActivityLaunch,
+                true, account.name, true, true) {
+            @Override
+            public void run() throws RemoteException {
+                mAuthenticator.confirmCredentials(this, account, options);
+            }
+
+            @Override
+            protected String toDebugString(long now) {
+                return super.toDebugString(now) + ", confirmCredentials, " + account;
+            }
+        }.bind();
     }
 
     @Override
@@ -949,10 +995,11 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
         BUserAccounts userAccounts = getUserAccounts(userId);
         synchronized (userAccounts.lock) {
             for (BAccount account : userAccounts.accounts) {
-                if (account.account.type.equals(accountType)) {
-                    Integer integer = userAccounts.getVisibility(account.account).get(packageName);
-                    if (integer != null)
-                        hashMap.put(account.account, integer);
+                if (accountType == null || account.account.type.equals(accountType)) {
+                    Integer visibility = resolveAccountVisibility(account.account, packageName, userAccounts);
+                    if (visibility != null && visibility != AccountManager.VISIBILITY_NOT_VISIBLE) {
+                        hashMap.put(account.account, visibility);
+                    }
                 }
             }
         }
@@ -984,7 +1031,8 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
             bAccount.password = password;
             if (extras != null) {
                 for (String key : extras.keySet()) {
-                    final String value = extras.getString(key);
+                    final Object raw = extras.get(key);
+                    final String value = (raw != null) ? String.valueOf(raw) : null;
                     bAccount.insertExtra(key, value);
                 }
             }
@@ -1085,7 +1133,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
         if (AccountManager.VISIBILITY_UNDEFINED != visibility) {
             return visibility;
         }
-        return AccountManager.VISIBILITY_NOT_VISIBLE;
+        return AccountManager.VISIBILITY_VISIBLE;
     }
 
     
@@ -1295,6 +1343,9 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
         @Override
         public void onResult(Bundle result) {
+            Slog.i(TAG, "Session.onResult: keys=" + (result != null ? result.keySet() : "null")
+                    + " errCode=" + (result != null ? result.getInt(AccountManager.KEY_ERROR_CODE, -1) : -1)
+                    + " errMsg=" + (result != null ? result.getString(AccountManager.KEY_ERROR_MESSAGE) : "null"));
             mNumResults++;
             if (result == null) {
                 onError(AccountManager.ERROR_CODE_INVALID_RESPONSE, "null bundle");
@@ -1374,14 +1425,28 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
     }
 
     public void loadAuthenticatorCache(String packageName) {
-        mAuthenticatorCache.authenticators.clear();
-        Intent intent = new Intent(AccountManager.ACTION_AUTHENTICATOR_INTENT);
-        if (packageName != null) {
-            intent.setPackage(packageName);
+        synchronized (mAuthenticatorCache.authenticators) {
+            if (packageName == null) {
+                mAuthenticatorCache.authenticators.clear();
+            } else {
+                Iterator<Map.Entry<String, AuthenticatorInfo>> it = mAuthenticatorCache.authenticators.entrySet().iterator();
+                while (it.hasNext()) {
+                    Map.Entry<String, AuthenticatorInfo> entry = it.next();
+                    if (entry.getValue() != null
+                            && entry.getValue().serviceInfo != null
+                            && packageName.equals(entry.getValue().serviceInfo.packageName)) {
+                        it.remove();
+                    }
+                }
+            }
+            Intent intent = new Intent(AccountManager.ACTION_AUTHENTICATOR_INTENT);
+            if (packageName != null) {
+                intent.setPackage(packageName);
+            }
+            generateServicesMap(
+                    mPms.queryIntentServices(intent, PackageManager.GET_META_DATA, BUserHandle.USER_ALL),
+                    mAuthenticatorCache.authenticators, new RegisteredServicesParser());
         }
-        generateServicesMap(
-                mPms.queryIntentServices(intent, PackageManager.GET_META_DATA, BUserHandle.USER_ALL),
-                mAuthenticatorCache.authenticators, new RegisteredServicesParser());
     }
 
     private void generateServicesMap(List<ResolveInfo> services, Map<String, AuthenticatorInfo> map,
@@ -1483,8 +1548,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
         
         protected boolean checkKeyIntent(int authUid, Intent intent) {
-            
-            
+            if (intent == null) return false;
             if (intent.getClipData() == null) {
                 intent.setClipData(ClipData.newPlainText(null, null));
             }
@@ -1496,9 +1560,16 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
             try {
                 ResolveInfo resolveInfo = mPms.resolveActivity(intent, 0, null, mAccounts.userId);
                 if (resolveInfo == null) {
-                    return false;
+                    List<ResolveInfo> candidates = mPms.queryIntentActivities(intent, 0, null, mAccounts.userId);
+                    if (candidates != null && !candidates.isEmpty() && candidates.get(0).activityInfo != null) {
+                        resolveInfo = candidates.get(0);
+                        intent.setComponent(new ComponentName(resolveInfo.activityInfo.packageName, resolveInfo.activityInfo.name));
+                    }
                 }
-                
+                Slog.i(TAG, "checkKeyIntent: intent=" + intent + " resolved=" + (resolveInfo != null ? resolveInfo.activityInfo : "null"));
+                return true;
+            } catch (Throwable e) {
+                Slog.w(TAG, "checkKeyIntent fallback: " + e.getMessage());
                 return true;
             } finally {
                 Binder.restoreCallingIdentity(bid);
@@ -1554,7 +1625,10 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
         private void unbind() {
             if (mAuthenticator != null) {
                 mAuthenticator = null;
-                mContext.unbindService(this);
+                try {
+                    mContext.unbindService(this);
+                } catch (Throwable ignored) {
+                }
             }
         }
 
@@ -1564,10 +1638,12 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
         @Override
         public void onServiceConnected(ComponentName name, IBinder service) {
+            Slog.i(TAG, "Session.onServiceConnected: " + name + " binder=" + service);
             mAuthenticator = IAccountAuthenticator.Stub.asInterface(service);
             try {
                 run();
             } catch (RemoteException e) {
+                Slog.e(TAG, "Session.run RemoteException", e);
                 onError(AccountManager.ERROR_CODE_REMOTE_EXCEPTION,
                         "remote exception");
             }
@@ -1609,6 +1685,9 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
         @Override
         public void onResult(Bundle result) {
+            Slog.i(TAG, "Session.onResult: keys=" + (result != null ? result.keySet() : "null")
+                    + " errCode=" + (result != null ? result.getInt(AccountManager.KEY_ERROR_CODE, -1) : -1)
+                    + " errMsg=" + (result != null ? result.getString(AccountManager.KEY_ERROR_MESSAGE) : "null"));
             mNumResults++;
             Intent intent = null;
             if (result != null) {
@@ -1708,6 +1787,7 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
         @Override
         public void onError(int errorCode, String errorMessage) {
+            Slog.w(TAG, "Session.onError: code=" + errorCode + " msg=" + errorMessage);
             mNumErrors++;
             IAccountManagerResponse response = getResponseAndClose();
             if (response != null) {
@@ -1731,44 +1811,42 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
 
         
         private boolean bindToAuthenticator(String authenticatorType) {
-            AuthenticatorInfo authenticatorInfo = mAuthenticatorCache.authenticators.get(authenticatorType);
-            if (authenticatorInfo == null) {
-                if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                    Log.v(TAG, "there is no authenticator for " + authenticatorType
-                            + ", bailing out");
+            AuthenticatorInfo authenticatorInfo;
+            synchronized (mAuthenticatorCache.authenticators) {
+                authenticatorInfo = mAuthenticatorCache.authenticators.get(authenticatorType);
+                if (authenticatorInfo == null) {
+                    loadAuthenticatorCache(null);
+                    authenticatorInfo = mAuthenticatorCache.authenticators.get(authenticatorType);
                 }
+            }
+            if (authenticatorInfo == null) {
+                Slog.w(TAG, "there is no authenticator for " + authenticatorType + ", bailing out");
                 return false;
             }
-
-
-
-
-
-
-
 
             Intent intent = new Intent();
             intent.setAction(AccountManager.ACTION_AUTHENTICATOR_INTENT);
             ComponentName componentName = new ComponentName(authenticatorInfo.serviceInfo.packageName, authenticatorInfo.serviceInfo.name);
             intent.setComponent(componentName);
-            
             intent.putExtra("_B_|_UserId", mAccounts.userId);
 
-            if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                Log.v(TAG, "performing bindService to " + componentName);
-            }
             int flags = Context.BIND_AUTO_CREATE;
-
-
-
-            if (!mContext.bindService(intent, this, flags)) {
-                if (Log.isLoggable(TAG, Log.VERBOSE)) {
-                    Log.v(TAG, "bindService to " + componentName + " failed");
+            try {
+                Intent stubIntent = top.niunaijun.blackbox.core.system.am.BActivityManagerService.get()
+                        .bindService(intent, null, null, mAccounts.userId);
+                if (stubIntent == null) {
+                    Slog.w(TAG, "BActivityManagerService.bindService returned null for " + componentName);
+                    return false;
                 }
+                if (!mContext.bindService(stubIntent, this, flags)) {
+                    Slog.w(TAG, "mContext.bindService to stub for " + componentName + " failed");
+                    return false;
+                }
+                return true;
+            } catch (Throwable e) {
+                Slog.e(TAG, "bindService to virtual authenticator " + componentName + " failed", e);
                 return false;
             }
-
-            return true;
         }
     }
 
@@ -1800,8 +1878,9 @@ public class BAccountManagerService extends IBAccountManagerService.Stub impleme
     private String getCallingPackageName() {
         int callingPid = Binder.getCallingPid();
         ProcessRecord processByPid = BProcessManagerService.get().findProcessByPid(callingPid);
-        if (processByPid == null)
-            throw new IllegalArgumentException("ProcessRecord is null, PID: " + callingPid);
+        if (processByPid == null) {
+            return BlackBoxCore.getHostPkg();
+        }
         return processByPid.getPackageName();
     }
 }

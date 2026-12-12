@@ -41,38 +41,61 @@ public class IAppOpsManagerProxy extends BinderInvocationStub {
         replaceSystemService(Context.APP_OPS_SERVICE);
     }
 
+    private static Object allowedResultForReturnType(Method method, Object[] args) {
+        Class<?> rt = method.getReturnType();
+        if (rt == void.class || rt == Void.class) {
+            return null;
+        }
+        if (rt == int.class || rt == Integer.class) {
+            return AppOpsManager.MODE_ALLOWED;
+        }
+        if (rt == boolean.class || rt == Boolean.class) {
+            return Boolean.TRUE;
+        }
+        if (rt != null && "android.app.SyncNotedAppOp".equals(rt.getName())) {
+            int opCode = (args != null && args.length > 0 && args[0] instanceof Integer) ? (Integer) args[0] : 0;
+            try {
+                java.lang.reflect.Constructor<?> c = rt.getConstructor(int.class, int.class, String.class, String.class);
+                return c.newInstance(AppOpsManager.MODE_ALLOWED, opCode, null, BlackBoxCore.getHostPkg());
+            } catch (Throwable ignored) {
+                try {
+                    for (java.lang.reflect.Constructor<?> ctor : rt.getDeclaredConstructors()) {
+                        ctor.setAccessible(true);
+                        Class<?>[] p = ctor.getParameterTypes();
+                        if (p.length == 4 && p[0] == int.class && p[1] == int.class) {
+                            return ctor.newInstance(AppOpsManager.MODE_ALLOWED, opCode, null, BlackBoxCore.getHostPkg());
+                        }
+                    }
+                } catch (Throwable ignored2) {
+                }
+            }
+            return null;
+        }
+        return null;
+    }
+
     @Override
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
         String methodName = method.getName();
-        
-        
-        
-        if (methodName.startsWith("check") || 
-            methodName.startsWith("note") || 
+
+        if (methodName.startsWith("check") ||
+            methodName.startsWith("note") ||
             methodName.startsWith("start")) {
-            Slog.d(TAG, "AppOps invoke: Bypassing system for " + methodName + ", allowing operation");
-            return AppOpsManager.MODE_ALLOWED;
+            return allowedResultForReturnType(method, args);
         }
-        
-        
+
         if (methodName.startsWith("finish")) {
-            Slog.d(TAG, "AppOps invoke: Bypassing system for " + methodName);
             return null;
         }
-        
-        
+
         try {
             MethodParameterUtils.replaceFirstAppPkg(args);
             MethodParameterUtils.replaceLastUid(args);
+            top.niunaijun.blackbox.utils.AttributionSourceUtils.fixAttributionSourceInArgs(args);
             return super.invoke(proxy, method, args);
-        } catch (SecurityException e) {
-            
-            Slog.w(TAG, "AppOps invoke: SecurityException caught for " + methodName + ", allowing operation", e);
-            return AppOpsManager.MODE_ALLOWED;
-        } catch (Exception e) {
-            Slog.e(TAG, "AppOps invoke: Error in method " + methodName, e);
-            
-            return AppOpsManager.MODE_ALLOWED;
+        } catch (Throwable e) {
+            Slog.w(TAG, "AppOps invoke fallback for " + methodName + ": " + e.getMessage());
+            return allowedResultForReturnType(method, args);
         }
     }
 

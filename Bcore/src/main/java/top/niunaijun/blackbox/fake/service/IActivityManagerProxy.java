@@ -223,11 +223,16 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                             .resolveContentProvider(
                                     (String) auth, GET_META_DATA, BActivityThread.getUserId());
                     if (providerInfo == null) {
-                        // Fallback to outer host provider ONLY if it is NOT installed inside BlackBox
-                        if (((String) auth).contains("com.google.android.gms")
+                        // Fallback to outer host provider ONLY if GMS is NOT installed inside BlackBox
+                        boolean gmsInSandbox = false;
+                        try {
+                            gmsInSandbox = BlackBoxCore.get().isInstalled("com.google.android.gms", BActivityThread.getUserId());
+                        } catch (Throwable ignored) {
+                        }
+                        if (!gmsInSandbox && (((String) auth).contains("com.google.android.gms")
                                 || ((String) auth).contains("com.android.vending")
                                 || ((String) auth).contains("com.google.android.gsf")
-                                || auth.equals("com.google.android.gms.chimera")) {
+                                || auth.equals("com.google.android.gms.chimera"))) {
                             content = method.invoke(who, args);
                             if (content != null) {
                                 ContentProviderDelegate.update(content, (String) auth);
@@ -329,6 +334,13 @@ public class IActivityManagerProxy extends ClassInvocationStub {
             String resolvedType = (String) args[2];
             ResolveInfo resolveInfo = BlackBoxCore.getBPackageManager().resolveService(intent, 0, resolvedType, BActivityThread.getUserId());
             if (resolveInfo == null) {
+                String targetPkg = intent.getComponent() != null ? intent.getComponent().getPackageName() : intent.getPackage();
+                if ("com.google.android.gms".equals(targetPkg)
+                        || "com.google.android.gsf".equals(targetPkg)
+                        || "com.android.vending".equals(targetPkg)) {
+                    // Never leak unresolvable internal GMS/Chimera service intents to the outer host's real GMS
+                    return intent.getComponent();
+                }
                 return method.invoke(who, args);
             }
 
@@ -494,6 +506,13 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                     args[2] = proxyIntent;
                     return method.invoke(who, args);
                 }
+            }
+            String targetPkg = intent.getComponent() != null ? intent.getComponent().getPackageName() : intent.getPackage();
+            if ("com.google.android.gms".equals(targetPkg)
+                    || "com.google.android.gsf".equals(targetPkg)
+                    || "com.android.vending".equals(targetPkg)) {
+                // Prevent sandbox GMS from accidentally binding outer real GMS when a dynamic Chimera action is absent
+                return 0;
             }
             return method.invoke(who, args);
         } catch (Exception e) {
@@ -694,15 +713,16 @@ public class IActivityManagerProxy extends ClassInvocationStub {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             int hostUserId = BlackBoxCore.getHostUserId();
-            if (hostUserId != 0 && args != null && args.length > 0) {
+            if (args != null && args.length > 0) {
                 int lastIndex = args.length - 1;
                 if (args[lastIndex] instanceof Integer) {
                     int userId = (int) args[lastIndex];
-                    if (userId == 0) {
+                    if (userId != hostUserId) {
                         args[lastIndex] = hostUserId;
                     }
                 }
             }
+            top.niunaijun.blackbox.utils.AttributionSourceUtils.fixAttributionSourceInArgs(args);
 
             int intentIndex = getIntentIndex(args);
             Intent intent = (Intent) args[intentIndex];
@@ -713,14 +733,23 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                 ProxyBroadcastRecord.saveStub(proxyIntent, intent, BActivityThread.getUserId());
                 args[intentIndex] = proxyIntent;
             }
-            
+
             for (int i = 0; i < args.length; i++) {
                 Object o = args[i];
                 if (o instanceof String[]) {
                     args[i] = null;
                 }
             }
-            return method.invoke(who, args);
+            try {
+                return method.invoke(who, args);
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                Throwable cause = e.getTargetException();
+                if (cause instanceof SecurityException) {
+                    Slog.w(TAG, "Suppressed broadcast SecurityException: " + cause.getMessage());
+                    return 0;
+                }
+                throw cause != null ? cause : e;
+            }
         }
 
         int getIntentIndex(Object[] args) {
@@ -731,6 +760,34 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                 }
             }
             return 1;
+        }
+    }
+
+    @ProxyMethod("checkPermissionWithToken")
+    public static class CheckPermissionWithToken extends MethodHook {
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            if (args != null && args.length > 0 && args[0] instanceof String) {
+                String perm = (String) args[0];
+                if (IPermissionCheckerProxy.isSandboxInternalPermissionGranted(perm)) {
+                    return PackageManager.PERMISSION_GRANTED;
+                }
+            }
+            return method.invoke(who, args);
+        }
+    }
+
+    @ProxyMethod("checkPermissionForDevice")
+    public static class CheckPermissionForDevice extends MethodHook {
+        @Override
+        protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            if (args != null && args.length > 0 && args[0] instanceof String) {
+                String perm = (String) args[0];
+                if (IPermissionCheckerProxy.isSandboxInternalPermissionGranted(perm)) {
+                    return PackageManager.PERMISSION_GRANTED;
+                }
+            }
+            return method.invoke(who, args);
         }
     }
 
@@ -790,12 +847,19 @@ public class IActivityManagerProxy extends ClassInvocationStub {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             MethodParameterUtils.replaceFirstAppPkg(args);
+            if (args.length > 1 && args[1] instanceof String) {
+                args[1] = BlackBoxCore.getHostPkg();
+            }
+            if (BuildCompat.isS() && args.length > 2 && args[2] instanceof String) {
+                // Clear virtual app's attributionTag/featureId since host manifest does not declare it
+                args[2] = null;
+            }
 
             int hostUserId = BlackBoxCore.getHostUserId();
             int userIdIndex = getUserIdIndex();
-            if (hostUserId != 0 && userIdIndex >= 0 && userIdIndex < args.length && args[userIdIndex] instanceof Integer) {
+            if (userIdIndex >= 0 && userIdIndex < args.length && args[userIdIndex] instanceof Integer) {
                 int userId = (int) args[userIdIndex];
-                if (userId == 0 || userId == -1) {
+                if (userId != hostUserId) {
                     args[userIdIndex] = hostUserId;
                 }
             }
@@ -875,9 +939,9 @@ public class IActivityManagerProxy extends ClassInvocationStub {
 
             int hostUserId = BlackBoxCore.getHostUserId();
             int userIdIndex = permissionIndex + 1;
-            if (hostUserId != 0 && userIdIndex < args.length && args[userIdIndex] instanceof Integer) {
+            if (userIdIndex < args.length && args[userIdIndex] instanceof Integer) {
                 int userId = (int) args[userIdIndex];
-                if (userId == 0 || userId == -1) {
+                if (userId != hostUserId) {
                     args[userIdIndex] = hostUserId;
                 }
             }
@@ -943,9 +1007,9 @@ public class IActivityManagerProxy extends ClassInvocationStub {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             MethodParameterUtils.replaceLastUid(args);
-            String permission = (String) args[0];
-            if (permission.equals(Manifest.permission.ACCOUNT_MANAGER)
-                    || permission.equals(Manifest.permission.SEND_SMS)) {
+            String permission = (args != null && args.length > 0 && args[0] instanceof String) ? (String) args[0] : null;
+            if (IPermissionCheckerProxy.isSandboxInternalPermissionGranted(permission)
+                    || Manifest.permission.SEND_SMS.equals(permission)) {
                 return PackageManager.PERMISSION_GRANTED;
             }
             

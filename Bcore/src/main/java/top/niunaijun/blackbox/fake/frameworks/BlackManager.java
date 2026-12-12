@@ -29,28 +29,21 @@ public abstract class BlackManager<Service extends IInterface> {
 
     protected abstract String getServiceName();
 
-    public Service getService() {
-        
+    public synchronized Service getService() {
+        if (mService != null && mService.asBinder().pingBinder() && mService.asBinder().isBinderAlive()) {
+            return mService;
+        }
+
         if (mServiceCreationFailed.get()) {
             long currentTime = System.currentTimeMillis();
             if (currentTime - mLastRetryTime < RETRY_TIMEOUT_MS) {
                 Log.d(TAG, "Skipping service creation for " + getServiceName() + " due to recent failure");
                 return null;
             }
-            
             mServiceCreationFailed.set(false);
         }
 
-        if (mService != null && mService.asBinder().pingBinder() && mService.asBinder().isBinderAlive()) {
-            return mService;
-        }
-
-        
         long currentTime = System.currentTimeMillis();
-        if (currentTime - mLastServiceCreationTime < MIN_SERVICE_CREATION_INTERVAL_MS) {
-            Log.d(TAG, "Rate limiting service creation for " + getServiceName());
-            return mService; 
-        }
 
         try {
             IBinder binder = BlackBoxCore.get().getService(getServiceName());

@@ -321,7 +321,27 @@ public class PackageManagerCompat {
         ai.publicSourceDir = sourceDir;
         ai.sourceDir = sourceDir;
         ai.uid = p.mExtras.appId;
-        hydrateSplitApkPathsFromHost(ai);
+        if (p.installOption != null && p.installOption.isFlag(InstallOption.FLAG_SYSTEM)) {
+            hydrateSplitApkPathsFromHost(ai);
+        } else {
+            java.io.File localSplitDir = BEnvironment.getSplitApkDir(p.packageName);
+            if ("com.google.android.gms".equals(p.packageName) || "com.android.vending".equals(p.packageName)) {
+                if (localSplitDir.exists()) {
+                    top.niunaijun.blackbox.utils.BzFileUtils.deleteDir(localSplitDir);
+                }
+                ai.splitSourceDirs = null;
+                ai.splitPublicSourceDirs = null;
+                ai.splitNames = null;
+            } else {
+                java.io.File[] localSplits = localSplitDir.exists() ? localSplitDir.listFiles() : null;
+                if (localSplits == null || localSplits.length == 0) {
+                    ai.splitSourceDirs = null;
+                    ai.splitPublicSourceDirs = null;
+                    ai.splitNames = null;
+                }
+            }
+            clearHostOverlayFields(ai);
+        }
 
 
         if (BuildCompat.isL()) {
@@ -347,6 +367,21 @@ public class PackageManagerCompat {
         }
         fixJar(ai);
         return ai;
+    }
+
+    private static void clearHostOverlayFields(ApplicationInfo ai) {
+        if (ai == null) return;
+        String[] fields = (ai.splitSourceDirs == null)
+                ? new String[]{"resourceDirs", "overlayPaths", "splitDependencies", "sharedLibraryFiles", "sharedLibraryInfos"}
+                : new String[]{"resourceDirs", "overlayPaths"};
+        for (String name : fields) {
+            try {
+                java.lang.reflect.Field f = ApplicationInfo.class.getDeclaredField(name);
+                f.setAccessible(true);
+                f.set(ai, null);
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     private static void hydrateSplitApkPathsFromHost(ApplicationInfo ai) {

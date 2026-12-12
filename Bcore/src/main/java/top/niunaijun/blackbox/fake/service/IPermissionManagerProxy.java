@@ -56,6 +56,24 @@ public class IPermissionManagerProxy extends BinderInvocationStub {
     }
 
     @Override
+    public Object invoke(Object proxy, java.lang.reflect.Method method, Object[] args) throws Throwable {
+        String name = method.getName();
+        if ("checkPermission".equals(name) || "checkUidPermission".equals(name)) {
+            if (args != null) {
+                for (Object arg : args) {
+                    if (arg instanceof String && IPermissionCheckerProxy.isSandboxInternalPermissionGranted((String) arg)) {
+                        return PackageManager.PERMISSION_GRANTED;
+                    }
+                }
+                if ("checkPermission".equals(name) && args.length >= 2 && args[0] instanceof String) {
+                    args[0] = BlackBoxCore.getHostPkg();
+                }
+            }
+        }
+        return super.invoke(proxy, method, args);
+    }
+
+    @Override
     public boolean isBadEnv() {
         return false;
     }

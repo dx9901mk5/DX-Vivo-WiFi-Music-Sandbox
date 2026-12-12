@@ -755,7 +755,7 @@ class MainActivity : AppCompatActivity() {
                     if (isSysGms) sysList.add(item) else musicList.add(item)
                 }
 
-                val gmsOn = runCatching { core.isInstallGms(0) }.getOrDefault(false)
+                val gmsOn = MicroGInstaller.isMicroGInstalled(0)
                 val accounts = runCatching {
                     BAccountManager.get().getAccountsAsUser("com.google")
                         ?.mapNotNull { it.name?.takeIf { n -> n.isNotBlank() && !n.startsWith("mock") && !n.startsWith("virtual.user") } }
@@ -1019,88 +1019,107 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * Ensures Sandbox GMS is installed and launches the Google Account Sign-In flow inside the sandbox.
+     * Ensures lightweight Sandbox microG Services Core (`com.google.android.gms`) is installed
+     * and launches the Google Account OAuth Sign-In flow inside the sandbox.
      */
     private fun handleSandboxGoogleSignIn() {
-        Toast.makeText(this, R.string.google_login_launching, Toast.LENGTH_SHORT).show()
+        val alreadyReady = MicroGInstaller.isMicroGInstalled(0)
+        var progressDlg: AlertDialog? = null
+        var statusTv: TextView? = null
+
+        if (!alreadyReady) {
+            val wrap = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(20), dp(18), dp(20), dp(18))
+            }
+            val bar = ProgressBar(this)
+            val tv = TextView(this).apply {
+                text = getString(R.string.microg_status_preparing)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+                setPadding(dp(14), 0, 0, 0)
+            }
+            statusTv = tv
+            wrap.addView(bar)
+            wrap.addView(tv)
+            progressDlg = AlertDialog.Builder(this)
+                .setTitle(R.string.microg_dialog_title)
+                .setView(wrap)
+                .setCancelable(false)
+                .create()
+            progressDlg.show()
+        }
+
         lifecycleScope.launch {
-            val launched = withContext(Dispatchers.IO) {
-                val core = BlackBoxCore.get()
-                if (!core.isInstallGms(0)) {
-                    val res = runCatching { core.installGms(0) }.getOrNull()
-                    if (res == null || !res.success) {
-                        // Try installing GMS & Vending individually if optional GSF is absent on ROM
-                        runCatching { core.installPackageAsUser("com.google.android.gsf", 0) }
-                        runCatching { core.installPackageAsUser("com.google.android.gms", 0) }
-                        runCatching { core.installPackageAsUser("com.android.vending", 0) }
-                    }
-                } else {
-                    // Make sure Play Store is also available if present on host
-                    if (!core.isInstalled("com.android.vending", 0)) {
-                        runCatching { core.installPackageAsUser("com.android.vending", 0) }
+            val setupResult = withContext(Dispatchers.IO) {
+                MicroGInstaller.ensureMicroGInstalled(this@MainActivity, 0) { msg ->
+                    runOnUiThread {
+                        statusTv?.text = msg
                     }
                 }
-
-                // Attempt 1: Launch Google Play Store inside sandbox (triggers standard Google Sign-In flow cleanly)
-                if (core.isInstalled("com.android.vending", 0)) {
-                    val okVending = runCatching { core.launchApk("com.android.vending", 0) }.getOrDefault(false)
-                    if (okVending) return@withContext true
-                }
-
-                // Attempt 2: Launch GMS MinuteMaid / AddAccount activity directly inside sandbox
-                val candidateIntents = listOf(
-                    Intent("android.settings.ADD_ACCOUNT_SETTINGS").apply {
-                        setPackage("com.google.android.gms")
-                        putExtra("account_types", arrayOf("com.google"))
-                    },
-                    Intent().apply {
-                        component = ComponentName(
-                            "com.google.android.gms",
-                            "com.google.android.gms.auth.uiflows.addaccount.AccountIntroActivity"
-                        )
-                    },
-                    Intent().apply {
-                        component = ComponentName(
-                            "com.google.android.gms",
-                            "com.google.android.gms.app.settings.GoogleSettingsLink"
-                        )
-                    },
-                    Intent().apply {
-                        component = ComponentName(
-                            "com.google.android.gms",
-                            "com.google.android.gms.app.settings.GoogleSettingsIALink"
-                        )
-                    }
-                )
-
-                for (intent in candidateIntents) {
-                    val resolved = runCatching {
-                        BlackBoxCore.getBPackageManager().resolveActivity(intent, 0, null, 0)
-                    }.getOrNull()
-                    if (resolved != null) {
-                        runCatching {
-                            core.startActivity(intent, 0)
-                            return@withContext true
-                        }
-                    }
-                }
-
-                // Attempt 3: Check if outer microG / ReVanced GmsCore is installed on host phone
-                val microgLaunch = packageManager.getLaunchIntentForPackage("app.revanced.android.gms")
-                    ?: packageManager.getLaunchIntentForPackage("com.mgoogle.android.gms")
-                if (microgLaunch != null) {
-                    runCatching {
-                        startActivity(microgLaunch)
-                        return@withContext true
-                    }
-                }
-
-                false
             }
 
+            if (!isFinishing && progressDlg?.isShowing == true) {
+                progressDlg.dismiss()
+            }
             loadSandboxedApps()
-            if (!launched) {
-                Toast.makeText(this@MainActivity, R.string.google_login_fail, Toast.LENGTH_LONG).show()
+
+            setupResult.onFailure { err ->
+                Toast.makeText(
+                    this@MainActivity,
+                    getString(R.string.google_login_fail, err.message ?: "microG setup error"),
+                    Toast.LENGTH_LONG
+                ).show()
+                return@launch
+            }
+
+            val existingAccounts = withContext(Dispatchers.IO) {
+                runCatching {
+                    BAccountManager.get().getAccountsAsUser("com.google")
+                        ?.mapNotNull {
+                            it.name?.takeIf { n ->
+                                n.isNotBlank() && !n.startsWith("mock") && !n.startsWith("virtual.user")
+                            }
+                        }
+                        ?: emptyList()
+                }.getOrDefault(emptyList())
+            }
+
+            if (existingAccounts.isEmpty()) {
+                Toast.makeText(this@MainActivity, R.string.google_login_launching, Toast.LENGTH_SHORT).show()
+                val ok = withContext(Dispatchers.IO) { MicroGInstaller.launchLoginActivity(0) }
+                if (!ok) {
+                    Toast.makeText(
+                        this@MainActivity,
+                        getString(R.string.google_login_fail, "LoginActivity"),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            } else {
+                val options = arrayOf(
+                    getString(R.string.microg_opt_add_account),
+                    getString(R.string.microg_opt_open_settings)
+                )
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle(R.string.microg_manage_title)
+                    .setItems(options) { _, which ->
+                        lifecycleScope.launch {
+                            Toast.makeText(this@MainActivity, R.string.google_login_launching, Toast.LENGTH_SHORT).show()
+                            val ok = withContext(Dispatchers.IO) {
+                                if (which == 0) MicroGInstaller.launchLoginActivity(0)
+                                else MicroGInstaller.launchMicroGSettings(0)
+                            }
+                            if (!ok) {
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    getString(R.string.google_login_fail, "microG UI"),
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        }
+                    }
+                    .setNegativeButton(R.string.action_cancel, null)
+                    .show()
             }
         }
     }
@@ -1482,10 +1501,10 @@ class MainActivity : AppCompatActivity() {
         }
         container.addView(btnLang)
 
-        // 2. Sandbox Google Services (GMS) Switch + Direct Google Login Button
+        // 2. Sandbox Google Services (microG) Switch + Direct Google Login Button
         val swGms = Switch(this).apply {
             text = getString(R.string.pref_gms_title)
-            isChecked = runCatching { BlackBoxCore.get().isInstallGms(0) }.getOrDefault(false)
+            isChecked = MicroGInstaller.isMicroGInstalled(0)
             setPadding(0, dp(8), 0, dp(4))
         }
         container.addView(swGms)
@@ -1516,18 +1535,26 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.gms_installing, Toast.LENGTH_SHORT).show()
             lifecycleScope.launch {
                 val ok = withContext(Dispatchers.IO) {
-                    runCatching {
-                        if (checked) BlackBoxCore.get().installGms(0).success
-                        else BlackBoxCore.get().uninstallGms(0)
-                    }.getOrDefault(false)
+                    if (checked) {
+                        MicroGInstaller.ensureMicroGInstalled(this@MainActivity, 0) {}.isSuccess
+                    } else {
+                        runCatching {
+                            MicroGInstaller.uninstallSandboxGms(0)
+                            true
+                        }.getOrDefault(false)
+                    }
                 }
                 buttonView.isEnabled = true
+                if (checked && !ok) {
+                    buttonView.isChecked = false
+                }
                 loadSandboxedApps()
-                Toast.makeText(
-                    this@MainActivity,
-                    if (checked && ok) R.string.gms_enabled_toast else R.string.gms_disabled_toast,
-                    Toast.LENGTH_SHORT
-                ).show()
+                val toastMsg = when {
+                    checked && ok -> getString(R.string.gms_enabled_toast)
+                    !checked -> getString(R.string.gms_disabled_toast)
+                    else -> getString(R.string.google_login_fail, "microG")
+                }
+                Toast.makeText(this@MainActivity, toastMsg, Toast.LENGTH_SHORT).show()
             }
         }
 

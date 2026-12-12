@@ -68,7 +68,16 @@
     <string name="google_accounts_logged_in">沙盒已登入 Google：%1$s</string>
     <string name="google_accounts_none">沙盒內尚未登入 Google 帳號</string>
     <string name="google_login_launching">正在開啟沙盒 Google 帳號登入畫面...</string>
-    <string name="google_login_fail">無法開啟 Google 登入元件，請確認手機系統已安裝 Google Play 服務與 Play 商店。</string>
+    <string name="google_login_fail">開啟沙盒 Google 服務失敗：%1$s</string>
+    <string name="microg_dialog_title">配置沙盒專用 Google 服務 (microG)</string>
+    <string name="microg_status_preparing">正在檢查沙盒 Google 服務環境...</string>
+    <string name="microg_status_cleaning_legacy">正在清理舊版不相容系統 GMS 組件...</string>
+    <string name="microg_status_downloading_core">首次下載沙盒專用輕量 Google 服務 (microG)... %1$d%%</string>
+    <string name="microg_status_downloading_companion">正在下載沙盒 Play 憑證組件... %1$d%%</string>
+    <string name="microg_status_installing">正在安裝並啟用沙盒 Google 服務與簽章偽裝...</string>
+    <string name="microg_manage_title">管理沙盒 Google 帳號</string>
+    <string name="microg_opt_add_account">➕ 新增／登入 Google 帳號</string>
+    <string name="microg_opt_open_settings">⚙ 開啟 microG 服務設定與狀態檢查</string>
 
     <!-- App Menu & Dialogs -->
     <string name="menu_sync_update">從系統同步更新此音樂 App</string>
