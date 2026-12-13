@@ -544,10 +544,15 @@ class MainActivity : AppCompatActivity() {
     private fun requestShizukuIfAvailable() {
         try {
             if (!AudioMonitor.isShizukuAvailable()) {
-                Toast.makeText(this, "Shizuku service not running (Optional)", Toast.LENGTH_SHORT).show()
+                val shizukuLaunch = packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")
+                Toast.makeText(this, R.string.shizuku_not_running_toast, Toast.LENGTH_LONG).show()
+                if (shizukuLaunch != null) {
+                    runCatching { startActivity(shizukuLaunch) }
+                }
                 return
             }
             if (AudioMonitor.isShizukuGranted()) {
+                Toast.makeText(this, R.string.shizuku_granted_toast, Toast.LENGTH_SHORT).show()
                 refreshAudioMonitor()
             } else {
                 Shizuku.requestPermission(1001)
@@ -636,7 +641,9 @@ class MainActivity : AppCompatActivity() {
                 tvShizukuChip.setTextColor(Color.parseColor("#FBBF24"))
                 tvShizukuChip.visibility = View.VISIBLE
             } else {
-                tvShizukuChip.visibility = View.GONE
+                tvShizukuChip.text = getString(R.string.monitor_shizuku_enable)
+                tvShizukuChip.setTextColor(Color.parseColor("#94A3B8"))
+                tvShizukuChip.visibility = View.VISIBLE
             }
         }
     }
@@ -1558,6 +1565,28 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // 3. Shizuku HAL Permission Button
+        val shizukuGranted = AudioMonitor.isShizukuGranted()
+        val shizukuAvail = AudioMonitor.isShizukuAvailable()
+        val btnShizukuSettings = TextView(this).apply {
+            text = when {
+                shizukuGranted -> getString(R.string.pref_shizuku_granted)
+                shizukuAvail -> getString(R.string.pref_shizuku_request)
+                else -> getString(R.string.pref_shizuku_start_app)
+            }
+            setTextColor(if (shizukuGranted) Color.parseColor("#34D399") else Color.parseColor("#08101D"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            background = if (shizukuGranted) cardBg("#162033", "#34D399", 14) else pillBg("#FBBF24", 14)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(12) }
+        }
+        container.addView(btnShizukuSettings)
+
         // 4. Auto-Update Switch & Check Now Button
         val swAutoUpdate = Switch(this).apply {
             text = getString(R.string.pref_auto_update_switch)
@@ -1612,6 +1641,11 @@ class MainActivity : AppCompatActivity() {
         btnDlgGoogleLogin.setOnClickListener {
             dlg.dismiss()
             handleSandboxGoogleSignIn()
+        }
+
+        btnShizukuSettings.setOnClickListener {
+            dlg.dismiss()
+            requestShizukuIfAvailable()
         }
 
         btnCheckNow.setOnClickListener {

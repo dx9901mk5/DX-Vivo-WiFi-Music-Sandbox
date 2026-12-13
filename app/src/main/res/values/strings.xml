@@ -127,6 +127,11 @@
     <string name="pref_notif_detect_off">Tap to grant Notification Access so non-sandbox players show exact app names without Shizuku</string>
 
     <string name="pref_auto_update_switch">Auto-check updates on startup</string>
+    <string name="pref_shizuku_granted">✅ Shizuku HAL Monitor: Granted</string>
+    <string name="pref_shizuku_request">⚡ Grant Shizuku Permission (HAL Monitor)</string>
+    <string name="pref_shizuku_start_app">⚙ Open Shizuku to Grant Permission (Optional)</string>
+    <string name="shizuku_granted_toast">Shizuku is already granted and active!</string>
+    <string name="shizuku_not_running_toast">Shizuku service is not running yet. Start it in the Shizuku app (optional for Wi-Fi playback).</string>
     <string name="pref_check_update_now">Check for Updates Now (GitHub)</string>
     <string name="update_checking">Checking GitHub Releases...</string>
     <string name="update_latest_toast">You are on the latest version (v%1$s).</string>

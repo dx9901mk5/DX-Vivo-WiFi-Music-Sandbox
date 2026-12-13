@@ -8,7 +8,7 @@ ext {
     compileSdkVersion = 35
     targetSdkVersion = 33
     minSdk = 26
-    versionCode = 115
+    versionCode = 116
     versionName = "1.1.1"
 }
 

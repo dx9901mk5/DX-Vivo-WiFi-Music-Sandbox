@@ -127,6 +127,11 @@
     <string name="pref_notif_detect_off">點擊前往開啟通知存取權，即可在無 Shizuku 時辨識外部正在播放哪款音樂 App</string>
 
     <string name="pref_auto_update_switch">啟動時自動檢查新版本</string>
+    <string name="pref_shizuku_granted">✅ Shizuku HAL 精準檢測：已授權</string>
+    <string name="pref_shizuku_request">⚡ 點此授權 Shizuku (HAL 精準檢測)</string>
+    <string name="pref_shizuku_start_app">⚙ 開啟 Shizuku 並申請授權 (選配)</string>
+    <string name="shizuku_granted_toast">Shizuku 已授權，正使用 HAL 精準檢測！</string>
+    <string name="shizuku_not_running_toast">Shizuku 服務尚未啟動，請先開啟 Shizuku App 啟動服務（不影響沙盒 Wi-Fi 播放）。</string>
     <string name="pref_check_update_now">立即檢查更新 (GitHub 自動下載安裝)</string>
     <string name="update_checking">正在連線 GitHub 檢查最新版本...</string>
     <string name="update_latest_toast">目前已是最新版本 (v%1$s)。</string>
