@@ -315,21 +315,6 @@ public class ProxyService extends Service {
                 return;
             }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-                if (nm != null && nm.getNotificationChannel(MEDIA_CHANNEL_ID) == null) {
-                    NotificationChannel ch = new NotificationChannel(
-                            MEDIA_CHANNEL_ID,
-                            "Wi-Fi Audio Media Playback",
-                            NotificationManager.IMPORTANCE_LOW
-                    );
-                    ch.setShowBadge(false);
-                    ch.setSound(null, null);
-                    ch.enableVibration(false);
-                    nm.createNotificationChannel(ch);
-                }
-            }
-
             String appLabel = resolveCurrentAppLabel();
             MediaSession.Token sessionToken = externalToken;
             if (sessionToken != null) {
@@ -343,9 +328,9 @@ public class ProxyService extends Service {
                 }
             }
 
-            int smallIcon = getApplicationInfo().icon != 0
-                    ? getApplicationInfo().icon
-                    : android.R.drawable.ic_media_play;
+            // Always use a guaranteed Android framework drawable; in virtual app processes
+            // getApplicationInfo().icon can point to a virtual APK resource ID rejected by host NMS.
+            int smallIcon = android.R.drawable.ic_media_play;
 
             PendingIntent contentPi = resolveContentPendingIntent();
 

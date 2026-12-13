@@ -62,12 +62,7 @@ public class SystemProviderStub extends ClassInvocationStub implements BContentP
                     
                     if (arg != null && attributionSourceClass != null && 
                             arg.getClass().getName().equals(attributionSourceClass.getName())) {
-                        int uid = BActivityThread.getUid();
-                        if (uid <= 0) {
-                            uid = BlackBoxCore.getHostUid();
-                        }
-                        String pkg = mAppPkg != null ? mAppPkg : BlackBoxCore.getHostPkg();
-                        ContextCompat.fixAttributionSourceState(arg, pkg, uid);
+                        ContextCompat.fixAttributionSourceState(arg, BlackBoxCore.getHostPkg(), BlackBoxCore.getHostUid());
                     }
                 }
             }
@@ -87,12 +82,7 @@ public class SystemProviderStub extends ClassInvocationStub implements BContentP
                 Class<?> attrSourceClass = BRAttributionSource.getRealClass();
                 
                 if (attrSourceClass != null && arg.getClass().getName().equals(attrSourceClass.getName())) {
-                    int uid = BActivityThread.getUid();
-                    if (uid <= 0) {
-                        uid = BlackBoxCore.getHostUid();
-                    }
-                    String pkg = mAppPkg != null ? mAppPkg : BlackBoxCore.getHostPkg();
-                    ContextCompat.fixAttributionSourceState(arg, pkg, uid);
+                    ContextCompat.fixAttributionSourceState(arg, BlackBoxCore.getHostPkg(), BlackBoxCore.getHostUid());
                 }
             }
         }

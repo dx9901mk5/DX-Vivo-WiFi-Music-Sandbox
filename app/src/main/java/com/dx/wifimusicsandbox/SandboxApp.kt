@@ -99,6 +99,28 @@ class SandboxApp : Application() {
             Log.e(TAG, "BlackBoxCore.doCreate error: ${t.message}")
         }
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            (BlackBoxCore.get().isMainProcess() || BlackBoxCore.get().isServerProcess())
+        ) {
+            try {
+                val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? android.app.NotificationManager
+                if (nm != null && nm.getNotificationChannel("dx_wifi_sandbox_media_keepalive") == null) {
+                    val ch = android.app.NotificationChannel(
+                        "dx_wifi_sandbox_media_keepalive",
+                        "Wi-Fi Audio Media Playback",
+                        android.app.NotificationManager.IMPORTANCE_LOW
+                    ).apply {
+                        setShowBadge(false)
+                        setSound(null, null)
+                        enableVibration(false)
+                    }
+                    nm.createNotificationChannel(ch)
+                }
+            } catch (t: Throwable) {
+                Log.w(TAG, "create media channel failed: ${t.message}")
+            }
+        }
+
         if (BlackBoxCore.get().isMainProcess) {
             applySavedLocale(this)
             registerAudioReceiver()
