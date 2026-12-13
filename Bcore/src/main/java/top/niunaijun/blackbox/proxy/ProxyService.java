@@ -347,28 +347,31 @@ public class ProxyService extends Service {
                     ? new Notification.Builder(this, MEDIA_CHANNEL_ID)
                     : new Notification.Builder(this);
 
-            String notifTitle = (sourceTitle != null && !sourceTitle.isEmpty())
-                    ? sourceTitle
-                    : (appLabel + " · Wi-Fi");
-            String notifText = (sourceText != null && !sourceText.isEmpty())
-                    ? (sourceText + " · " + appLabel + " (Wi-Fi)")
-                    : (appLabel + " · Wi-Fi 串流中");
+            String notifTitle = appLabel + " · Wi-Fi 串流中";
+            String notifText;
+            if (sourceTitle != null && !sourceTitle.isEmpty()) {
+                notifText = (sourceText != null && !sourceText.isEmpty())
+                        ? (sourceTitle + " — " + sourceText)
+                        : sourceTitle;
+            } else {
+                notifText = "DX Wi-Fi 音樂沙盒 · 息屏保活中";
+            }
 
             nb.setSmallIcon(smallIcon)
                     .setContentTitle(notifTitle)
                     .setContentText(notifText)
-                    .setSubText(appLabel + " · Wi-Fi 串流")
+                    .setSubText("DX Wi-Fi 音樂沙盒")
                     .setOngoing(true)
                     .setVisibility(Notification.VISIBILITY_PUBLIC)
                     .setCategory(Notification.CATEGORY_TRANSPORT)
                     .addAction(new Notification.Action.Builder(
-                            android.R.drawable.ic_media_previous, "Previous",
+                            android.R.drawable.ic_media_previous, "",
                             makeActionPendingIntent(ACTION_MEDIA_PREV, 41001)).build())
                     .addAction(new Notification.Action.Builder(
-                            android.R.drawable.ic_media_pause, "Play/Pause",
+                            android.R.drawable.ic_media_pause, "",
                             makeActionPendingIntent(ACTION_MEDIA_PLAY_PAUSE, 41002)).build())
                     .addAction(new Notification.Action.Builder(
-                            android.R.drawable.ic_media_next, "Next",
+                            android.R.drawable.ic_media_next, "",
                             makeActionPendingIntent(ACTION_MEDIA_NEXT, 41003)).build());
 
             if (largeIcon != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -379,14 +382,12 @@ public class ProxyService extends Service {
                 nb.setContentIntent(contentPi);
             }
 
-            // Always apply Notification.MediaStyle with MediaSession token so Android/OriginOS
-            // promotes this directly to the native always-expanded Media Player card with
-            // icon transport buttons (prev / play-pause / next), album art, and seek bar.
+            // Use compact MediaStyle WITHOUT setMediaSession(...) so Android 16 / OriginOS
+            // renders the 3 transport icon buttons directly inline without needing to expand,
+            // AND keeps the card visibly pinned in the notification shade instead of swallowing
+            // it into a hidden Media Carousel slot!
             Notification.MediaStyle style = new Notification.MediaStyle()
                     .setShowActionsInCompactView(0, 1, 2);
-            if (sessionToken != null) {
-                style.setMediaSession(sessionToken);
-            }
             nb.setStyle(style);
 
             Notification notif = nb.build();
