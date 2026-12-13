@@ -363,16 +363,7 @@ public class ProxyService extends Service {
                     .setSubText("DX Wi-Fi 音樂沙盒")
                     .setOngoing(true)
                     .setVisibility(Notification.VISIBILITY_PUBLIC)
-                    .setCategory(Notification.CATEGORY_TRANSPORT)
-                    .addAction(new Notification.Action.Builder(
-                            android.R.drawable.ic_media_previous, "",
-                            makeActionPendingIntent(ACTION_MEDIA_PREV, 41001)).build())
-                    .addAction(new Notification.Action.Builder(
-                            android.R.drawable.ic_media_pause, "",
-                            makeActionPendingIntent(ACTION_MEDIA_PLAY_PAUSE, 41002)).build())
-                    .addAction(new Notification.Action.Builder(
-                            android.R.drawable.ic_media_next, "",
-                            makeActionPendingIntent(ACTION_MEDIA_NEXT, 41003)).build());
+                    .setCategory(Notification.CATEGORY_TRANSPORT);
 
             if (largeIcon != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 nb.setLargeIcon(largeIcon);
@@ -382,13 +373,47 @@ public class ProxyService extends Service {
                 nb.setContentIntent(contentPi);
             }
 
-            // Use compact MediaStyle WITHOUT setMediaSession(...) so Android 16 / OriginOS
-            // renders the 3 transport icon buttons directly inline without needing to expand,
-            // AND keeps the card visibly pinned in the notification shade instead of swallowing
-            // it into a hidden Media Carousel slot!
-            Notification.MediaStyle style = new Notification.MediaStyle()
-                    .setShowActionsInCompactView(0, 1, 2);
-            nb.setStyle(style);
+            // Use a custom RemoteViews layout in BOTH compact and expanded slots so OriginOS
+            // always renders the directly clickable icon transport buttons (prev / play-pause / next)
+            // immediately on pull-down with ZERO expanding needed!
+            try {
+                android.widget.RemoteViews rv = new android.widget.RemoteViews(
+                        BlackBoxCore.getHostPkg(),
+                        top.niunaijun.blackbox.R.layout.dx_notification_media_bar
+                );
+                rv.setTextViewText(top.niunaijun.blackbox.R.id.tv_media_title, notifTitle);
+                rv.setTextViewText(top.niunaijun.blackbox.R.id.tv_media_subtitle, notifText);
+                rv.setOnClickPendingIntent(
+                        top.niunaijun.blackbox.R.id.btn_media_prev,
+                        makeActionPendingIntent(ACTION_MEDIA_PREV, 41001)
+                );
+                rv.setOnClickPendingIntent(
+                        top.niunaijun.blackbox.R.id.btn_media_play_pause,
+                        makeActionPendingIntent(ACTION_MEDIA_PLAY_PAUSE, 41002)
+                );
+                rv.setOnClickPendingIntent(
+                        top.niunaijun.blackbox.R.id.btn_media_next,
+                        makeActionPendingIntent(ACTION_MEDIA_NEXT, 41003)
+                );
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    nb.setCustomContentView(rv);
+                    nb.setCustomBigContentView(rv);
+                    nb.setStyle(new Notification.DecoratedCustomViewStyle());
+                } else {
+                    nb.setContent(rv);
+                }
+            } catch (Throwable rvErr) {
+                Slog.w(TAG, "RemoteViews media bar fallback: " + rvErr.getMessage());
+                nb.addAction(new Notification.Action.Builder(
+                        android.R.drawable.ic_media_previous, "",
+                        makeActionPendingIntent(ACTION_MEDIA_PREV, 41001)).build())
+                        .addAction(new Notification.Action.Builder(
+                                android.R.drawable.ic_media_pause, "",
+                                makeActionPendingIntent(ACTION_MEDIA_PLAY_PAUSE, 41002)).build())
+                        .addAction(new Notification.Action.Builder(
+                                android.R.drawable.ic_media_next, "",
+                                makeActionPendingIntent(ACTION_MEDIA_NEXT, 41003)).build());
+            }
 
             Notification notif = nb.build();
             int notifId = 41000 + Math.max(0, BActivityThread.getAppPid());

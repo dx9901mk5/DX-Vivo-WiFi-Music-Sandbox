@@ -589,29 +589,14 @@ class MainActivity : AppCompatActivity() {
                 val dispName = snap.activeAppName.ifBlank { getString(R.string.external_warn_unnamed) }
                 tvExternalWarnTitle.text = getString(R.string.external_warn_title, dispName)
 
-                if (snap.activePkg.isNotBlank()) {
+                if (snap.activePkg.isNotBlank() && snap.externalInstalledInSandbox) {
                     btnExternalAction.visibility = View.VISIBLE
-                    if (snap.externalInstalledInSandbox) {
-                        btnExternalAction.text = "▶ ${getString(R.string.external_btn_switch_sandbox)} ($dispName)"
-                        btnExternalAction.setOnClickListener {
-                            launchPackageByName(snap.activePkg, dispName)
-                        }
-                    } else {
-                        btnExternalAction.text = "＋ ${getString(R.string.external_btn_import_now)} ($dispName)"
-                        btnExternalAction.setOnClickListener {
-                            importOrUpdatePackage(snap.activePkg, dispName)
-                        }
+                    btnExternalAction.text = "▶ ${getString(R.string.external_btn_switch_sandbox)} ($dispName)"
+                    btnExternalAction.setOnClickListener {
+                        launchPackageByName(snap.activePkg, dispName)
                     }
                 } else {
-                    if (AudioMonitor.isShizukuAvailable() && !AudioMonitor.isShizukuGranted()) {
-                        btnExternalAction.visibility = View.VISIBLE
-                        btnExternalAction.text = getString(R.string.monitor_shizuku_enable)
-                        btnExternalAction.setOnClickListener {
-                            requestShizukuIfAvailable()
-                        }
-                    } else {
-                        btnExternalAction.visibility = View.GONE
-                    }
+                    btnExternalAction.visibility = View.GONE
                 }
             } else {
                 externalWarnCard.visibility = View.GONE
