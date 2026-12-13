@@ -19,8 +19,8 @@
     <string name="label_output_rate">Output Audio</string>
     <string name="label_src_status">SRC Bypass</string>
 
-    <string name="wifi_active_p2p">Active (5GHz Wi-Fi Direct / xPlay)</string>
-    <string name="wifi_active_route">Active (Wi-Fi Audio Whitelist ON)</string>
+    <string name="wifi_active_p2p">Active (5GHz Wi-Fi PCM · Calls fallback to BT AAC)</string>
+    <string name="wifi_active_route">Active (Wi-Fi PCM Whitelist · Calls fallback to BT AAC)</string>
     <string name="wifi_standby">Standby / Bluetooth (Play inside sandbox to trigger)</string>
     <string name="wifi_switch_off">Disabled (Turn on Wi-Fi Audio in vivo Earbuds Settings)</string>
 

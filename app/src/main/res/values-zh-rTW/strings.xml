@@ -19,8 +19,8 @@
     <string name="label_output_rate">輸出音樂碼率</string>
     <string name="label_src_status">是否繞過 SRC</string>
 
-    <string name="wifi_active_p2p">運行成功 (5GHz Wi-Fi Direct / xPlay 直連)</string>
-    <string name="wifi_active_route">運行成功 (Wi-Fi 音訊白名單通道已啟動)</string>
+    <string name="wifi_active_p2p">運行成功 (5GHz Wi-Fi PCM 直連 · 來電預設走藍牙 AAC)</string>
+    <string name="wifi_active_route">運行成功 (Wi-Fi PCM 白名單通道 · 來電預設走藍牙 AAC)</string>
     <string name="wifi_standby">待機 / 藍牙模式 (由沙盒播放音樂後自動切換)</string>
     <string name="wifi_switch_off">未開啟 (請先在 vivo 耳機設定開啟 Wi-Fi 音訊)</string>
 
