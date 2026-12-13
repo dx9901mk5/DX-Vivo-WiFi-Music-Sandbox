@@ -3,18 +3,24 @@ package top.niunaijun.blackbox.proxy;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.content.res.Configuration;
+import android.media.AudioManager;
+import android.media.MediaMetadata;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.IBinder;
 import android.os.PowerManager;
+import android.os.SystemClock;
+import android.view.KeyEvent;
 
 import androidx.annotation.Nullable;
-import androidx.core.app.NotificationCompat;
 
 import top.niunaijun.blackbox.BlackBoxCore;
 import top.niunaijun.blackbox.app.BActivityThread;
@@ -24,10 +30,15 @@ import top.niunaijun.blackbox.utils.Slog;
 
 public class ProxyService extends Service {
     public static final String TAG = "StubService";
+    private static final String ACTION_MEDIA_KEEPALIVE = "com.dx.wifimusicsandbox.ACTION_MEDIA_KEEPALIVE";
+    private static final String ACTION_MEDIA_PREV = "com.dx.wifimusicsandbox.ACTION_MEDIA_PREV";
+    private static final String ACTION_MEDIA_PLAY_PAUSE = "com.dx.wifimusicsandbox.ACTION_MEDIA_PLAY_PAUSE";
+    private static final String ACTION_MEDIA_NEXT = "com.dx.wifimusicsandbox.ACTION_MEDIA_NEXT";
     private static final String MEDIA_CHANNEL_ID = "dx_wifi_sandbox_media_keepalive";
     private static volatile ProxyService sActiveInstance;
     private PowerManager.WakeLock mWakeLock;
     private WifiManager.WifiLock mWifiLock;
+    private MediaSession mMediaSession;
     private boolean mInForeground = false;
 
     @Override
@@ -46,12 +57,37 @@ public class ProxyService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         sActiveInstance = this;
-        AppServiceDispatcher.get().onStartCommand(intent, flags, startId);
-        return START_STICKY;
+        if (intent == null) {
+            return START_NOT_STICKY;
+        }
+        String action = intent.getAction();
+        if (ACTION_MEDIA_KEEPALIVE.equals(action)) {
+            enterMediaForegroundInternal();
+            return START_NOT_STICKY;
+        }
+        if (ACTION_MEDIA_PREV.equals(action)) {
+            dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS);
+            return START_NOT_STICKY;
+        }
+        if (ACTION_MEDIA_PLAY_PAUSE.equals(action)) {
+            dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
+            return START_NOT_STICKY;
+        }
+        if (ACTION_MEDIA_NEXT.equals(action)) {
+            dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_NEXT);
+            return START_NOT_STICKY;
+        }
+        try {
+            AppServiceDispatcher.get().onStartCommand(intent, flags, startId);
+        } catch (Throwable t) {
+            Slog.w(TAG, "AppServiceDispatcher.onStartCommand ignored: " + t.getMessage());
+        }
+        return START_NOT_STICKY;
     }
 
     @Override
     public void onDestroy() {
+        releaseMediaSession();
         releaseKeepAliveLocks();
         if (sActiveInstance == this) {
             sActiveInstance = null;
@@ -91,7 +127,7 @@ public class ProxyService extends Service {
                 Context ctx = BlackBoxCore.getContext();
                 int bpid = BActivityThread.getAppPid();
                 if (ctx != null && bpid >= 0) {
-                    Intent i = new Intent();
+                    Intent i = new Intent(ACTION_MEDIA_KEEPALIVE);
                     i.setClassName(BlackBoxCore.getHostPkg(), ProxyManifest.getProxyService(bpid));
                     ctx.startService(i);
                 }
@@ -109,6 +145,96 @@ public class ProxyService extends Service {
         }
     }
 
+    private void dispatchMediaKey(int keyCode) {
+        try {
+            AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            if (am == null) return;
+            long now = SystemClock.uptimeMillis();
+            am.dispatchMediaKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0));
+            am.dispatchMediaKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private String resolveCurrentAppLabel() {
+        String vPkg = BActivityThread.getAppPackageName();
+        if (vPkg == null || vPkg.isEmpty()) return "DX Wi-Fi 音樂沙盒";
+        try {
+            android.content.pm.ApplicationInfo ai = BlackBoxCore.getBPackageManager().getApplicationInfo(vPkg, 0, BActivityThread.getUserId());
+            if (ai != null) {
+                CharSequence label = getPackageManager().getApplicationLabel(ai);
+                if (label != null && label.length() > 0) return label.toString();
+            }
+        } catch (Throwable ignored) {
+        }
+        return vPkg;
+    }
+
+    private void ensureMediaSession(String appLabel) {
+        try {
+            if (mMediaSession == null) {
+                mMediaSession = new MediaSession(this, "DXWifiMusicSandbox");
+                mMediaSession.setCallback(new MediaSession.Callback() {
+                    @Override
+                    public void onPlay() {
+                        dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_PLAY);
+                    }
+
+                    @Override
+                    public void onPause() {
+                        dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_PAUSE);
+                    }
+
+                    @Override
+                    public void onSkipToNext() {
+                        dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_NEXT);
+                    }
+
+                    @Override
+                    public void onSkipToPrevious() {
+                        dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS);
+                    }
+                });
+            }
+            mMediaSession.setMetadata(new MediaMetadata.Builder()
+                    .putString(MediaMetadata.METADATA_KEY_TITLE, appLabel + " (Wi-Fi 無損沙盒)")
+                    .putString(MediaMetadata.METADATA_KEY_ARTIST, "DX Wi-Fi 音樂沙盒 · vivo xPlay")
+                    .build());
+            mMediaSession.setPlaybackState(new PlaybackState.Builder()
+                    .setActions(PlaybackState.ACTION_PLAY
+                            | PlaybackState.ACTION_PAUSE
+                            | PlaybackState.ACTION_PLAY_PAUSE
+                            | PlaybackState.ACTION_SKIP_TO_NEXT
+                            | PlaybackState.ACTION_SKIP_TO_PREVIOUS)
+                    .setState(PlaybackState.STATE_PLAYING, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1.0f)
+                    .build());
+            mMediaSession.setActive(true);
+        } catch (Throwable t) {
+            Slog.w(TAG, "ensureMediaSession failed: " + t.getMessage());
+        }
+    }
+
+    private void releaseMediaSession() {
+        try {
+            if (mMediaSession != null) {
+                mMediaSession.setActive(false);
+                mMediaSession.release();
+                mMediaSession = null;
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private PendingIntent makeActionPendingIntent(String action, int reqCode) {
+        Intent i = new Intent(this, this.getClass());
+        i.setAction(action);
+        int piFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            piFlags |= PendingIntent.FLAG_IMMUTABLE;
+        }
+        return PendingIntent.getService(this, reqCode, i, piFlags);
+    }
+
     private synchronized void enterMediaForegroundInternal() {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -116,7 +242,7 @@ public class ProxyService extends Service {
                 if (nm != null && nm.getNotificationChannel(MEDIA_CHANNEL_ID) == null) {
                     NotificationChannel ch = new NotificationChannel(
                             MEDIA_CHANNEL_ID,
-                            "Wi-Fi Audio Background Playback",
+                            "Wi-Fi Audio Media Playback",
                             NotificationManager.IMPORTANCE_LOW
                     );
                     ch.setShowBadge(false);
@@ -126,21 +252,55 @@ public class ProxyService extends Service {
                 }
             }
 
+            String appLabel = resolveCurrentAppLabel();
+            ensureMediaSession(appLabel);
+
             int smallIcon = getApplicationInfo().icon != 0
                     ? getApplicationInfo().icon
                     : android.R.drawable.ic_media_play;
-            String vPkg = BActivityThread.getAppPackageName();
-            String sub = (vPkg != null && !vPkg.isEmpty()) ? vPkg : "Wi-Fi Audio Sandbox";
 
-            Notification notif = new NotificationCompat.Builder(this, MEDIA_CHANNEL_ID)
-                    .setSmallIcon(smallIcon)
-                    .setContentTitle("DX Wi-Fi 音樂沙盒播放保活中")
-                    .setContentText(sub)
+            Intent launchIntent = getPackageManager().getLaunchIntentForPackage(getPackageName());
+            PendingIntent contentPi = null;
+            if (launchIntent != null) {
+                int piFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    piFlags |= PendingIntent.FLAG_IMMUTABLE;
+                }
+                contentPi = PendingIntent.getActivity(this, 41000, launchIntent, piFlags);
+            }
+
+            Notification.Builder nb = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+                    ? new Notification.Builder(this, MEDIA_CHANNEL_ID)
+                    : new Notification.Builder(this);
+
+            nb.setSmallIcon(smallIcon)
+                    .setContentTitle(appLabel + " · Wi-Fi 音訊播放中")
+                    .setContentText("DX Wi-Fi 音樂沙盒 (息屏保活中)")
                     .setOngoing(true)
-                    .setSound(null)
-                    .setPriority(NotificationCompat.PRIORITY_LOW)
-                    .build();
+                    .setVisibility(Notification.VISIBILITY_PUBLIC)
+                    .setCategory(Notification.CATEGORY_TRANSPORT)
+                    .addAction(new Notification.Action.Builder(
+                            android.R.drawable.ic_media_previous, "上一首",
+                            makeActionPendingIntent(ACTION_MEDIA_PREV, 41001)).build())
+                    .addAction(new Notification.Action.Builder(
+                            android.R.drawable.ic_media_pause, "播放/暫停",
+                            makeActionPendingIntent(ACTION_MEDIA_PLAY_PAUSE, 41002)).build())
+                    .addAction(new Notification.Action.Builder(
+                            android.R.drawable.ic_media_next, "下一首",
+                            makeActionPendingIntent(ACTION_MEDIA_NEXT, 41003)).build());
 
+            if (contentPi != null) {
+                nb.setContentIntent(contentPi);
+            }
+
+            Notification.MediaStyle style = new Notification.MediaStyle()
+                    .setShowActionsInCompactView(0, 1, 2);
+            if (mMediaSession != null) {
+                style.setMediaSession(mMediaSession.getSessionToken());
+            }
+            nb.setStyle(style);
+
+            Notification notif = nb.build();
             int notifId = 41000 + Math.max(0, BActivityThread.getAppPid());
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 startForeground(notifId, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
@@ -149,7 +309,7 @@ public class ProxyService extends Service {
             }
             mInForeground = true;
             acquireKeepAliveLocks();
-            Slog.d(TAG, "Promoted ProxyService to mediaPlayback foreground for " + sub);
+            Slog.d(TAG, "Promoted ProxyService to MediaStyle mediaPlayback foreground for " + appLabel);
         } catch (Throwable t) {
             Slog.w(TAG, "enterMediaForegroundInternal failed: " + t.getMessage());
         }
@@ -167,6 +327,7 @@ public class ProxyService extends Service {
             }
         } catch (Throwable ignored) {
         }
+        releaseMediaSession();
         releaseKeepAliveLocks();
     }
 
