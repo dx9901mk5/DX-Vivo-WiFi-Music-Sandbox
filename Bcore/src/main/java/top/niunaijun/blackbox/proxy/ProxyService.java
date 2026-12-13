@@ -338,16 +338,20 @@ public class ProxyService extends Service {
                     ? new Notification.Builder(this, MEDIA_CHANNEL_ID)
                     : new Notification.Builder(this);
 
-            String notifTitle = (sourceTitle != null && !sourceTitle.isEmpty())
-                    ? sourceTitle
-                    : (appLabel + " · Wi-Fi 音訊播放中");
-            String notifText = (sourceText != null && !sourceText.isEmpty())
-                    ? sourceText + " · DX Wi-Fi 沙盒"
-                    : "DX Wi-Fi 音樂沙盒 (息屏保活中)";
+            String notifTitle = appLabel + " · Wi-Fi 串流播放中";
+            String notifText;
+            if (sourceTitle != null && !sourceTitle.isEmpty()) {
+                notifText = (sourceText != null && !sourceText.isEmpty())
+                        ? (sourceTitle + " — " + sourceText)
+                        : sourceTitle;
+            } else {
+                notifText = "DX Wi-Fi 音樂沙盒 · vivo xPlay 息屏保活中";
+            }
 
             nb.setSmallIcon(smallIcon)
                     .setContentTitle(notifTitle)
                     .setContentText(notifText)
+                    .setSubText("DX Wi-Fi 音樂沙盒")
                     .setOngoing(true)
                     .setVisibility(Notification.VISIBILITY_PUBLIC)
                     .setCategory(Notification.CATEGORY_TRANSPORT)
@@ -365,12 +369,17 @@ public class ProxyService extends Service {
                 nb.setContentIntent(contentPi);
             }
 
-            Notification.MediaStyle style = new Notification.MediaStyle()
-                    .setShowActionsInCompactView(0, 1, 2);
-            if (sessionToken != null) {
-                style.setMediaSession(sessionToken);
+            // When the virtual app already owns its own MediaSession (externalToken != null),
+            // Android/OriginOS automatically renders its album art & seekbar in the top Media
+            // Carousel under our sandbox icon. Keeping ProxyService's notification WITHOUT
+            // setMediaSession(externalToken) prevents Android from swallowing this card, so the
+            // notification shade ALSO visibly shows "<AppName> · Wi-Fi 串流播放中" + transport controls!
+            if (externalToken == null && sessionToken != null) {
+                Notification.MediaStyle style = new Notification.MediaStyle()
+                        .setShowActionsInCompactView(0, 1, 2)
+                        .setMediaSession(sessionToken);
+                nb.setStyle(style);
             }
-            nb.setStyle(style);
 
             Notification notif = nb.build();
             int notifId = 41000 + Math.max(0, BActivityThread.getAppPid());

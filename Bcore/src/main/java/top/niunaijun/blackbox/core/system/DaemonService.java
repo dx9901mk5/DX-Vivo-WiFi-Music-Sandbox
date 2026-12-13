@@ -20,8 +20,8 @@ public class DaemonService extends Service {
     public static final String TAG = "DaemonService";
     private static final int NOTIFY_ID = BlackBoxCore.getHostPkg().hashCode();
     private static final String CHANNEL_ID = "blackbox_daemon_channel";
-    private static final String CHANNEL_NAME = "BlackBox Daemon Service";
-    private static final String CHANNEL_DESCRIPTION = "Keeps BlackBox core services running";
+    private static final String CHANNEL_NAME = "DX Wi-Fi 音樂沙盒背景服務";
+    private static final String CHANNEL_DESCRIPTION = "維持沙盒與 Wi-Fi 音訊服務穩定運作";
 
     @Override
     public IBinder onBind(Intent intent) {
@@ -119,9 +119,9 @@ public class DaemonService extends Service {
     private Notification createNotification() {
         try {
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle("BlackBox Core")
-                .setContentText("Core services are running")
-                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("DX Wi-Fi 音樂沙盒")
+                .setContentText("Wi-Fi 無損音訊沙盒服務運行中")
+                .setSmallIcon(android.R.drawable.ic_media_play)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setOngoing(true)
                 .setAutoCancel(false);
