@@ -962,6 +962,15 @@ public class IActivityManagerProxy extends ClassInvocationStub {
     public static class setServiceForeground extends MethodHook {
         @Override
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
+            if (top.niunaijun.blackbox.proxy.ProxyService.isSelfForegroundCall()) {
+                return method.invoke(who, args);
+            }
+            if (args != null && args.length > 0 && args[0] instanceof ComponentName) {
+                ComponentName cn = (ComponentName) args[0];
+                if (BlackBoxCore.getHostPkg().equals(cn.getPackageName())) {
+                    return method.invoke(who, args);
+                }
+            }
             android.app.Notification notif = null;
             if (args != null) {
                 for (Object a : args) {
@@ -972,7 +981,7 @@ public class IActivityManagerProxy extends ClassInvocationStub {
                 }
             }
             if (notif != null) {
-                top.niunaijun.blackbox.proxy.ProxyService.promoteToMediaForeground();
+                top.niunaijun.blackbox.proxy.ProxyService.promoteToMediaForeground(notif);
             } else {
                 top.niunaijun.blackbox.proxy.ProxyService.demoteFromMediaForeground();
             }
