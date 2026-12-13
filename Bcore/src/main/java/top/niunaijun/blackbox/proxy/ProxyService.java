@@ -74,7 +74,7 @@ public class ProxyService extends Service {
         }
         String action = intent.getAction();
         if (ACTION_MEDIA_KEEPALIVE.equals(action)) {
-            enterMediaForegroundInternal(null, null, null);
+            enterMediaForegroundInternal(null, null, null, null);
             return START_NOT_STICKY;
         }
         if (ACTION_MEDIA_PREV.equals(action)) {
@@ -140,6 +140,7 @@ public class ProxyService extends Service {
         String title = null;
         String text = null;
         MediaSession.Token externalToken = null;
+        android.graphics.drawable.Icon largeIcon = null;
         if (sourceNotif != null && sourceNotif.extras != null) {
             try {
                 CharSequence csTitle = sourceNotif.extras.getCharSequence(Notification.EXTRA_TITLE);
@@ -149,6 +150,13 @@ public class ProxyService extends Service {
                 Object tok = sourceNotif.extras.getParcelable(Notification.EXTRA_MEDIA_SESSION);
                 if (tok instanceof MediaSession.Token) {
                     externalToken = (MediaSession.Token) tok;
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    android.graphics.drawable.Icon srcIcon = sourceNotif.getLargeIcon();
+                    if (srcIcon != null && (srcIcon.getType() == android.graphics.drawable.Icon.TYPE_BITMAP
+                            || srcIcon.getType() == android.graphics.drawable.Icon.TYPE_ADAPTIVE_BITMAP)) {
+                        largeIcon = srcIcon;
+                    }
                 }
             } catch (Throwable ignored) {
             }
@@ -167,7 +175,7 @@ public class ProxyService extends Service {
             }
             return;
         }
-        svc.enterMediaForegroundInternal(title, text, externalToken);
+        svc.enterMediaForegroundInternal(title, text, externalToken, largeIcon);
     }
 
     public static void demoteFromMediaForeground() {
@@ -301,7 +309,8 @@ public class ProxyService extends Service {
     private synchronized void enterMediaForegroundInternal(
             @Nullable String sourceTitle,
             @Nullable String sourceText,
-            @Nullable MediaSession.Token externalToken) {
+            @Nullable MediaSession.Token externalToken,
+            @Nullable android.graphics.drawable.Icon largeIcon) {
         try {
             long now = SystemClock.elapsedRealtime();
             boolean sameContent = mInForeground
@@ -338,48 +347,47 @@ public class ProxyService extends Service {
                     ? new Notification.Builder(this, MEDIA_CHANNEL_ID)
                     : new Notification.Builder(this);
 
-            String notifTitle = appLabel + " · Wi-Fi 串流播放中";
-            String notifText;
-            if (sourceTitle != null && !sourceTitle.isEmpty()) {
-                notifText = (sourceText != null && !sourceText.isEmpty())
-                        ? (sourceTitle + " — " + sourceText)
-                        : sourceTitle;
-            } else {
-                notifText = "DX Wi-Fi 音樂沙盒 · vivo xPlay 息屏保活中";
-            }
+            String notifTitle = (sourceTitle != null && !sourceTitle.isEmpty())
+                    ? sourceTitle
+                    : (appLabel + " · Wi-Fi");
+            String notifText = (sourceText != null && !sourceText.isEmpty())
+                    ? (sourceText + " · " + appLabel + " (Wi-Fi)")
+                    : (appLabel + " · Wi-Fi 串流中");
 
             nb.setSmallIcon(smallIcon)
                     .setContentTitle(notifTitle)
                     .setContentText(notifText)
-                    .setSubText("DX Wi-Fi 音樂沙盒")
+                    .setSubText(appLabel + " · Wi-Fi 串流")
                     .setOngoing(true)
                     .setVisibility(Notification.VISIBILITY_PUBLIC)
                     .setCategory(Notification.CATEGORY_TRANSPORT)
                     .addAction(new Notification.Action.Builder(
-                            android.R.drawable.ic_media_previous, "上一首",
+                            android.R.drawable.ic_media_previous, "Previous",
                             makeActionPendingIntent(ACTION_MEDIA_PREV, 41001)).build())
                     .addAction(new Notification.Action.Builder(
-                            android.R.drawable.ic_media_pause, "播放/暫停",
+                            android.R.drawable.ic_media_pause, "Play/Pause",
                             makeActionPendingIntent(ACTION_MEDIA_PLAY_PAUSE, 41002)).build())
                     .addAction(new Notification.Action.Builder(
-                            android.R.drawable.ic_media_next, "下一首",
+                            android.R.drawable.ic_media_next, "Next",
                             makeActionPendingIntent(ACTION_MEDIA_NEXT, 41003)).build());
+
+            if (largeIcon != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                nb.setLargeIcon(largeIcon);
+            }
 
             if (contentPi != null) {
                 nb.setContentIntent(contentPi);
             }
 
-            // When the virtual app already owns its own MediaSession (externalToken != null),
-            // Android/OriginOS automatically renders its album art & seekbar in the top Media
-            // Carousel under our sandbox icon. Keeping ProxyService's notification WITHOUT
-            // setMediaSession(externalToken) prevents Android from swallowing this card, so the
-            // notification shade ALSO visibly shows "<AppName> · Wi-Fi 串流播放中" + transport controls!
-            if (externalToken == null && sessionToken != null) {
-                Notification.MediaStyle style = new Notification.MediaStyle()
-                        .setShowActionsInCompactView(0, 1, 2)
-                        .setMediaSession(sessionToken);
-                nb.setStyle(style);
+            // Always apply Notification.MediaStyle with MediaSession token so Android/OriginOS
+            // promotes this directly to the native always-expanded Media Player card with
+            // icon transport buttons (prev / play-pause / next), album art, and seek bar.
+            Notification.MediaStyle style = new Notification.MediaStyle()
+                    .setShowActionsInCompactView(0, 1, 2);
+            if (sessionToken != null) {
+                style.setMediaSession(sessionToken);
             }
+            nb.setStyle(style);
 
             Notification notif = nb.build();
             int notifId = 41000 + Math.max(0, BActivityThread.getAppPid());
