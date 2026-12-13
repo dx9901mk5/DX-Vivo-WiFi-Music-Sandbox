@@ -865,7 +865,11 @@ public class IActivityManagerProxy extends ClassInvocationStub {
             }
 
             int receiverIndex = getReceiverIndex();
-            if (args[receiverIndex] != null) {
+            // On Android 14+ (API 34+), ActivityThread.scheduleRegisteredReceiver() requires
+            // the original LoadedApk.ReceiverDispatcher.InnerReceiver instance to invoke
+            // finishReceiver(); wrapping it in a raw IIntentReceiver.Stub (InnerReceiverDelegate)
+            // causes "without mechanism to finish delivery" and a Broadcast ANR on SCREEN_OFF.
+            if (!BuildCompat.isU() && args[receiverIndex] != null) {
                 IIntentReceiver intentReceiver = (IIntentReceiver) args[receiverIndex];
                 IIntentReceiver proxy = InnerReceiverDelegate.createProxy(intentReceiver);
 

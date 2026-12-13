@@ -104,15 +104,16 @@ class SandboxApp : Application() {
         ) {
             try {
                 val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? android.app.NotificationManager
-                if (nm != null && nm.getNotificationChannel("dx_wifi_sandbox_media_keepalive") == null) {
+                if (nm != null && nm.getNotificationChannel("dx_wifi_sandbox_media_player") == null) {
                     val ch = android.app.NotificationChannel(
-                        "dx_wifi_sandbox_media_keepalive",
-                        "Wi-Fi Audio Media Playback",
-                        android.app.NotificationManager.IMPORTANCE_LOW
+                        "dx_wifi_sandbox_media_player",
+                        "Wi-Fi 音樂播放控制列",
+                        android.app.NotificationManager.IMPORTANCE_DEFAULT
                     ).apply {
                         setShowBadge(false)
                         setSound(null, null)
                         enableVibration(false)
+                        lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
                     }
                     nm.createNotificationChannel(ch)
                 }

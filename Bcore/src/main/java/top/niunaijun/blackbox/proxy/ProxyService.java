@@ -34,7 +34,7 @@ public class ProxyService extends Service {
     private static final String ACTION_MEDIA_PREV = "com.dx.wifimusicsandbox.ACTION_MEDIA_PREV";
     private static final String ACTION_MEDIA_PLAY_PAUSE = "com.dx.wifimusicsandbox.ACTION_MEDIA_PLAY_PAUSE";
     private static final String ACTION_MEDIA_NEXT = "com.dx.wifimusicsandbox.ACTION_MEDIA_NEXT";
-    private static final String MEDIA_CHANNEL_ID = "dx_wifi_sandbox_media_keepalive";
+    private static final String MEDIA_CHANNEL_ID = "dx_wifi_sandbox_media_player";
     private static volatile ProxyService sActiveInstance;
     private static final ThreadLocal<Boolean> sInSelfForegroundCall = new ThreadLocal<>();
     private PowerManager.WakeLock mWakeLock;
