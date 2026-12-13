@@ -119,6 +119,7 @@ object AudioMonitor {
         val externalPkgFromUid = externalUidFromConfig?.let { resolvePkgForUid(context, it) }
 
         val halUid = halInfo?.activeClientUid ?: -1
+        val halPid = halInfo?.activeClientPid ?: -1
         val halPkg = halInfo?.activeClientPkg?.takeIf { it.isNotBlank() && it != context.packageName }
             ?: (if (halUid > 1000 && halUid != hostUid) resolvePkgForUid(context, halUid) else null)
 
@@ -130,27 +131,19 @@ object AudioMonitor {
             // Priority 1: Explicit UID evidence from HAL / AudioPlaybackConfiguration
             if (halUid == hostUid || hasOurUidInConfig) {
                 origin = PlaybackOrigin.SANDBOX
-                activePkg = hookPkg.ifBlank { context.packageName }
+                activePkg = resolveRunningSandboxMusicPkg(halPid).ifBlank { hookPkg.ifBlank { context.packageName } }
                 activeAppName = resolveAppName(context, activePkg)
             } else if ((halUid > 1000 && halUid != hostUid) || externalUidFromConfig != null) {
                 origin = PlaybackOrigin.EXTERNAL
                 activePkg = halPkg ?: externalPkgFromUid ?: sessionPlayerPkg ?: ""
                 activeAppName = resolveAppName(context, activePkg)
             } else if (!sessionPlayerPkg.isNullOrBlank() && sessionPlayerPkg != context.packageName) {
-                // MediaSession shows an external package actively in STATE_PLAYING!
-                // Double-check if sandbox child process also had a very recent hook (< 8s)
-                if (sandboxChildProcessAlive && hookAgeMs in 0..8000L && hookPkg == sessionPlayerPkg) {
-                    // Notice: sandboxed MediaSession proxies callerPackageName to com.xs.fm.lite,
-                    // so if sessionPlayerPkg != com.xs.fm.lite, it is GUARANTEED to be the outer non-sandbox app!
-                }
                 origin = PlaybackOrigin.EXTERNAL
                 activePkg = sessionPlayerPkg
                 activeAppName = resolveAppName(context, activePkg)
-            } else if (sandboxChildProcessAlive && hookPkg.isNotBlank() && hookAgeMs < 6 * 3600 * 1000L) {
-                // Sandbox child process is alive and previously created an AudioTrack/AAudio stream,
-                // unless wlanStatus == 0 when wifiEnable == 1 and P2P was never triggered? Wait: even on speaker, sandbox is playing.
+            } else if (sandboxChildProcessAlive && (wlanStatus == 1 || (hookPkg.isNotBlank() && hookAgeMs < 6 * 3600 * 1000L))) {
                 origin = PlaybackOrigin.SANDBOX
-                activePkg = hookPkg
+                activePkg = resolveRunningSandboxMusicPkg(halPid).ifBlank { hookPkg.ifBlank { context.packageName } }
                 activeAppName = resolveAppName(context, activePkg)
             } else {
                 // Music IS active on the phone right now, AND no sandbox virtual app process is playing!
@@ -272,6 +265,28 @@ object AudioMonitor {
             srcBypassed = bypassed,
             shizukuActive = shizukuOn
         )
+    }
+
+    private fun resolveRunningSandboxMusicPkg(targetPid: Int): String {
+        return try {
+            val running = BlackBoxCore.getBActivityManager().getRunningAppProcesses(null, 0)
+            val list = running?.mAppProcessInfoList ?: return ""
+            if (targetPid > 0) {
+                val exact = list.firstOrNull { it != null && it.pid == targetPid }
+                val exactPkg = exact?.pkgList?.firstOrNull { !it.isNullOrBlank() }
+                if (!exactPkg.isNullOrBlank()) return exactPkg
+            }
+            // Fallback: pick first running non-GMS sandbox app process
+            for (pi in list) {
+                val p = pi?.pkgList?.firstOrNull { !it.isNullOrBlank() } ?: continue
+                if (p != "com.google.android.gms" && p != "com.android.vending" && !p.startsWith("com.google.android.gsf")) {
+                    return p
+                }
+            }
+            ""
+        } catch (_: Throwable) {
+            ""
+        }
     }
 
     private fun isAnySandboxChildProcessRunning(context: Context): Boolean {
@@ -407,6 +422,7 @@ object AudioMonitor {
         val isSpatializer: Boolean,
         val p2pClients: Int,
         val activeClientUid: Int,
+        val activeClientPid: Int,
         val activeClientPkg: String
     )
 
@@ -438,6 +454,7 @@ object AudioMonitor {
             var isSpatial = false
             var standby = true
             var clientUid = -1
+            var clientPid = -1
             var clientPkg = ""
 
             if (flingerPart.contains("Standby: no")) {
@@ -451,8 +468,7 @@ object AudioMonitor {
                 }
                 if (flingerPart.contains("PCM_FLOAT")) outBits = 32
 
-                // Try extracting exact per-track sample rate & UID from AudioFlinger active tracks table
-                // AudioFlinger format often includes 5-digit UID (e.g. 10560) and 5-digit Hz (e.g. 44100 / 48000 / 96000)
+                // Try extracting exact per-track sample rate from AudioFlinger active tracks table
                 Regex("\\b(44100|48000|88200|96000|176400|192000)\\b").findAll(flingerPart).lastOrNull()?.value?.toIntOrNull()?.let {
                     trackRate = it
                 }
@@ -460,14 +476,32 @@ object AudioMonitor {
                 trackBits = outBits
             }
 
-            // Parse dumpsys audio active player line: e.g. "uid:10345 pkg:com.google.android.apps.youtube.music state:started"
+            // Parse dumpsys audio active player line:
+            // Android 14-16: "AudioPlaybackConfiguration piid:271 ... u/pid:10560/30654 state:started ... FormatInfo{..., sampleRate=48000}"
+            // Older Android: "uid:10345 pkg:com.google.android.apps.youtube.music state:started"
             if (audioPart.isNotBlank()) {
-                val lastStarted = audioPart.lines().lastOrNull { it.isNotBlank() } ?: ""
-                Regex("uid:(\\d+)").find(lastStarted)?.groupValues?.getOrNull(1)?.toIntOrNull()?.let {
-                    clientUid = it
+                val startedLines = audioPart.lines().filter { it.isNotBlank() && it.contains("state:started") }
+                val targetLine = startedLines.lastOrNull { it.contains("USAGE_MEDIA") || it.contains("CONTENT_TYPE_MUSIC") }
+                    ?: startedLines.lastOrNull()
+                    ?: audioPart.lines().lastOrNull { it.isNotBlank() }
+                    ?: ""
+                val upidMatch = Regex("u/pid:(\\d+)/(\\d+)").find(targetLine)
+                if (upidMatch != null) {
+                    upidMatch.groupValues.getOrNull(1)?.toIntOrNull()?.let { clientUid = it }
+                    upidMatch.groupValues.getOrNull(2)?.toIntOrNull()?.let { clientPid = it }
+                } else {
+                    Regex("uid:(\\d+)").find(targetLine)?.groupValues?.getOrNull(1)?.toIntOrNull()?.let {
+                        clientUid = it
+                    }
                 }
-                Regex("pkg:([a-zA-Z0-9_.]+)").find(lastStarted)?.groupValues?.getOrNull(1)?.let {
+                Regex("pkg:([a-zA-Z0-9_.]+)").find(targetLine)?.groupValues?.getOrNull(1)?.let {
                     clientPkg = it
+                }
+                Regex("sampleRate=(\\d+)").find(targetLine)?.groupValues?.getOrNull(1)?.toIntOrNull()?.let { sr ->
+                    if (sr > 0) {
+                        trackRate = sr
+                        if (sr <= 48000) trackBits = 16
+                    }
                 }
             }
 
@@ -482,6 +516,7 @@ object AudioMonitor {
                 isSpatializer = isSpatial,
                 p2pClients = p2pCount,
                 activeClientUid = clientUid,
+                activeClientPid = clientPid,
                 activeClientPkg = clientPkg
             )
         } catch (_: Throwable) {
