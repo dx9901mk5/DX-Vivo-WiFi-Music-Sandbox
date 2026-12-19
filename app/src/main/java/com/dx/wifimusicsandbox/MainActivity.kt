@@ -1124,7 +1124,7 @@ class MainActivity : AppCompatActivity() {
         Toast.makeText(this, getString(R.string.launching_app, label), Toast.LENGTH_SHORT).show()
         lifecycleScope.launch {
             val ok = withContext(Dispatchers.IO) {
-                runCatching { BlackBoxCore.get().launchApk(pkg, 0) }.getOrDefault(false)
+                SandboxLaunchHelper.launchWithAutoHeal(this@MainActivity, pkg, 0)
             }
             if (!ok) {
                 Toast.makeText(
