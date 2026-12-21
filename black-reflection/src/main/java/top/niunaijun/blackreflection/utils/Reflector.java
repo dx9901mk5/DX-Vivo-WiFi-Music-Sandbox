@@ -157,8 +157,61 @@ public class Reflector {
         try {
             mField.set(caller, value);
             return this;
+        } catch (IllegalAccessException e) {
+            // Android 17 (API 37) blocks Field.set() on static final fields; fall back to Unsafe.
+            if (trySetStaticFinalViaUnsafe(mField, value)) {
+                return this;
+            }
+            throw new Exception("Oops!", e);
         } catch (Throwable e) {
             throw new Exception("Oops!", e);
+        }
+    }
+
+    private static boolean trySetStaticFinalViaUnsafe(Field field, Object value) {
+        int mods = field.getModifiers();
+        if (!Modifier.isStatic(mods) || !Modifier.isFinal(mods)) {
+            return false;
+        }
+        try {
+            Class<?> unsafeCls = Class.forName("sun.misc.Unsafe");
+            Field theUnsafeField = unsafeCls.getDeclaredField("theUnsafe");
+            theUnsafeField.setAccessible(true);
+            Object unsafe = theUnsafeField.get(null);
+            Object base = unsafeCls.getMethod("staticFieldBase", Field.class).invoke(unsafe, field);
+            long offset = (Long) unsafeCls.getMethod("staticFieldOffset", Field.class).invoke(unsafe, field);
+            Class<?> type = field.getType();
+            if (!type.isPrimitive()) {
+                unsafeCls.getMethod("putObject", Object.class, long.class, Object.class)
+                        .invoke(unsafe, base, offset, value);
+            } else if (type == int.class) {
+                unsafeCls.getMethod("putInt", Object.class, long.class, int.class)
+                        .invoke(unsafe, base, offset, ((Number) value).intValue());
+            } else if (type == long.class) {
+                unsafeCls.getMethod("putLong", Object.class, long.class, long.class)
+                        .invoke(unsafe, base, offset, ((Number) value).longValue());
+            } else if (type == boolean.class) {
+                unsafeCls.getMethod("putBoolean", Object.class, long.class, boolean.class)
+                        .invoke(unsafe, base, offset, (Boolean) value);
+            } else if (type == byte.class) {
+                unsafeCls.getMethod("putByte", Object.class, long.class, byte.class)
+                        .invoke(unsafe, base, offset, ((Number) value).byteValue());
+            } else if (type == short.class) {
+                unsafeCls.getMethod("putShort", Object.class, long.class, short.class)
+                        .invoke(unsafe, base, offset, ((Number) value).shortValue());
+            } else if (type == float.class) {
+                unsafeCls.getMethod("putFloat", Object.class, long.class, float.class)
+                        .invoke(unsafe, base, offset, ((Number) value).floatValue());
+            } else if (type == double.class) {
+                unsafeCls.getMethod("putDouble", Object.class, long.class, double.class)
+                        .invoke(unsafe, base, offset, ((Number) value).doubleValue());
+            } else if (type == char.class) {
+                unsafeCls.getMethod("putChar", Object.class, long.class, char.class)
+                        .invoke(unsafe, base, offset, (Character) value);
+            }
+            return true;
+        } catch (Throwable ignored) {
+            return false;
         }
     }
     

@@ -5,11 +5,11 @@ plugins {
 }
 
 ext {
-    compileSdkVersion = 35
-    targetSdkVersion = 33
+    compileSdkVersion = 37
+    targetSdkVersion = 37
     minSdk = 26
-    versionCode = 127
-    versionName = "1.1.12"
+    versionCode = 128
+    versionName = "1.1.13"
 }
 
 subprojects {
