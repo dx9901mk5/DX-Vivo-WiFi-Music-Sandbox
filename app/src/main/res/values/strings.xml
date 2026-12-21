@@ -137,7 +137,10 @@
     <string name="update_latest_toast">You are on the latest version (v%1$s).</string>
     <string name="update_found_title">New Version Available: %1$s</string>
     <string name="update_btn_download">Download &amp; Install</string>
+    <string name="update_btn_download_shizuku">Download &amp; Silent Install (Shizuku)</string>
     <string name="update_downloading">Downloading update (%1$d%%)...</string>
+    <string name="update_shizuku_installing">Installing silently via Shizuku... App will restart automatically.</string>
+    <string name="update_shizuku_fallback">Shizuku silent install failed (%1$s), switching to system installer.</string>
     <string name="update_error">Update check failed: %1$s</string>
 
     <string name="about_title">About Developer / 關於我</string>

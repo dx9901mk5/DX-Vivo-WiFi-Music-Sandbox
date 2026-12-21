@@ -18,8 +18,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import rikka.shizuku.Shizuku
+import java.io.BufferedReader
 import java.io.File
+import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -123,10 +127,15 @@ object AutoUpdater {
 
     private fun showUpdateAvailableDialog(activity: Activity, scope: CoroutineScope, rel: ReleaseInfo) {
         if (activity.isFinishing) return
+        val downloadBtnRes = if (AudioMonitor.isShizukuGranted()) {
+            R.string.update_btn_download_shizuku
+        } else {
+            R.string.update_btn_download
+        }
         AlertDialog.Builder(activity)
             .setTitle(activity.getString(R.string.update_found_title, "v${rel.versionName}"))
             .setMessage(rel.changelog)
-            .setPositiveButton(R.string.update_btn_download) { _, _ ->
+            .setPositiveButton(downloadBtnRes) { _, _ ->
                 downloadAndInstallApk(activity, scope, rel)
             }
             .setNegativeButton(R.string.action_cancel, null)
@@ -191,16 +200,126 @@ object AutoUpdater {
                 }
             }
 
-            if (!activity.isFinishing && dlg.isShowing) dlg.dismiss()
-
             fileResult.onSuccess { apkFile ->
-                promptInstallApk(activity, apkFile)
+                if (AudioMonitor.isShizukuGranted()) {
+                    if (!activity.isFinishing && dlg.isShowing) {
+                        bar.isIndeterminate = true
+                        label.text = activity.getString(R.string.update_shizuku_installing)
+                    }
+                    val silentResult = withContext(Dispatchers.IO) {
+                        trySilentInstallViaShizuku(activity, apkFile)
+                    }
+                    if (!activity.isFinishing && dlg.isShowing) dlg.dismiss()
+                    silentResult.onFailure { err ->
+                        val reason = (err.message ?: "unknown").take(120)
+                        Toast.makeText(
+                            activity,
+                            activity.getString(R.string.update_shizuku_fallback, reason),
+                            Toast.LENGTH_LONG
+                        ).show()
+                        promptInstallApk(activity, apkFile)
+                    }
+                } else {
+                    if (!activity.isFinishing && dlg.isShowing) dlg.dismiss()
+                    promptInstallApk(activity, apkFile)
+                }
             }.onFailure { err ->
+                if (!activity.isFinishing && dlg.isShowing) dlg.dismiss()
                 Toast.makeText(
                     activity,
                     activity.getString(R.string.update_error, err.message ?: "Download failed"),
                     Toast.LENGTH_LONG
                 ).show()
+            }
+        }
+    }
+
+    /**
+     * Silently installs [apkFile] via Shizuku using `pm install-create` -> stdin-streamed
+     * `pm install-write` -> `pm install-commit`, then relaunches [MainActivity] from the
+     * Shizuku shell process after the system kills this process on self-update.
+     *
+     * Streaming via stdin avoids SELinux app_data_file read denials for shell UID (2000).
+     */
+    private fun trySilentInstallViaShizuku(activity: Activity, apkFile: File): Result<Unit> {
+        return runCatching {
+            if (!AudioMonitor.isShizukuGranted()) {
+                throw IllegalStateException("Shizuku not granted")
+            }
+            val apkSize = apkFile.length()
+            if (apkSize <= 0L) {
+                throw IllegalStateException("APK file is empty")
+            }
+
+            val newProcMethod = Shizuku::class.java.getDeclaredMethod(
+                "newProcess",
+                Array<String>::class.java,
+                Array<String>::class.java,
+                String::class.java
+            ).apply { isAccessible = true }
+
+            fun spawnSh(script: String): java.lang.Process {
+                return newProcMethod.invoke(null, arrayOf("sh", "-c", script), null, null) as java.lang.Process
+            }
+
+            // 1. Create install session
+            val createProc = spawnSh("pm install-create -r -S $apkSize 2>&1")
+            val createOut = BufferedReader(InputStreamReader(createProc.inputStream)).use { it.readText() }.trim()
+            val createCode = createProc.waitFor()
+            val sessionId = Regex("\\[(\\d+)]").find(createOut)?.groupValues?.getOrNull(1)
+            if (createCode != 0 || sessionId.isNullOrEmpty()) {
+                throw IllegalStateException("install-create failed: ${createOut.ifEmpty { "exit=$createCode" }}")
+            }
+
+            // 2. Stream APK bytes directly into the session via stdin
+            var committed = false
+            try {
+                val writeProc = spawnSh("pm install-write -S $apkSize $sessionId base.apk - 2>&1")
+                FileInputStream(apkFile).use { fis ->
+                    writeProc.outputStream.use { os ->
+                        val buf = ByteArray(65536)
+                        var n: Int
+                        while (fis.read(buf).also { n = it } != -1) {
+                            os.write(buf, 0, n)
+                        }
+                        os.flush()
+                    }
+                }
+                val writeOut = BufferedReader(InputStreamReader(writeProc.inputStream)).use { it.readText() }.trim()
+                val writeCode = writeProc.waitFor()
+                if (writeCode != 0 || !writeOut.contains("Success", ignoreCase = true)) {
+                    throw IllegalStateException("install-write failed: ${writeOut.ifEmpty { "exit=$writeCode" }}")
+                }
+
+                // 3. Commit session & relaunch MainActivity from the surviving Shizuku shell process
+                val component = "${activity.packageName}/${MainActivity::class.java.name}"
+                val commitScript = """
+                    out=${'$'}(pm install-commit $sessionId 2>&1)
+                    code=${'$'}?
+                    if [ ${'$'}code -eq 0 ] && echo "${'$'}out" | grep -qi "Success"; then
+                        (sleep 0.8 && am start -n $component) </dev/null >/dev/null 2>&1 &
+                        echo "OK:${'$'}out"
+                    else
+                        pm install-abandon $sessionId >/dev/null 2>&1
+                        echo "FAIL:${'$'}out"
+                        exit 1
+                    fi
+                """.trimIndent()
+                val commitProc = spawnSh(commitScript)
+                val commitOut = BufferedReader(InputStreamReader(commitProc.inputStream)).use { it.readText() }.trim()
+                val commitCode = commitProc.waitFor()
+                if (commitCode != 0 || !commitOut.startsWith("OK:")) {
+                    val detail = commitOut.removePrefix("FAIL:").trim().ifEmpty { "exit=$commitCode" }
+                    throw IllegalStateException(detail)
+                }
+                committed = true
+            } finally {
+                if (!committed) {
+                    runCatching {
+                        val abandon = spawnSh("pm install-abandon $sessionId >/dev/null 2>&1")
+                        abandon.waitFor()
+                    }
+                }
             }
         }
     }

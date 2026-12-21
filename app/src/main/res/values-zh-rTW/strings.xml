@@ -137,7 +137,10 @@
     <string name="update_latest_toast">目前已是最新版本 (v%1$s)。</string>
     <string name="update_found_title">發現新版本：%1$s</string>
     <string name="update_btn_download">自動下載並更新安裝</string>
+    <string name="update_btn_download_shizuku">下載並透過 Shizuku 靜默安裝</string>
     <string name="update_downloading">正在下載更新套件 (%1$d%%)...</string>
+    <string name="update_shizuku_installing">正在透過 Shizuku 靜默安裝，完成後將自動重啟...</string>
+    <string name="update_shizuku_fallback">Shizuku 靜默安裝失敗（%1$s），已改用系統安裝器</string>
     <string name="update_error">檢查或下載更新失敗：%1$s</string>
 
     <string name="about_title">關於我 / About Developer</string>
