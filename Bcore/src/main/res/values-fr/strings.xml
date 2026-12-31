@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">Icône d\'application</string>
+
+    <string name="bcore_daemon_channel_name">Service en arrière-plan DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_channel_desc">Maintient la stabilité du bac à sable et des services audio Wi-Fi</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_notif_text">Service audio Wi-Fi sans perte en cours d\'exécution</string>
+
+    <string name="bcore_media_meta_title">%1$s (Bac à sable Wi-Fi sans perte)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi Music Sandbox · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Streaming Wi-Fi</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi Music Sandbox · Maintien écran éteint</string>
+    <string name="bcore_media_default_title">YouTube Music · Streaming Wi-Fi</string>
+    <string name="bcore_media_action_prev">Précédent</string>
+    <string name="bcore_media_action_play_pause">Lecture ou pause</string>
+    <string name="bcore_media_action_next">Suivant</string>
+
+    <string name="bcore_channel_app_name">Notifications des apps du bac à sable</string>
+    <string name="bcore_channel_core_name">Service principal du bac à sable</string>
+
+    <string name="bcore_log_upload_failed_toast">Échec de l\'envoi des journaux : %1$s</string>
+    <string name="bcore_log_upload_failed_title">Échec de l\'envoi des journaux</string>
+    <string name="bcore_log_upload_success_toast">Journaux envoyés avec succès</string>
+    <string name="bcore_log_upload_success_title">Envoi des journaux</string>
+    <string name="bcore_log_upload_success_text">Les journaux ont bien été envoyés</string>
+
+    <string name="bcore_vpn_channel_name">Service VPN du bac à sable</string>
+    <string name="bcore_vpn_channel_desc">Service VPN pour l\'accès réseau du bac à sable</string>
+    <string name="bcore_vpn_notif_title">VPN du bac à sable actif</string>
+    <string name="bcore_vpn_notif_text">Gestion de l\'accès réseau des apps du bac à sable</string>
+
+    <string name="bcore_xiaomi_main_channel_name">Cœur du bac à sable</string>
+    <string name="bcore_xiaomi_main_channel_desc">Notifications principales du bac à sable</string>
+    <string name="bcore_xiaomi_bg_channel_name">Arrière-plan du bac à sable</string>
+    <string name="bcore_xiaomi_bg_channel_desc">Notifications du service en arrière-plan</string>
+</resources>

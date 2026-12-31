@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi Music Sandbox</string>
+    <string name="subtitle_host_pkg">Маскировка под Fanqie/Soda Music Lite (НЕ устанавливайте из vivo App Store)</string>
+    <string name="channel_media_player_name">Управление воспроизведением Wi-Fi музыки</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">Справка</string>
+    <string name="btn_settings">Настройки</string>
+    <string name="btn_import_app">+ Импортировать музыкальное приложение</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">Монитор Wi-Fi Audio и SRC</string>
+    <string name="monitor_refresh">Обновить</string>
+    <string name="monitor_shizuku_enable">Точность HAL Shizuku</string>
+    <string name="monitor_shizuku_active">Точность HAL ВКЛ</string>
+    <string name="label_wifi_status">Канал Wi-Fi</string>
+    <string name="label_playing_app">Источник</string>
+    <string name="label_source_rate">Исходный звук</string>
+    <string name="label_output_rate">Выходной звук</string>
+    <string name="label_src_status">Обход SRC</string>
+
+    <string name="wifi_active_p2p">Активно (5ГГц Wi-Fi PCM · Звонки через BT AAC)</string>
+    <string name="wifi_active_route">Активно (Белый список Wi-Fi PCM · Звонки через BT AAC)</string>
+    <string name="wifi_standby">Ожидание / Bluetooth (Запустите музыку в песочнице)</string>
+    <string name="wifi_switch_off">Выключено (Включите Wi-Fi Audio в настройках наушников vivo)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">Музыка не воспроизводится</string>
+    <string name="origin_sandbox">В песочнице: %1$s (Белый список Wi-Fi)</string>
+    <string name="origin_sandbox_fallback">Песочница</string>
+    <string name="origin_external_named">Внешнее приложение: %1$s (Вне песочницы)</string>
+    <string name="origin_external_unnamed">Играет внешнее приложение (Включите Shizuku для имени)</string>
+    <string name="external_warn_title">⚠ Обнаружено воспроизведение вне песочницы: %1$s</string>
+    <string name="external_warn_unnamed">Внешнее приложение</string>
+    <string name="external_warn_desc">Сейчас музыка играет из обычного приложения, поэтому приложения не из белого списка не могут включить vivo 5ГГц Wi-Fi Audio.</string>
+    <string name="external_btn_switch_sandbox">Открыть в песочнице</string>
+    <string name="external_btn_import_now">Импортировать в песочницу</string>
+    <string name="external_btn_grant_detect">Включить определение имени</string>
+
+    <string name="audio_idle">Ожидание (Нет воспроизведения)</string>
+    <string name="audio_external_unknown_rate">Внешний поток активен (Включите Shizuku для точных Гц)</string>
+    <string name="src_bypassed">Обойден (Нативная частота дискретизации)</string>
+    <string name="src_bypassed_spatial">Обход 48кГц SRC (Нативные Гц · Spatializer ВКЛ)</string>
+    <string name="src_resampled">Ресемплинг (%1$s → %2$s)</string>
+    <string name="src_waiting">Ожидание воспроизведения</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">Краткое руководство и заметки</string>
+    <string name="guide_body">⚠ Важное уведомление о маскировке: эта песочница использует ID пакета \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\" для получения высшего приоритета белого списка Wi-Fi Audio vivo. НЕ устанавливайте и не обновляйте это приложение из vivo App Store во избежание конфликта!\n\n1. Импорт и воспроизведение: нажмите \"+ Импортировать музыкальное приложение\", скопируйте установленный плеер в песочницу и запустите его для передачи через vivo 5ГГц Wi-Fi Audio.\n\n2. Отдельный вход (Google и плееры): хранилище песочницы изолировано. Сначала войдите через \"Сервисы системы и Google\". Для других плееров лучше использовать Email/пароль или аккаунт Google в песочнице.\n\n3. Предупреждение о внешнем плеере: монитор автоматически определяет воспроизведение вне песочницы.\n\n4. Обновление плееров: после обновления приложения в системе нажмите \"Синхронизировать обновление\" в его меню, чтобы сохранить вход и данные.\n\n5. Ярлык (V): нажмите \"Ярлык (V)\" для создания значка с меткой \"V\" на рабочем столе (разрешите ярлыки в настройках vivo).\n\n6. Советы по Wi-Fi: наденьте оба наушника на совместимом vivo/iQOO с китайской прошивкой OriginOS. Для домашнего 5ГГц Wi-Fi лучше каналы 149–165 (или 2.4ГГц).</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">Музыкальные приложения (%1$d)</string>
+    <string name="empty_sandbox_hint">Музыкальные приложения ещё не импортированы.\nНажмите \"+ Импортировать музыкальное приложение\" ниже, чтобы добавить YT Music, KKBOX, Spotify, Tidal и др.</string>
+    <string name="btn_play">Играть</string>
+    <string name="btn_open_tool">Открыть</string>
+    <string name="btn_shortcut_v">Ярлык (V)</string>
+    <string name="btn_more">Ещё</string>
+    <string name="badge_update_available">Доступно обновление (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ Сервисы системы и Google (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ Сервисы системы и Google (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">Фоновые компоненты для входа в Google и сервисов Play внутри песочницы (отдельно от музыкальных приложений).</string>
+    <string name="btn_google_login">🔑 Вход в аккаунт Google (Песочница)</string>
+    <string name="btn_enable_gms_first">⚡ Включить сервисы Google и войти</string>
+    <string name="btn_clean_extra_gms">🧹 Очистить лишние компоненты (%1$d)</string>
+    <string name="clean_extra_gms_done">Удалено %1$d лишних системных компонентов.</string>
+    <string name="google_accounts_logged_in">Аккаунт Google в песочнице: %1$s</string>
+    <string name="google_accounts_none">В песочнице ещё нет входа в Google</string>
+    <string name="google_login_launching">Открытие входа Google в песочнице...</string>
+    <string name="google_login_fail">Не удалось открыть сервисы Google: %1$s</string>
+    <string name="microg_dialog_title">Настройка сервисов Google (microG)</string>
+    <string name="microg_status_preparing">Проверка сервисов Google в песочнице...</string>
+    <string name="microg_status_cleaning_legacy">Очистка несовместимых старых пакетов GMS...</string>
+    <string name="microg_status_downloading_core">Загрузка облегчённого microG... %1$d%%</string>
+    <string name="microg_status_downloading_companion">Загрузка компонента Play Companion... %1$d%%</string>
+    <string name="microg_status_installing">Установка microG и включение подмены подписи Google...</string>
+    <string name="microg_manage_title">Управление аккаунтом Google</string>
+    <string name="microg_opt_add_account">➕ Добавить / Войти в аккаунт Google</string>
+    <string name="microg_opt_open_settings">⚙ Открыть настройки и самопроверку microG</string>
+    <string name="microg_error_install_failed">Ошибка установки microG</string>
+    <string name="microg_error_login_not_registered">Компонент входа microG не зарегистрирован после установки</string>
+    <string name="microg_error_incomplete_download">Неполная загрузка (%1$d байт)</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">Синхронизировать обновление из системы</string>
+    <string name="menu_stop_app">Остановить принудительно</string>
+    <string name="menu_clear_data">Очистить данные в песочнице</string>
+    <string name="menu_remove_app">Удалить из песочницы</string>
+
+    <string name="shortcut_dialog_title">Создать ярлык (V)</string>
+    <string name="shortcut_dialog_hint">Название ярлыка</string>
+    <string name="shortcut_dialog_desc">Добавляет прямой ярлык со значком \"V\" в правом нижнем углу. Разрешите \"Ярлык на рабочем столе\" в настройках vivo, если он не появился.</string>
+    <string name="shortcut_created_toast">Ярлык \"%1$s\" запрошен! Проверьте рабочий стол.</string>
+    <string name="shortcut_not_supported">Лаунчер не поддерживает закреплённые ярлыки.</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">Импорт установленного приложения</string>
+    <string name="picker_search_hint">Поиск по названию или пакету...</string>
+    <string name="picker_show_system">Показать системные / немузыкальные компоненты</string>
+    <string name="picker_btn_apk_file">📁 Импортировать локальный .APK (напр., модиф. YT Music)</string>
+    <string name="picker_tag_imported">Импортировано (Нажмите для обновления)</string>
+    <string name="picker_importing">Копирование \"%1$s\" в песочницу...</string>
+    <string name="picker_import_ok">\"%1$s\" импортировано / обновлено!</string>
+    <string name="picker_import_fail">Ошибка импорта: %1$s</string>
+    <string name="launching_app">Запуск %1$s...</string>
+    <string name="launch_failed">Не удалось запустить %1$s</string>
+    <string name="clear_confirm_msg">Удалить все данные входа и кэш для \"%1$s\" внутри песочницы?</string>
+    <string name="remove_confirm_msg">Удалить \"%1$s\" из песочницы?</string>
+    <string name="action_done">Готово</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_confirm">Подтвердить</string>
+    <string name="action_open_settings">Разрешения приложения</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">Неизвестная ошибка</string>
+    <string name="error_generic">Сбой операции</string>
+    <string name="error_network">Ошибка сети</string>
+    <string name="error_microg_setup">Ошибка настройки microG</string>
+    <string name="error_microg_login_ui">Экран входа Google</string>
+    <string name="error_microg_ui">Интерфейс настроек microG</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">Настройки и О программе</string>
+    <string name="pref_language">Язык / Language</string>
+    <string name="lang_system">Системный по умолчанию</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">Сервисы Google в песочнице (GMS)</string>
+    <string name="pref_gms_desc">Включает Google Play Services внутри песочницы для отдельного входа в приложения, требующие аккаунт Google.</string>
+    <string name="gms_installing">Настройка сервисов Google...</string>
+    <string name="gms_enabled_toast">Сервисы Google в песочнице включены</string>
+    <string name="gms_disabled_toast">Сервисы Google в песочнице отключены</string>
+
+    <string name="pref_notif_detect">Точное определение внешних плееров (MediaSession)</string>
+    <string name="pref_notif_detect_on">Доступ к уведомлениям / MediaSession предоставлен</string>
+    <string name="pref_notif_detect_off">Нажмите, чтобы разрешить доступ к уведомлениям и видеть имена внешних плееров без Shizuku</string>
+
+    <string name="pref_auto_update_switch">Автопроверка обновлений при запуске</string>
+    <string name="pref_shizuku_granted">✅ Монитор HAL Shizuku: Разрешено</string>
+    <string name="pref_shizuku_request">⚡ Выдать доступ Shizuku (Монитор HAL)</string>
+    <string name="pref_shizuku_start_app">⚙ Открыть Shizuku для выдачи прав (Опционально)</string>
+    <string name="shizuku_granted_toast">Права Shizuku уже выданы и активны!</string>
+    <string name="shizuku_not_running_toast">Служба Shizuku не запущена. Запустите её в приложении Shizuku (необязательно для Wi-Fi воспроизведения).</string>
+    <string name="pref_check_update_now">Проверить обновления сейчас (GitHub)</string>
+    <string name="update_checking">Проверка релизов GitHub...</string>
+    <string name="update_latest_toast">У вас установлена последняя версия (v%1$s).</string>
+    <string name="update_found_title">Доступна новая версия: %1$s</string>
+    <string name="update_default_changelog">Исправления ошибок и повышение стабильности.</string>
+    <string name="update_btn_download">Скачать и установить</string>
+    <string name="update_btn_download_shizuku">Скачать и тихо установить (Shizuku)</string>
+    <string name="update_downloading">Загрузка обновления (%1$d%%)...</string>
+    <string name="update_shizuku_installing">Тихая установка через Shizuku... Приложение перезапустится само.</string>
+    <string name="update_shizuku_fallback">Ошибка установки через Shizuku (%1$s), переход к системному установщику.</string>
+    <string name="update_error">Ошибка проверки обновлений: %1$s</string>
+    <string name="update_error_no_apk">В последнем релизе нет APK-файла</string>
+    <string name="update_error_download_failed">Ошибка загрузки</string>
+    <string name="update_error_shizuku_not_granted">Разрешение Shizuku не предоставлено</string>
+    <string name="update_error_apk_empty">Загруженный APK-файл пуст</string>
+    <string name="update_error_install_create">Не удалось создать сессию установки: %1$s</string>
+    <string name="update_error_install_write">Не удалось записать установочный пакет: %1$s</string>
+    <string name="update_error_install_intent">Не удалось открыть системный установщик</string>
+
+    <string name="about_title">О разработчике</string>
+    <string name="about_body">Разработчик: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\nПроект: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nКонтакт: dx9901mk5@gmail.com\n\nНезависимо создано DX Ecosystem для аудиофилов с vivo TWS 5 Pro и OriginOS Wi-Fi Audio (xPlay). Фиксированная подпись релиза обеспечивает плавные OTA-обновления. Ядро виртуализации на базе открытого BlackBox Bcore (Apache-2.0).</string>
+    <string name="about_version_line">Версия: v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">Фикс. сертификат SHA-256: %1$s...</string>
+    <string name="btn_open_github">Открыть GitHub</string>
+</resources>

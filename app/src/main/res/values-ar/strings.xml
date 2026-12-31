@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi صندوق الموسيقى</string>
+    <string name="subtitle_host_pkg">متخفٍ باسم Fanqie/Soda Music Lite (لا تثبته من متجر vivo)</string>
+    <string name="channel_media_player_name">عناصر التحكم بتشغيل موسيقى Wi-Fi</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">الدليل</string>
+    <string name="btn_settings">الإعدادات</string>
+    <string name="btn_import_app">+ استيراد تطبيق موسيقى من النظام</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">مراقب صوت Wi-Fi وSRC المباشر</string>
+    <string name="monitor_refresh">تحديث</string>
+    <string name="monitor_shizuku_enable">دقة HAL عبر Shizuku</string>
+    <string name="monitor_shizuku_active">دقة HAL مفعّلة</string>
+    <string name="label_wifi_status">قناة Wi-Fi</string>
+    <string name="label_playing_app">المصدر النشط</string>
+    <string name="label_source_rate">صوت المصدر</string>
+    <string name="label_output_rate">صوت الإخراج</string>
+    <string name="label_src_status">تجاوز SRC</string>
+
+    <string name="wifi_active_p2p">نشط (5GHz Wi-Fi PCM · المكالمات عبر BT AAC)</string>
+    <string name="wifi_active_route">نشط (القائمة البيضاء Wi-Fi PCM · المكالمات عبر BT AAC)</string>
+    <string name="wifi_standby">استعداد / بلوتوث (شغّل داخل الصندوق للتفعيل)</string>
+    <string name="wifi_switch_off">متوقف (فعّل صوت Wi-Fi في إعدادات سماعات vivo)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">لا يوجد تشغيل موسيقى نشط</string>
+    <string name="origin_sandbox">داخل الصندوق: %1$s (ضمن قائمة Wi-Fi البيضاء)</string>
+    <string name="origin_sandbox_fallback">الصندوق</string>
+    <string name="origin_external_named">تطبيق خارجي: %1$s (تشغيل من النظام الخارجي)</string>
+    <string name="origin_external_unnamed">تطبيق خارجي قيد التشغيل (فعّل Shizuku لعرض الاسم)</string>
+    <string name="external_warn_title">⚠ تم اكتشاف تشغيل موسيقى خارج الصندوق: %1$s</string>
+    <string name="external_warn_unnamed">تطبيق خارجي</string>
+    <string name="external_warn_desc">أنت تشغّل الموسيقى حاليًا من تطبيق النظام الخارجي بدلًا من الصندوق، لذا لا يمكن للتطبيقات غير المدرجة تفعيل صوت Wi-Fi 5GHz من vivo.</string>
+    <string name="external_btn_switch_sandbox">فتح نسخة الصندوق</string>
+    <string name="external_btn_import_now">استيراد إلى الصندوق</string>
+    <string name="external_btn_grant_detect">تفعيل اكتشاف اسم التطبيق</string>
+
+    <string name="audio_idle">خامل (بانتظار التشغيل)</string>
+    <string name="audio_external_unknown_rate">بث خارجي نشط (فعّل Shizuku لقراءة التردد الدقيق)</string>
+    <string name="src_bypassed">تم التجاوز (معدل العينة الأصلي متطابق)</string>
+    <string name="src_bypassed_spatial">تم تجاوز SRC 48kHz (تردد أصلي · Spatializer مفعل)</string>
+    <string name="src_resampled">أعيد أخذ العينات (&#x200E;%1$s → %2$s&#x200E;)</string>
+    <string name="src_waiting">بانتظار التشغيل</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">دليل الاستخدام السريع وملاحظات الصندوق</string>
+    <string name="guide_body">⚠ تنبيه هام: يتخفى هذا الصندوق بمعرّف الحزمة \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\" لفتح أعلى امتياز في القائمة البيضاء لصوت Wi-Fi لدى vivo. لا تقم بتثبيت أو تحديث ذلك التطبيق من متجر vivo لتجنب التعارض!\n\n1. الاستيراد والتشغيل: اضغط \"+ استيراد تطبيق موسيقى\" لنسخ تطبيق موسيقى مثبّت إلى الصندوق، ثم شغّله لتمرير الصوت عبر vivo 5GHz Wi-Fi.\n\n2. تسجيل دخول منفصل (Google وتطبيقات الموسيقى): يملك الصندوق مساحة تخزين معزولة. سجّل الدخول أولًا عبر \"خدمات النظام وGoogle\". لتطبيقات الموسيقى الأخرى، يُفضّل البريد الإلكتروني وكلمة المرور أو حساب Google داخل الصندوق.\n\n3. تنبيه التشغيل الخارجي: يكتشف المراقب تلقائيًا تشغيل الموسيقى من تطبيق خارج الصندوق.\n\n4. تحديث تطبيقات الموسيقى: عند تحديث تطبيق على الهاتف، افتح الصندوق واضغط \"مزامنة التحديث\" للاحتفاظ بتسجيل الدخول والبيانات.\n\n5. اختصار الشاشة الرئيسية (V): اضغط \"اختصار (V)\" لإضافة أيقونة مباشرة بشارة \"V\" (اسمح بإذن اختصارات سطح المكتب في إعدادات vivo).\n\n6. نصائح Wi-Fi: ارتدِ كلتا السماعتين على هاتف vivo/iQOO بنسخة الصين OriginOS المدعومة. يُفضل ضبط شبكة 5GHz المنزلية على القنوات 149–165 (أو 2.4GHz).</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">تطبيقات الموسيقى في الصندوق (%1$d)</string>
+    <string name="empty_sandbox_hint">لم يتم استيراد أي تطبيق موسيقى بعد.\nاضغط \"+ استيراد تطبيق موسيقى من النظام\" أدناه لنسخ YT Music أو KKBOX أو Spotify أو Tidal وغيرها.</string>
+    <string name="btn_play">تشغيل</string>
+    <string name="btn_open_tool">فتح</string>
+    <string name="btn_shortcut_v">اختصار (V)</string>
+    <string name="btn_more">المزيد</string>
+    <string name="badge_update_available">يتوفر تحديث (&#x200E;%1$s → %2$s&#x200E;)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ خدمات النظام وGoogle (%1$d)  ◂</string>
+    <string name="section_system_gms_expanded">⚙ خدمات النظام وGoogle (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">المكونات الخلفية اللازمة لتسجيل الدخول إلى Google وخدمات Play داخل الصندوق (مفصولة عن تطبيقات الموسيقى).</string>
+    <string name="btn_google_login">🔑 تسجيل الدخول بحساب Google (الصندوق)</string>
+    <string name="btn_enable_gms_first">⚡ تفعيل خدمات Google في الصندوق وتسجيل الدخول</string>
+    <string name="btn_clean_extra_gms">🧹 تنظيف المكونات غير الضرورية (%1$d)</string>
+    <string name="clean_extra_gms_done">تم تنظيف %1$d من مكونات النظام غير الضرورية.</string>
+    <string name="google_accounts_logged_in">حساب Google المسجل في الصندوق: %1$s</string>
+    <string name="google_accounts_none">لا يوجد حساب Google مسجل داخل الصندوق بعد</string>
+    <string name="google_login_launching">جاري فتح تسجيل الدخول إلى Google داخل الصندوق...</string>
+    <string name="google_login_fail">فشل فتح خدمات Google في الصندوق: %1$s</string>
+    <string name="microg_dialog_title">إعداد خدمات Google في الصندوق (microG)</string>
+    <string name="microg_status_preparing">جاري فحص خدمات Google في الصندوق...</string>
+    <string name="microg_status_cleaning_legacy">جاري تنظيف حزم GMS القديمة غير المتوافقة...</string>
+    <string name="microg_status_downloading_core">جاري تنزيل microG الخفيف... %1$d%%</string>
+    <string name="microg_status_downloading_companion">جاري تنزيل مرافق Play... %1$d%%</string>
+    <string name="microg_status_installing">جاري تثبيت microG وتفعيل محاكاة توقيع Google...</string>
+    <string name="microg_manage_title">إدارة حساب Google في الصندوق</string>
+    <string name="microg_opt_add_account">➕ إضافة / تسجيل الدخول لحساب Google</string>
+    <string name="microg_opt_open_settings">⚙ فتح إعدادات وفحص microG</string>
+    <string name="microg_error_install_failed">فشل تثبيت microG</string>
+    <string name="microg_error_login_not_registered">لم يتم تسجيل مكوّن تسجيل الدخول microG بعد التثبيت</string>
+    <string name="microg_error_incomplete_download">تنزيل غير مكتمل (%1$d بايت)</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">مزامنة التحديث من تطبيق النظام</string>
+    <string name="menu_stop_app">إيقاف إجباري</string>
+    <string name="menu_clear_data">مسح بيانات الصندوق</string>
+    <string name="menu_remove_app">إزالة من الصندوق</string>
+
+    <string name="shortcut_dialog_title">إنشاء اختصار للشاشة الرئيسية (V)</string>
+    <string name="shortcut_dialog_hint">اسم الاختصار</string>
+    <string name="shortcut_dialog_desc">يضيف اختصارًا مباشرًا بشارة \"V\" في الزاوية السفلية للأيقونة. يرجى السماح بإذن \"اختصار سطح المكتب\" في إعدادات vivo إذا لم يظهر.</string>
+    <string name="shortcut_created_toast">تم طلب الاختصار \"%1$s\"! تحقّق من شاشتك الرئيسية.</string>
+    <string name="shortcut_not_supported">المشغّل الحالي لا يدعم الاختصارات المثبتة.</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">استيراد تطبيق مثبّت إلى الصندوق</string>
+    <string name="picker_search_hint">ابحث باسم التطبيق أو الحزمة...</string>
+    <string name="picker_show_system">إظهار مكونات النظام / غير الموسيقية</string>
+    <string name="picker_btn_apk_file">📁 استيراد ملف .APK محلي (مثل YT Music معدّل)</string>
+    <string name="picker_tag_imported">تم الاستيراد (اضغط لمزامنة التحديث)</string>
+    <string name="picker_importing">جاري نسخ \"%1$s\" إلى الصندوق...</string>
+    <string name="picker_import_ok">تم استيراد / تحديث \"%1$s\"!</string>
+    <string name="picker_import_fail">فشل الاستيراد: %1$s</string>
+    <string name="launching_app">جاري تشغيل %1$s...</string>
+    <string name="launch_failed">فشل تشغيل %1$s</string>
+    <string name="clear_confirm_msg">مسح جميع بيانات تسجيل الدخول والذاكرة المؤقتة لـ \"%1$s\" داخل الصندوق؟</string>
+    <string name="remove_confirm_msg">إزالة \"%1$s\" من الصندوق؟</string>
+    <string name="action_done">تم</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_open_settings">أذونات التطبيق</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">خطأ غير معروف</string>
+    <string name="error_generic">فشلت العملية</string>
+    <string name="error_network">خطأ في الشبكة</string>
+    <string name="error_microg_setup">خطأ في إعداد microG</string>
+    <string name="error_microg_login_ui">شاشة تسجيل الدخول إلى Google</string>
+    <string name="error_microg_ui">واجهة إعدادات microG</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">الإعدادات وحول التطبيق</string>
+    <string name="pref_language">اللغة / Language</string>
+    <string name="lang_system">افتراضي النظام</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">خدمات Google في الصندوق (GMS)</string>
+    <string name="pref_gms_desc">تفعيل خدمات Google Play داخل الصندوق لتتمكن التطبيقات التي تتطلب حساب Google من تسجيل الدخول بشكل مستقل.</string>
+    <string name="gms_installing">جاري تهيئة خدمات Google في الصندوق...</string>
+    <string name="gms_enabled_toast">تم تفعيل خدمات Google في الصندوق</string>
+    <string name="gms_disabled_toast">تم تعطيل خدمات Google في الصندوق</string>
+
+    <string name="pref_notif_detect">اكتشاف دقيق للمشغل الخارجي (MediaSession)</string>
+    <string name="pref_notif_detect_on">تم منح إذن الوصول للإشعارات / MediaSession</string>
+    <string name="pref_notif_detect_off">اضغط لمنح إذن الإشعارات لعرض أسماء المشغلات الخارجية بدقة دون Shizuku</string>
+
+    <string name="pref_auto_update_switch">التحقق من التحديثات تلقائيًا عند التشغيل</string>
+    <string name="pref_shizuku_granted">✅ مراقب HAL عبر Shizuku: ممنوح</string>
+    <string name="pref_shizuku_request">⚡ منح إذن Shizuku (مراقب HAL)</string>
+    <string name="pref_shizuku_start_app">⚙ فتح Shizuku لمنح الإذن (اختياري)</string>
+    <string name="shizuku_granted_toast">تم منح إذن Shizuku وهو نشط الآن!</string>
+    <string name="shizuku_not_running_toast">خدمة Shizuku لا تعمل بعد. شغّلها في تطبيق Shizuku (اختياري لتشغيل Wi-Fi).</string>
+    <string name="pref_check_update_now">التحقق من التحديثات الآن (GitHub)</string>
+    <string name="update_checking">جاري التحقق من إصدارات GitHub...</string>
+    <string name="update_latest_toast">أنت تستخدم أحدث إصدار (v%1$s).</string>
+    <string name="update_found_title">يتوفر إصدار جديد: %1$s</string>
+    <string name="update_default_changelog">إصلاحات للأخطاء وتحسينات في الاستقرار.</string>
+    <string name="update_btn_download">تنزيل وتثبيت</string>
+    <string name="update_btn_download_shizuku">تنزيل وتثبيت صامت (Shizuku)</string>
+    <string name="update_downloading">جاري تنزيل التحديث (%1$d%%)...</string>
+    <string name="update_shizuku_installing">جاري التثبيت الصامت عبر Shizuku... سيتم إعادة تشغيل التطبيق تلقائيًا.</string>
+    <string name="update_shizuku_fallback">فشل التثبيت الصامت عبر Shizuku (%1$s)، جاري التحويل لمثبّت النظام.</string>
+    <string name="update_error">فشل التحقق من التحديث: %1$s</string>
+    <string name="update_error_no_apk">لا يوجد ملف APK في أحدث إصدار</string>
+    <string name="update_error_download_failed">فشل التنزيل</string>
+    <string name="update_error_shizuku_not_granted">لم يتم منح إذن Shizuku</string>
+    <string name="update_error_apk_empty">ملف APK الذي تم تنزيله فارغ</string>
+    <string name="update_error_install_create">فشل إنشاء جلسة التثبيت: %1$s</string>
+    <string name="update_error_install_write">فشل كتابة حزمة التثبيت: %1$s</string>
+    <string name="update_error_install_intent">تعذّر فتح مثبّت النظام</string>
+
+    <string name="about_title">حول المطوّر</string>
+    <string name="about_body">المطوّر: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\nالمشروع: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nللتواصل: dx9901mk5@gmail.com\n\nتم التطوير بشكل مستقل بواسطة DX Ecosystem لعشاق الصوتيات مستخدمي vivo TWS 5 Pro وصوت OriginOS Wi-Fi (xPlay). توقيع إصدار ثابت لتحديثات OTA سلسة. نواة المحاكاة الافتراضية مبنية على BlackBox Bcore مفتوح المصدر (Apache-2.0).</string>
+    <string name="about_version_line">الإصدار: v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">الشهادة الثابتة SHA-256: %1$s...</string>
+    <string name="btn_open_github">فتح GitHub</string>
+</resources>

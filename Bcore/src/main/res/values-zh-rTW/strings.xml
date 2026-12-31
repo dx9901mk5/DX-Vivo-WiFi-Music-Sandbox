@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">應用程式圖示</string>
+
+    <string name="bcore_daemon_channel_name">DX Wi-Fi 音樂沙盒背景服務</string>
+    <string name="bcore_daemon_channel_desc">維持沙盒與 Wi-Fi 音訊服務穩定運作</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi 音樂沙盒</string>
+    <string name="bcore_daemon_notif_text">Wi-Fi 無損音訊沙盒服務運行中</string>
+
+    <string name="bcore_media_meta_title">%1$s (Wi-Fi 無損沙盒)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi 音樂沙盒 · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Wi-Fi 串流中</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi 音樂沙盒 · 息屏保活中</string>
+    <string name="bcore_media_default_title">YouTube Music · Wi-Fi 串流中</string>
+    <string name="bcore_media_action_prev">上一首</string>
+    <string name="bcore_media_action_play_pause">播放或暫停</string>
+    <string name="bcore_media_action_next">下一首</string>
+
+    <string name="bcore_channel_app_name">沙盒應用程式通知</string>
+    <string name="bcore_channel_core_name">沙盒核心服務</string>
+
+    <string name="bcore_log_upload_failed_toast">日誌上傳失敗：%1$s</string>
+    <string name="bcore_log_upload_failed_title">日誌上傳失敗</string>
+    <string name="bcore_log_upload_success_toast">日誌上傳成功</string>
+    <string name="bcore_log_upload_success_title">日誌上傳</string>
+    <string name="bcore_log_upload_success_text">日誌已成功傳送</string>
+
+    <string name="bcore_vpn_channel_name">沙盒 VPN 服務</string>
+    <string name="bcore_vpn_channel_desc">供沙盒網路存取使用的 VPN 服務</string>
+    <string name="bcore_vpn_notif_title">沙盒 VPN 運作中</string>
+    <string name="bcore_vpn_notif_text">正在管理沙盒內應用程式的網路存取</string>
+
+    <string name="bcore_xiaomi_main_channel_name">沙盒核心</string>
+    <string name="bcore_xiaomi_main_channel_desc">沙盒核心功能通知</string>
+    <string name="bcore_xiaomi_bg_channel_name">沙盒背景服務</string>
+    <string name="bcore_xiaomi_bg_channel_desc">背景服務通知</string>
+</resources>

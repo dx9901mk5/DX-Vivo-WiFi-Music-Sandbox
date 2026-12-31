@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi Music Sandbox</string>
+    <string name="subtitle_host_pkg">Déguisé en Fanqie/Soda Music Lite (NE PAS installer depuis vivo App Store)</string>
+    <string name="channel_media_player_name">Commandes de lecture audio Wi-Fi</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">Guide</string>
+    <string name="btn_settings">Paramètres</string>
+    <string name="btn_import_app">+ Importer une app musicale du système</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">Moniteur Audio Wi-Fi &amp; SRC en direct</string>
+    <string name="monitor_refresh">Actualiser</string>
+    <string name="monitor_shizuku_enable">Précision HAL Shizuku</string>
+    <string name="monitor_shizuku_active">Précision HAL ACTIVE</string>
+    <string name="label_wifi_status">Canal Wi-Fi</string>
+    <string name="label_playing_app">Source active</string>
+    <string name="label_source_rate">Audio source</string>
+    <string name="label_output_rate">Audio sortie</string>
+    <string name="label_src_status">Contournement SRC</string>
+
+    <string name="wifi_active_p2p">Actif (Wi-Fi 5GHz PCM · Appels via BT AAC)</string>
+    <string name="wifi_active_route">Actif (Liste blanche Wi-Fi PCM · Appels via BT AAC)</string>
+    <string name="wifi_standby">Veille / Bluetooth (Lire dans le bac à sable pour activer)</string>
+    <string name="wifi_switch_off">Désactivé (Activez l\'audio Wi-Fi dans les paramètres des écouteurs vivo)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">Aucune lecture musicale active</string>
+    <string name="origin_sandbox">Dans le bac à sable : %1$s (Liste blanche Wi-Fi)</string>
+    <string name="origin_sandbox_fallback">Bac à sable</string>
+    <string name="origin_external_named">App externe : %1$s (Lecture système hors bac à sable)</string>
+    <string name="origin_external_unnamed">Lecture externe détectée (Activez Shizuku pour le nom)</string>
+    <string name="external_warn_title">⚠ Lecture hors bac à sable détectée : %1$s</string>
+    <string name="external_warn_unnamed">App externe</string>
+    <string name="external_warn_desc">Vous écoutez actuellement via une app externe au lieu du bac à sable ; les apps non autorisées ne peuvent pas déclencher l\'audio Wi-Fi 5GHz de vivo.</string>
+    <string name="external_btn_switch_sandbox">Ouvrir la copie bac à sable</string>
+    <string name="external_btn_import_now">Importer dans le bac à sable</string>
+    <string name="external_btn_grant_detect">Activer la détection du nom</string>
+
+    <string name="audio_idle">Inactif (En attente de lecture)</string>
+    <string name="audio_external_unknown_rate">Flux externe actif (Activez Shizuku pour les Hz exacts)</string>
+    <string name="src_bypassed">Contourné (Fréquence d\'échantillonnage native alignée)</string>
+    <string name="src_bypassed_spatial">SRC 48kHz contourné (Hz natifs · Spatializer ACTIF)</string>
+    <string name="src_resampled">Rééchantillonné (%1$s → %2$s)</string>
+    <string name="src_waiting">En attente de lecture</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">Guide rapide &amp; notes du bac à sable</string>
+    <string name="guide_body">⚠ Avis important : ce bac à sable se présente sous l\'identifiant \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\" afin d\'obtenir le niveau maximal de la liste blanche audio Wi-Fi de vivo. N\'installez ni ne mettez à jour cette app depuis le vivo App Store pour éviter tout conflit !\n\n1. Importer et lire : appuyez sur \"+ Importer une app musicale\" pour copier une app installée dans le bac à sable, puis lancez-la pour passer par l\'audio Wi-Fi 5GHz de vivo.\n\n2. Connexion séparée (Google et apps musicales) : le stockage du bac à sable est isolé. Connectez-vous d\'abord via \"Connexion compte Google\" dans la section Système &amp; GMS. Pour les autres apps musicales, privilégiez l\'e-mail/mot de passe ou le compte Google du bac à sable.\n\n3. Alerte de lecture externe : le moniteur détecte automatiquement si une app hors bac à sable lit de la musique.\n\n4. Mettre à jour une app musicale : après mise à jour sur le téléphone, utilisez \"Synchroniser la mise à jour\" dans le menu de l\'app pour conserver vos identifiants et données.\n\n5. Raccourci bureau (V) : appuyez sur \"Raccourci (V)\" pour ajouter une icône directe avec un badge \"V\" (autorisez les raccourcis bureau dans les paramètres vivo).\n\n6. Conseils Wi-Fi : portez les deux écouteurs sur un appareil vivo/iQOO ROM Chine compatible. Préférez les canaux 149–165 en 5GHz (ou 2,4GHz).</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">Apps musicales en bac à sable (%1$d)</string>
+    <string name="empty_sandbox_hint">Aucune app musicale importée.\nAppuyez sur \"+ Importer une app musicale du système\" ci-dessous pour copier YT Music, KKBOX, Spotify, Tidal, etc.</string>
+    <string name="btn_play">Lire</string>
+    <string name="btn_open_tool">Ouvrir</string>
+    <string name="btn_shortcut_v">Raccourci (V)</string>
+    <string name="btn_more">Plus</string>
+    <string name="badge_update_available">Mise à jour dispo (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ Services Système &amp; Google (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ Services Système &amp; Google (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">Composants système requis pour la connexion Google et les services Play dans le bac à sable (séparés de vos apps musicales).</string>
+    <string name="btn_google_login">🔑 Connexion compte Google (Bac à sable)</string>
+    <string name="btn_enable_gms_first">⚡ Activer les services Google &amp; se connecter</string>
+    <string name="btn_clean_extra_gms">🧹 Nettoyer les composants superflus (%1$d)</string>
+    <string name="clean_extra_gms_done">%1$d composants système superflus nettoyés.</string>
+    <string name="google_accounts_logged_in">Compte Google connecté (bac à sable) : %1$s</string>
+    <string name="google_accounts_none">Aucun compte Google connecté dans le bac à sable</string>
+    <string name="google_login_launching">Ouverture de la connexion Google dans le bac à sable...</string>
+    <string name="google_login_fail">Impossible d\'ouvrir les services Google : %1$s</string>
+    <string name="microg_dialog_title">Configuration des services Google (microG)</string>
+    <string name="microg_status_preparing">Vérification des services Google du bac à sable...</string>
+    <string name="microg_status_cleaning_legacy">Nettoyage des anciens paquets GMS incompatibles...</string>
+    <string name="microg_status_downloading_core">Téléchargement de microG léger... %1$d%%</string>
+    <string name="microg_status_downloading_companion">Téléchargement du compagnon Play... %1$d%%</string>
+    <string name="microg_status_installing">Installation de microG et activation de l\'usurpation de signature...</string>
+    <string name="microg_manage_title">Gérer le compte Google du bac à sable</string>
+    <string name="microg_opt_add_account">➕ Ajouter / Connecter un compte Google</string>
+    <string name="microg_opt_open_settings">⚙ Ouvrir les paramètres et l\'auto-test microG</string>
+    <string name="microg_error_install_failed">Échec de l\'installation de microG</string>
+    <string name="microg_error_login_not_registered">Composant de connexion microG non enregistré après installation</string>
+    <string name="microg_error_incomplete_download">Téléchargement incomplet (%1$d octets)</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">Synchroniser la mise à jour depuis le système</string>
+    <string name="menu_stop_app">Forcer l\'arrêt</string>
+    <string name="menu_clear_data">Effacer les données du bac à sable</string>
+    <string name="menu_remove_app">Retirer du bac à sable</string>
+
+    <string name="shortcut_dialog_title">Créer un raccourci bureau (V)</string>
+    <string name="shortcut_dialog_hint">Nom du raccourci</string>
+    <string name="shortcut_dialog_desc">Ajoute un raccourci direct avec un badge \"V\" en bas à droite. Veuillez autoriser \"Raccourci bureau\" dans les paramètres vivo s\'il n\'apparaît pas.</string>
+    <string name="shortcut_created_toast">Raccourci \"%1$s\" demandé ! Vérifiez votre écran d\'accueil.</string>
+    <string name="shortcut_not_supported">Le lanceur ne prend pas en charge les raccourcis épinglés.</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">Importer une app installée</string>
+    <string name="picker_search_hint">Rechercher par nom ou paquet...</string>
+    <string name="picker_show_system">Afficher les composants système / non musicaux</string>
+    <string name="picker_btn_apk_file">📁 Importer un fichier .APK local (ex. YT Music patché)</string>
+    <string name="picker_tag_imported">Importée (Appuyez pour synchroniser)</string>
+    <string name="picker_importing">Copie de \"%1$s\" dans le bac à sable...</string>
+    <string name="picker_import_ok">\"%1$s\" importée / mise à jour !</string>
+    <string name="picker_import_fail">Échec de l\'importation : %1$s</string>
+    <string name="launching_app">Lancement de %1$s...</string>
+    <string name="launch_failed">Échec du lancement de %1$s</string>
+    <string name="clear_confirm_msg">Effacer toutes les données de connexion et le cache de \"%1$s\" dans le bac à sable ?</string>
+    <string name="remove_confirm_msg">Retirer \"%1$s\" du bac à sable ?</string>
+    <string name="action_done">Terminé</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_confirm">Confirmer</string>
+    <string name="action_open_settings">Autorisations de l\'app</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">Erreur inconnue</string>
+    <string name="error_generic">Échec de l\'opération</string>
+    <string name="error_network">Erreur réseau</string>
+    <string name="error_microg_setup">Erreur de configuration microG</string>
+    <string name="error_microg_login_ui">Écran de connexion Google</string>
+    <string name="error_microg_ui">Interface des paramètres microG</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">Paramètres &amp; À propos</string>
+    <string name="pref_language">Langue / Language</string>
+    <string name="lang_system">Par défaut du système</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">Services Google du bac à sable (GMS)</string>
+    <string name="pref_gms_desc">Active les services Google Play dans le bac à sable pour permettre une connexion séparée aux apps le nécessitant.</string>
+    <string name="gms_installing">Configuration des services Google...</string>
+    <string name="gms_enabled_toast">Services Google du bac à sable activés</string>
+    <string name="gms_disabled_toast">Services Google du bac à sable désactivés</string>
+
+    <string name="pref_notif_detect">Détection précise des lecteurs externes (MediaSession)</string>
+    <string name="pref_notif_detect_on">Accès aux notifications / MediaSession accordé</string>
+    <string name="pref_notif_detect_off">Appuyez pour autoriser l\'accès aux notifications afin d\'identifier les lecteurs externes sans Shizuku</string>
+
+    <string name="pref_auto_update_switch">Vérifier automatiquement les mises à jour au démarrage</string>
+    <string name="pref_shizuku_granted">✅ Moniteur HAL Shizuku : Accordé</string>
+    <string name="pref_shizuku_request">⚡ Autoriser Shizuku (Moniteur HAL)</string>
+    <string name="pref_shizuku_start_app">⚙ Ouvrir Shizuku pour autoriser (Facultatif)</string>
+    <string name="shizuku_granted_toast">Shizuku est déjà autorisé et actif !</string>
+    <string name="shizuku_not_running_toast">Le service Shizuku n\'est pas démarré. Lancez-le dans l\'app Shizuku (facultatif pour la lecture Wi-Fi).</string>
+    <string name="pref_check_update_now">Rechercher des mises à jour maintenant (GitHub)</string>
+    <string name="update_checking">Vérification des versions GitHub...</string>
+    <string name="update_latest_toast">Vous disposez déjà de la dernière version (v%1$s).</string>
+    <string name="update_found_title">Nouvelle version disponible : %1$s</string>
+    <string name="update_default_changelog">Corrections de bugs et améliorations de stabilité.</string>
+    <string name="update_btn_download">Télécharger et installer</string>
+    <string name="update_btn_download_shizuku">Télécharger et installer en silence (Shizuku)</string>
+    <string name="update_downloading">Téléchargement de la mise à jour (%1$d%%)...</string>
+    <string name="update_shizuku_installing">Installation silencieuse via Shizuku... L\'app redémarrera automatiquement.</string>
+    <string name="update_shizuku_fallback">Échec de l\'installation Shizuku (%1$s), passage à l\'installateur système.</string>
+    <string name="update_error">Échec de la mise à jour : %1$s</string>
+    <string name="update_error_no_apk">Aucun fichier APK trouvé dans la dernière version</string>
+    <string name="update_error_download_failed">Échec du téléchargement</string>
+    <string name="update_error_shizuku_not_granted">Autorisation Shizuku non accordée</string>
+    <string name="update_error_apk_empty">Le fichier APK téléchargé est vide</string>
+    <string name="update_error_install_create">Échec de création de session d\'installation : %1$s</string>
+    <string name="update_error_install_write">Échec d\'écriture du paquet d\'installation : %1$s</string>
+    <string name="update_error_install_intent">Impossible d\'ouvrir l\'installateur système</string>
+
+    <string name="about_title">À propos du développeur</string>
+    <string name="about_body">Développeur : DX Ecosystem (dx9901mk5)\nGitHub : https://github.com/dx9901mk5\nProjet : https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nContact : dx9901mk5@gmail.com\n\nConçu de manière indépendante par DX Ecosystem pour les audiophiles utilisant vivo TWS 5 Pro et OriginOS Wi-Fi Audio (xPlay). Signature fixe activée pour des mises à jour OTA fluides. Cœur de virtualisation basé sur BlackBox Bcore open source (Apache-2.0).</string>
+    <string name="about_version_line">Version : v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">Certificat fixe SHA-256 : %1$s...</string>
+    <string name="btn_open_github">Ouvrir GitHub</string>
+</resources>

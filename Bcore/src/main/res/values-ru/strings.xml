@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">Значок приложения</string>
+
+    <string name="bcore_daemon_channel_name">Фоновая служба DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_channel_desc">Поддерживает стабильную работу песочницы и служб Wi-Fi Audio</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_notif_text">Служба Wi-Fi lossless-аудио песочницы запущена</string>
+
+    <string name="bcore_media_meta_title">%1$s (Wi-Fi Lossless песочница)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi Music Sandbox · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Wi-Fi трансляция</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi Music Sandbox · Активно при выкл. экране</string>
+    <string name="bcore_media_default_title">YouTube Music · Wi-Fi трансляция</string>
+    <string name="bcore_media_action_prev">Предыдущий трек</string>
+    <string name="bcore_media_action_play_pause">Воспроизведение или пауза</string>
+    <string name="bcore_media_action_next">Следующий трек</string>
+
+    <string name="bcore_channel_app_name">Уведомления приложений песочницы</string>
+    <string name="bcore_channel_core_name">Основная служба песочницы</string>
+
+    <string name="bcore_log_upload_failed_toast">Ошибка загрузки логов: %1$s</string>
+    <string name="bcore_log_upload_failed_title">Ошибка загрузки логов</string>
+    <string name="bcore_log_upload_success_toast">Логи успешно загружены</string>
+    <string name="bcore_log_upload_success_title">Загрузка логов</string>
+    <string name="bcore_log_upload_success_text">Логи успешно отправлены</string>
+
+    <string name="bcore_vpn_channel_name">VPN-служба песочницы</string>
+    <string name="bcore_vpn_channel_desc">VPN-служба для сетевого доступа песочницы</string>
+    <string name="bcore_vpn_notif_title">VPN песочницы активен</string>
+    <string name="bcore_vpn_notif_text">Управление сетевым доступом приложений песочницы</string>
+
+    <string name="bcore_xiaomi_main_channel_name">Ядро песочницы</string>
+    <string name="bcore_xiaomi_main_channel_desc">Уведомления основных функций песочницы</string>
+    <string name="bcore_xiaomi_bg_channel_name">Фон песочницы</string>
+    <string name="bcore_xiaomi_bg_channel_desc">Уведомления фоновой службы</string>
+</resources>

@@ -52,7 +52,7 @@ object AutoUpdater {
         }
 
         scope.launch {
-            val result = withContext(Dispatchers.IO) { fetchLatestRelease() }
+            val result = withContext(Dispatchers.IO) { fetchLatestRelease(activity) }
             result.onSuccess { rel ->
                 if (isNewerVersion(rel.versionName, BuildConfig.VERSION_NAME)) {
                     showUpdateAvailableDialog(activity, scope, rel)
@@ -67,7 +67,7 @@ object AutoUpdater {
                 if (!silentIfLatest) {
                     Toast.makeText(
                         activity,
-                        activity.getString(R.string.update_error, err.message ?: "Network error"),
+                        activity.getString(R.string.update_error, err.message ?: activity.getString(R.string.error_network)),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -75,7 +75,7 @@ object AutoUpdater {
         }
     }
 
-    private fun fetchLatestRelease(): Result<ReleaseInfo> {
+    private fun fetchLatestRelease(context: Context): Result<ReleaseInfo> {
         return runCatching {
             val apiUrl = "https://api.github.com/repos/${BuildConfig.GITHUB_REPO}/releases/latest"
             val conn = (URL(apiUrl).openConnection() as HttpURLConnection).apply {
@@ -91,7 +91,7 @@ object AutoUpdater {
             val json = JSONObject(body)
             val tag = json.optString("tag_name", "")
             val cleanVer = tag.removePrefix("v").removePrefix("V").trim()
-            val notes = json.optString("body", "").ifBlank { "Bug fixes and stability improvements." }
+            val notes = json.optString("body", "").ifBlank { context.getString(R.string.update_default_changelog) }
 
             val assets = json.optJSONArray("assets")
             var apkDownloadUrl = ""
@@ -106,7 +106,7 @@ object AutoUpdater {
                 }
             }
             if (cleanVer.isEmpty() || apkDownloadUrl.isEmpty()) {
-                throw IllegalStateException("No APK asset in latest release")
+                throw IllegalStateException(context.getString(R.string.update_error_no_apk))
             }
             ReleaseInfo(cleanVer, tag, notes, apkDownloadUrl)
         }
@@ -211,7 +211,7 @@ object AutoUpdater {
                     }
                     if (!activity.isFinishing && dlg.isShowing) dlg.dismiss()
                     silentResult.onFailure { err ->
-                        val reason = (err.message ?: "unknown").take(120)
+                        val reason = (err.message ?: activity.getString(R.string.error_unknown)).take(120)
                         Toast.makeText(
                             activity,
                             activity.getString(R.string.update_shizuku_fallback, reason),
@@ -227,7 +227,7 @@ object AutoUpdater {
                 if (!activity.isFinishing && dlg.isShowing) dlg.dismiss()
                 Toast.makeText(
                     activity,
-                    activity.getString(R.string.update_error, err.message ?: "Download failed"),
+                    activity.getString(R.string.update_error, err.message ?: activity.getString(R.string.update_error_download_failed)),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -244,11 +244,11 @@ object AutoUpdater {
     private fun trySilentInstallViaShizuku(activity: Activity, apkFile: File): Result<Unit> {
         return runCatching {
             if (!AudioMonitor.isShizukuGranted()) {
-                throw IllegalStateException("Shizuku not granted")
+                throw IllegalStateException(activity.getString(R.string.update_error_shizuku_not_granted))
             }
             val apkSize = apkFile.length()
             if (apkSize <= 0L) {
-                throw IllegalStateException("APK file is empty")
+                throw IllegalStateException(activity.getString(R.string.update_error_apk_empty))
             }
 
             val newProcMethod = Shizuku::class.java.getDeclaredMethod(
@@ -268,7 +268,9 @@ object AutoUpdater {
             val createCode = createProc.waitFor()
             val sessionId = Regex("\\[(\\d+)]").find(createOut)?.groupValues?.getOrNull(1)
             if (createCode != 0 || sessionId.isNullOrEmpty()) {
-                throw IllegalStateException("install-create failed: ${createOut.ifEmpty { "exit=$createCode" }}")
+                throw IllegalStateException(
+                    activity.getString(R.string.update_error_install_create, createOut.ifEmpty { "exit=$createCode" })
+                )
             }
 
             // 2. Stream APK bytes directly into the session via stdin
@@ -288,7 +290,9 @@ object AutoUpdater {
                 val writeOut = BufferedReader(InputStreamReader(writeProc.inputStream)).use { it.readText() }.trim()
                 val writeCode = writeProc.waitFor()
                 if (writeCode != 0 || !writeOut.contains("Success", ignoreCase = true)) {
-                    throw IllegalStateException("install-write failed: ${writeOut.ifEmpty { "exit=$writeCode" }}")
+                    throw IllegalStateException(
+                        activity.getString(R.string.update_error_install_write, writeOut.ifEmpty { "exit=$writeCode" })
+                    )
                 }
 
                 // 3. Commit session & relaunch MainActivity from the surviving Shizuku shell process
@@ -349,7 +353,7 @@ object AutoUpdater {
         } catch (t: Throwable) {
             Toast.makeText(
                 activity,
-                activity.getString(R.string.update_error, t.message ?: "Install intent error"),
+                activity.getString(R.string.update_error, t.message ?: activity.getString(R.string.update_error_install_intent)),
                 Toast.LENGTH_LONG
             ).show()
         }

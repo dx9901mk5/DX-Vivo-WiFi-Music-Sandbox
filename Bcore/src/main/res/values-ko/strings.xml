@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">앱 아이콘</string>
+
+    <string name="bcore_daemon_channel_name">DX Wi-Fi 음악 샌드박스 백그라운드 서비스</string>
+    <string name="bcore_daemon_channel_desc">샌드박스 및 Wi-Fi 오디오 서비스를 안정적으로 유지합니다</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi 음악 샌드박스</string>
+    <string name="bcore_daemon_notif_text">Wi-Fi 무손실 오디오 샌드박스 서비스 실행 중</string>
+
+    <string name="bcore_media_meta_title">%1$s (Wi-Fi 무손실 샌드박스)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi 음악 샌드박스 · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Wi-Fi 스트리밍 중</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi 음악 샌드박스 · 화면 꺼짐 유지 중</string>
+    <string name="bcore_media_default_title">YouTube Music · Wi-Fi 스트리밍 중</string>
+    <string name="bcore_media_action_prev">이전 트랙</string>
+    <string name="bcore_media_action_play_pause">재생 또는 일시정지</string>
+    <string name="bcore_media_action_next">다음 트랙</string>
+
+    <string name="bcore_channel_app_name">샌드박스 앱 알림</string>
+    <string name="bcore_channel_core_name">샌드박스 코어 서비스</string>
+
+    <string name="bcore_log_upload_failed_toast">로그 업로드 실패: %1$s</string>
+    <string name="bcore_log_upload_failed_title">로그 업로드 실패</string>
+    <string name="bcore_log_upload_success_toast">로그 업로드 완료</string>
+    <string name="bcore_log_upload_success_title">로그 업로드</string>
+    <string name="bcore_log_upload_success_text">로그가 성공적으로 전송되었습니다</string>
+
+    <string name="bcore_vpn_channel_name">샌드박스 VPN 서비스</string>
+    <string name="bcore_vpn_channel_desc">샌드박스 네트워크 접근용 VPN 서비스</string>
+    <string name="bcore_vpn_notif_title">샌드박스 VPN 활성</string>
+    <string name="bcore_vpn_notif_text">샌드박스 앱의 네트워크 접근을 관리하는 중</string>
+
+    <string name="bcore_xiaomi_main_channel_name">샌드박스 코어</string>
+    <string name="bcore_xiaomi_main_channel_desc">샌드박스 핵심 기능 알림</string>
+    <string name="bcore_xiaomi_bg_channel_name">샌드박스 백그라운드</string>
+    <string name="bcore_xiaomi_bg_channel_desc">백그라운드 서비스 알림</string>
+</resources>

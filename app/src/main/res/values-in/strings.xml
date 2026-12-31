@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi Music Sandbox</string>
+    <string name="subtitle_host_pkg">Disamarkan sebagai Fanqie/Soda Music Lite (JANGAN instal dari vivo App Store)</string>
+    <string name="channel_media_player_name">Kontrol Pemutaran Musik Wi-Fi</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">Panduan</string>
+    <string name="btn_settings">Pengaturan</string>
+    <string name="btn_import_app">+ Impor Aplikasi Musik dari Sistem</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">Monitor Langsung Audio Wi-Fi &amp; SRC</string>
+    <string name="monitor_refresh">Segarkan</string>
+    <string name="monitor_shizuku_enable">Presisi HAL Shizuku</string>
+    <string name="monitor_shizuku_active">Presisi HAL AKTIF</string>
+    <string name="label_wifi_status">Saluran Wi-Fi</string>
+    <string name="label_playing_app">Sumber Aktif</string>
+    <string name="label_source_rate">Audio Sumber</string>
+    <string name="label_output_rate">Audio Keluaran</string>
+    <string name="label_src_status">Bypass SRC</string>
+
+    <string name="wifi_active_p2p">Aktif (Wi-Fi 5GHz PCM · Panggilan lewat BT AAC)</string>
+    <string name="wifi_active_route">Aktif (Whitelist Wi-Fi PCM · Panggilan lewat BT AAC)</string>
+    <string name="wifi_standby">Siaga / Bluetooth (Putar di dalam sandbox untuk memicu)</string>
+    <string name="wifi_switch_off">Nonaktif (Aktifkan Audio Wi-Fi di pengaturan earbud vivo)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">Tidak ada pemutaran musik aktif</string>
+    <string name="origin_sandbox">Di Sandbox: %1$s (Whitelist Audio Wi-Fi)</string>
+    <string name="origin_sandbox_fallback">Sandbox</string>
+    <string name="origin_external_named">Aplikasi Eksternal: %1$s (Pemutaran luar sandbox)</string>
+    <string name="origin_external_unnamed">Aplikasi luar memutar audio (Aktifkan Shizuku untuk nama aplikasi)</string>
+    <string name="external_warn_title">⚠ Pemutaran Musik Non-Sandbox Terdeteksi: %1$s</string>
+    <string name="external_warn_unnamed">Aplikasi Eksternal</string>
+    <string name="external_warn_desc">Saat ini Anda memutar musik dari aplikasi sistem luar, bukan sandbox, sehingga aplikasi non-whitelist tidak dapat memicu Audio Wi-Fi 5GHz vivo.</string>
+    <string name="external_btn_switch_sandbox">Buka Versi Sandbox</string>
+    <string name="external_btn_import_now">Impor ke Sandbox</string>
+    <string name="external_btn_grant_detect">Aktifkan Deteksi Nama Aplikasi</string>
+
+    <string name="audio_idle">Siaga (Menunggu pemutaran)</string>
+    <string name="audio_external_unknown_rate">Aliran eksternal aktif (Aktifkan Shizuku untuk Hz akurat)</string>
+    <string name="src_bypassed">Dilewati (Sample rate asli sejajar)</string>
+    <string name="src_bypassed_spatial">SRC 48kHz dilewati (Hz asli · Spatializer AKTIF)</string>
+    <string name="src_resampled">Di-resample (%1$s → %2$s)</string>
+    <string name="src_waiting">Menunggu pemutaran</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">Panduan Cepat &amp; Catatan Sandbox</string>
+    <string name="guide_body">⚠ Pemberitahuan Penting: Sandbox ini menyamarkan ID paketnya sebagai \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\" untuk membuka hak istimewa whitelist Audio Wi-Fi tertinggi vivo. JANGAN instal atau perbarui aplikasi tersebut dari vivo App Store agar tidak bentrok!\n\n1. Impor &amp; Putar: Ketuk \"+ Impor Aplikasi Musik\" untuk menyalin aplikasi musik terinstal ke sandbox, lalu buka dari sini agar audio melalui Audio Wi-Fi 5GHz vivo.\n\n2. Login Terpisah (Google &amp; Aplikasi Musik): Penyimpanan sandbox terisolasi. Masuk terlebih dahulu melalui \"Layanan Sistem &amp; Google\". Untuk aplikasi musik lain, gunakan Email/Kata Sandi atau akun Google sandbox agar paling stabil.\n\n3. Peringatan Pemutaran Luar: Monitor atas otomatis mendeteksi jika aplikasi luar sandbox sedang memutar musik.\n\n4. Memperbarui Aplikasi Musik: Setelah memperbarui aplikasi di ponsel, ketuk \"Sinkronkan Pembaruan\" di menu aplikasi dalam sandbox agar login dan data tetap aman.\n\n5. Pintasan Layar Utama (V): Ketuk \"Pintasan (V)\" untuk menambahkan ikon langsung dengan lencana \"V\" di pojok kanan bawah (izinkan izin Pintasan Desktop di pengaturan vivo).\n\n6. Tips Wi-Fi: Kenakan kedua earbud pada ponsel vivo/iQOO ROM Tiongkok yang didukung. Wi-Fi 5GHz rumah paling optimal di Ch 149–165 (atau 2,4GHz).</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">Aplikasi Musik Sandbox (%1$d)</string>
+    <string name="empty_sandbox_hint">Belum ada aplikasi musik yang diimpor.\nKetuk \"+ Impor Aplikasi Musik dari Sistem\" di bawah untuk menyalin YT Music, KKBOX, Spotify, Tidal, dll.</string>
+    <string name="btn_play">Putar</string>
+    <string name="btn_open_tool">Buka</string>
+    <string name="btn_shortcut_v">Pintasan (V)</string>
+    <string name="btn_more">Lainnya</string>
+    <string name="badge_update_available">Pembaruan Tersedia (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ Layanan Sistem &amp; Google (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ Layanan Sistem &amp; Google (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">Komponen latar belakang yang dibutuhkan untuk login Google dan layanan Play di dalam sandbox (dipisahkan dari aplikasi musik Anda).</string>
+    <string name="btn_google_login">🔑 Masuk Akun Google (Sandbox)</string>
+    <string name="btn_enable_gms_first">⚡ Aktifkan Layanan Google Sandbox &amp; Masuk</string>
+    <string name="btn_clean_extra_gms">🧹 Bersihkan Komponen Tambahan (%1$d)</string>
+    <string name="clean_extra_gms_done">%1$d komponen sistem tambahan telah dibersihkan.</string>
+    <string name="google_accounts_logged_in">Akun Google Sandbox Masuk: %1$s</string>
+    <string name="google_accounts_none">Belum ada akun Google yang masuk di sandbox</string>
+    <string name="google_login_launching">Membuka halaman masuk Google di sandbox...</string>
+    <string name="google_login_fail">Gagal membuka Layanan Google Sandbox: %1$s</string>
+    <string name="microg_dialog_title">Menyiapkan Layanan Google Sandbox (microG)</string>
+    <string name="microg_status_preparing">Memeriksa Layanan Google sandbox...</string>
+    <string name="microg_status_cleaning_legacy">Membersihkan paket GMS lama yang tidak kompatibel...</string>
+    <string name="microg_status_downloading_core">Mengunduh microG ringan... %1$d%%</string>
+    <string name="microg_status_downloading_companion">Mengunduh Play Companion sandbox... %1$d%%</string>
+    <string name="microg_status_installing">Memasang microG &amp; mengaktifkan spoofing tanda tangan Google...</string>
+    <string name="microg_manage_title">Kelola Akun Google Sandbox</string>
+    <string name="microg_opt_add_account">➕ Tambah / Masuk ke Akun Google</string>
+    <string name="microg_opt_open_settings">⚙ Buka Pengaturan &amp; Pemeriksaan Mandiri microG</string>
+    <string name="microg_error_install_failed">Instalasi microG gagal</string>
+    <string name="microg_error_login_not_registered">Komponen login microG tidak terdaftar setelah instalasi</string>
+    <string name="microg_error_incomplete_download">Unduhan tidak lengkap (%1$d byte)</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">Sinkronkan Pembaruan dari Aplikasi Sistem</string>
+    <string name="menu_stop_app">Paksa Berhenti</string>
+    <string name="menu_clear_data">Hapus Data Sandbox</string>
+    <string name="menu_remove_app">Hapus dari Sandbox</string>
+
+    <string name="shortcut_dialog_title">Buat Pintasan Layar Utama (V)</string>
+    <string name="shortcut_dialog_hint">Nama Pintasan</string>
+    <string name="shortcut_dialog_desc">Menambahkan pintasan langsung dengan lencana \"V\" di kanan bawah ikon asli. Izinkan \"Pintasan Desktop\" di Pengaturan vivo jika tidak muncul.</string>
+    <string name="shortcut_created_toast">Pintasan \"%1$s\" diminta! Periksa layar utama Anda.</string>
+    <string name="shortcut_not_supported">Peluncur tidak mendukung pintasan yang disematkan.</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">Impor Aplikasi Terinstal ke Sandbox</string>
+    <string name="picker_search_hint">Cari nama aplikasi atau paket...</string>
+    <string name="picker_show_system">Tampilkan komponen sistem / non-musik</string>
+    <string name="picker_btn_apk_file">📁 Impor File .APK Lokal (mis. YT Music Mod)</string>
+    <string name="picker_tag_imported">Diimpor (Ketuk untuk Sinkronkan Pembaruan)</string>
+    <string name="picker_importing">Menyalin \"%1$s\" ke sandbox...</string>
+    <string name="picker_import_ok">\"%1$s\" berhasil diimpor / diperbarui!</string>
+    <string name="picker_import_fail">Impor gagal: %1$s</string>
+    <string name="launching_app">Membuka %1$s...</string>
+    <string name="launch_failed">Gagal membuka %1$s</string>
+    <string name="clear_confirm_msg">Hapus semua data login dan cache untuk \"%1$s\" di dalam sandbox?</string>
+    <string name="remove_confirm_msg">Hapus \"%1$s\" dari sandbox?</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_confirm">Konfirmasi</string>
+    <string name="action_open_settings">Izin Aplikasi</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">Kesalahan tidak diketahui</string>
+    <string name="error_generic">Operasi gagal</string>
+    <string name="error_network">Kesalahan jaringan</string>
+    <string name="error_microg_setup">Kesalahan penyiapan microG</string>
+    <string name="error_microg_login_ui">Layar masuk Google</string>
+    <string name="error_microg_ui">Antarmuka pengaturan microG</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">Pengaturan &amp; Tentang</string>
+    <string name="pref_language">Bahasa / Language</string>
+    <string name="lang_system">Default Sistem</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">Layanan Google Sandbox (GMS)</string>
+    <string name="pref_gms_desc">Aktifkan Layanan Google Play di dalam sandbox agar aplikasi yang membutuhkan login Google dapat masuk secara terpisah.</string>
+    <string name="gms_installing">Mengonfigurasi Layanan Google Sandbox...</string>
+    <string name="gms_enabled_toast">Layanan Google Sandbox diaktifkan</string>
+    <string name="gms_disabled_toast">Layanan Google Sandbox dinonaktifkan</string>
+
+    <string name="pref_notif_detect">Deteksi Akurat Pemutar Eksternal (MediaSession)</string>
+    <string name="pref_notif_detect_on">Akses Notifikasi / MediaSession diberikan</string>
+    <string name="pref_notif_detect_off">Ketuk untuk memberi Akses Notifikasi agar pemutar luar menampilkan nama aplikasi akurat tanpa Shizuku</string>
+
+    <string name="pref_auto_update_switch">Periksa pembaruan otomatis saat dibuka</string>
+    <string name="pref_shizuku_granted">✅ Monitor HAL Shizuku: Diizinkan</string>
+    <string name="pref_shizuku_request">⚡ Beri Izin Shizuku (Monitor HAL)</string>
+    <string name="pref_shizuku_start_app">⚙ Buka Shizuku untuk Memberi Izin (Opsional)</string>
+    <string name="shizuku_granted_toast">Shizuku sudah diizinkan dan aktif!</string>
+    <string name="shizuku_not_running_toast">Layanan Shizuku belum berjalan. Jalankan di aplikasi Shizuku (opsional untuk pemutaran Wi-Fi).</string>
+    <string name="pref_check_update_now">Periksa Pembaruan Sekarang (GitHub)</string>
+    <string name="update_checking">Memeriksa Rilis GitHub...</string>
+    <string name="update_latest_toast">Anda sudah menggunakan versi terbaru (v%1$s).</string>
+    <string name="update_found_title">Versi Baru Tersedia: %1$s</string>
+    <string name="update_default_changelog">Perbaikan bug dan peningkatan stabilitas.</string>
+    <string name="update_btn_download">Unduh &amp; Pasang</string>
+    <string name="update_btn_download_shizuku">Unduh &amp; Pasang Senyap (Shizuku)</string>
+    <string name="update_downloading">Mengunduh pembaruan (%1$d%%)...</string>
+    <string name="update_shizuku_installing">Memasang secara senyap lewat Shizuku... Aplikasi akan dimulai ulang otomatis.</string>
+    <string name="update_shizuku_fallback">Instalasi senyap Shizuku gagal (%1$s), beralih ke pemasang sistem.</string>
+    <string name="update_error">Pemeriksaan pembaruan gagal: %1$s</string>
+    <string name="update_error_no_apk">Tidak ada file APK pada rilis terbaru</string>
+    <string name="update_error_download_failed">Unduhan gagal</string>
+    <string name="update_error_shizuku_not_granted">Izin Shizuku belum diberikan</string>
+    <string name="update_error_apk_empty">File APK yang diunduh kosong</string>
+    <string name="update_error_install_create">Gagal membuat sesi instalasi: %1$s</string>
+    <string name="update_error_install_write">Gagal menulis paket instalasi: %1$s</string>
+    <string name="update_error_install_intent">Tidak dapat membuka pemasang sistem</string>
+
+    <string name="about_title">Tentang Pengembang</string>
+    <string name="about_body">Pengembang: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\nProyek: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nKontak: dx9901mk5@gmail.com\n\nDikembangkan secara independen oleh DX Ecosystem untuk penggemar audio dengan vivo TWS 5 Pro &amp; OriginOS Wi-Fi Audio (xPlay). Tanda tangan rilis tetap aktif untuk pembaruan OTA yang mulus. Inti virtualisasi berbasis BlackBox Bcore sumber terbuka (Apache-2.0).</string>
+    <string name="about_version_line">Versi: v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">Sertifikat Tetap SHA-256: %1$s...</string>
+    <string name="btn_open_github">Buka GitHub</string>
+</resources>

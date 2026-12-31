@@ -8,8 +8,8 @@ ext {
     compileSdkVersion = 37
     targetSdkVersion = 37
     minSdk = 26
-    versionCode = 128
-    versionName = "1.1.13"
+    versionCode = 129
+    versionName = "1.1.14"
 }
 
 subprojects {

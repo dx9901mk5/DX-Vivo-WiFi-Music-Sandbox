@@ -243,10 +243,10 @@ public class XiaomiPermissionManager {
             
             android.app.NotificationChannel mainChannel = new android.app.NotificationChannel(
                 "blackbox_main",
-                "BlackBox Core",
+                context.getString(top.niunaijun.blackbox.R.string.bcore_xiaomi_main_channel_name),
                 NotificationManager.IMPORTANCE_HIGH
             );
-            mainChannel.setDescription("Core BlackBox functionality notifications");
+            mainChannel.setDescription(context.getString(top.niunaijun.blackbox.R.string.bcore_xiaomi_main_channel_desc));
             mainChannel.enableLights(true);
             mainChannel.enableVibration(true);
             mainChannel.setShowBadge(true);
@@ -257,10 +257,10 @@ public class XiaomiPermissionManager {
             
             android.app.NotificationChannel backgroundChannel = new android.app.NotificationChannel(
                 "blackbox_background",
-                "BlackBox Background",
+                context.getString(top.niunaijun.blackbox.R.string.bcore_xiaomi_bg_channel_name),
                 NotificationManager.IMPORTANCE_LOW
             );
-            backgroundChannel.setDescription("Background service notifications");
+            backgroundChannel.setDescription(context.getString(top.niunaijun.blackbox.R.string.bcore_xiaomi_bg_channel_desc));
             backgroundChannel.enableLights(false);
             backgroundChannel.enableVibration(false);
             backgroundChannel.setShowBadge(false);

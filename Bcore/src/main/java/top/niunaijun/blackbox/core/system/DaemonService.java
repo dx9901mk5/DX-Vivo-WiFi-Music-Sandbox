@@ -21,8 +21,6 @@ public class DaemonService extends Service {
     public static final String TAG = "DaemonService";
     private static final int NOTIFY_ID = BlackBoxCore.getHostPkg().hashCode();
     private static final String CHANNEL_ID = "blackbox_daemon_channel";
-    private static final String CHANNEL_NAME = "DX Wi-Fi 音樂沙盒背景服務";
-    private static final String CHANNEL_DESCRIPTION = "維持沙盒與 Wi-Fi 音訊服務穩定運作";
 
     @Override
     public IBinder onBind(Intent intent) {
@@ -79,10 +77,10 @@ public class DaemonService extends Service {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
-                    CHANNEL_NAME,
+                    getString(top.niunaijun.blackbox.R.string.bcore_daemon_channel_name),
                     NotificationManager.IMPORTANCE_LOW
                 );
-                channel.setDescription(CHANNEL_DESCRIPTION);
+                channel.setDescription(getString(top.niunaijun.blackbox.R.string.bcore_daemon_channel_desc));
                 channel.setShowBadge(false);
                 channel.setSound(null, null);
                 channel.enableVibration(false);
@@ -124,8 +122,8 @@ public class DaemonService extends Service {
     private Notification createNotification() {
         try {
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle("DX Wi-Fi 音樂沙盒")
-                .setContentText("Wi-Fi 無損音訊沙盒服務運行中")
+                .setContentTitle(getString(top.niunaijun.blackbox.R.string.bcore_daemon_notif_title))
+                .setContentText(getString(top.niunaijun.blackbox.R.string.bcore_daemon_notif_text))
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setOngoing(true)

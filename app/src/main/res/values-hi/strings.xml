@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi म्यूज़िक सैंडबॉक्स</string>
+    <string name="subtitle_host_pkg">Fanqie/Soda Music Lite के रूप में छद्म (vivo App Store से इंस्टॉल न करें)</string>
+    <string name="channel_media_player_name">Wi-Fi संगीत प्लेबैक नियंत्रण</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">गाइड</string>
+    <string name="btn_settings">सेटिंग्स</string>
+    <string name="btn_import_app">+ सिस्टम से म्यूज़िक ऐप इम्पोर्ट करें</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">Wi-Fi ऑडियो और SRC लाइव मॉनिटर</string>
+    <string name="monitor_refresh">रीफ़्रेश</string>
+    <string name="monitor_shizuku_enable">Shizuku HAL सटीकता</string>
+    <string name="monitor_shizuku_active">HAL सटीकता चालू</string>
+    <string name="label_wifi_status">Wi-Fi चैनल</string>
+    <string name="label_playing_app">सक्रिय स्रोत</string>
+    <string name="label_source_rate">स्रोत ऑडियो</string>
+    <string name="label_output_rate">आउटपुट ऑडियो</string>
+    <string name="label_src_status">SRC बायपास</string>
+
+    <string name="wifi_active_p2p">सक्रिय (5GHz Wi-Fi PCM · कॉल पर BT AAC)</string>
+    <string name="wifi_active_route">सक्रिय (Wi-Fi PCM व्हाइटलिस्ट · कॉल पर BT AAC)</string>
+    <string name="wifi_standby">स्टैंडबाय / ब्लूटूथ (सक्रिय करने के लिए सैंडबॉक्स में चलाएँ)</string>
+    <string name="wifi_switch_off">बंद (vivo ईयरबड्स सेटिंग्स में Wi-Fi ऑडियो चालू करें)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">कोई संगीत नहीं चल रहा</string>
+    <string name="origin_sandbox">सैंडबॉक्स में: %1$s (Wi-Fi व्हाइटलिस्ट लागू)</string>
+    <string name="origin_sandbox_fallback">सैंडबॉक्स</string>
+    <string name="origin_external_named">बाहरी ऐप: %1$s (सैंडबॉक्स के बाहर प्लेबैक)</string>
+    <string name="origin_external_unnamed">बाहरी ऐप चल रहा है (नाम देखने के लिए Shizuku चालू करें)</string>
+    <string name="external_warn_title">⚠ सैंडबॉक्स के बाहर संगीत प्लेबैक मिला: %1$s</string>
+    <string name="external_warn_unnamed">बाहरी ऐप</string>
+    <string name="external_warn_desc">आप अभी सैंडबॉक्स के बजाय बाहरी सिस्टम ऐप से संगीत चला रहे हैं, इसलिए गैर-व्हाइटलिस्ट ऐप vivo 5GHz Wi-Fi ऑडियो चालू नहीं कर सकते।</string>
+    <string name="external_btn_switch_sandbox">सैंडबॉक्स कॉपी खोलें</string>
+    <string name="external_btn_import_now">सैंडबॉक्स में इम्पोर्ट करें</string>
+    <string name="external_btn_grant_detect">ऐप नाम पहचान चालू करें</string>
+
+    <string name="audio_idle">निष्क्रिय (प्लेबैक की प्रतीक्षा)</string>
+    <string name="audio_external_unknown_rate">बाहरी स्ट्रीम सक्रिय (सटीक Hz के लिए Shizuku चालू करें)</string>
+    <string name="src_bypassed">बायपास (नेटिव सैंपल रेट मेल खाता है)</string>
+    <string name="src_bypassed_spatial">48kHz SRC बायपास (नेटिव Hz · Spatializer चालू)</string>
+    <string name="src_resampled">रीसैंपल किया गया (%1$s → %2$s)</string>
+    <string name="src_waiting">प्लेबैक की प्रतीक्षा</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">त्वरित उपयोग और सैंडबॉक्स नोट्स</string>
+    <string name="guide_body">⚠ महत्वपूर्ण सूचना: यह सैंडबॉक्स vivo की उच्चतम Wi-Fi ऑडियो व्हाइटलिस्ट अनुमति पाने के लिए अपनी पैकेज ID को \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\" के रूप में प्रस्तुत करता है। टकराव से बचने के लिए vivo App Store से उस ऐप को इंस्टॉल या अपडेट न करें!\n\n1. इम्पोर्ट और प्ले: नीचे \"+ सिस्टम से म्यूज़िक ऐप इम्पोर्ट करें\" दबाकर इंस्टॉल किए गए म्यूज़िक ऐप को कॉपी करें और vivo 5GHz Wi-Fi ऑडियो के लिए सैंडबॉक्स से चलाएँ।\n\n2. अलग लॉगिन (Google और म्यूज़िक ऐप): सैंडबॉक्स का स्टोरेज अलग है। पहले \"सिस्टम और Google सेवाएँ\" में साइन इन करें। अन्य म्यूज़िक ऐप के लिए ईमेल/पासवर्ड या सैंडबॉक्स Google खाते का उपयोग करें।\n\n3. बाहरी प्लेबैक चेतावनी: शीर्ष मॉनिटर अपने आप पहचान लेता है कि कोई बाहरी ऐप चल रहा है या नहीं।\n\n4. म्यूज़िक ऐप अपडेट: फ़ोन में ऐप अपडेट होने के बाद सैंडबॉक्स के मेनू से \"सिस्टम से अपडेट सिंक करें\" चुनें ताकि लॉगिन और डेटा सुरक्षित रहें।\n\n5. होम स्क्रीन शॉर्टकट (V): किसी भी ऐप पर \"शॉर्टकट (V)\" दबाकर निचले-दाएँ कोने में \"V\" बैज वाला सीधा शॉर्टकट बनाएँ (vivo सेटिंग्स में शॉर्टकट अनुमति दें)।\n\n6. Wi-Fi सुझाव: समर्थित चाइना-ROM vivo/iQOO फ़ोन पर दोनों ईयरबड्स पहनें। घरेलू 5GHz Wi-Fi के लिए Ch 149–165 (या 2.4GHz) सर्वोत्तम है।</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">सैंडबॉक्स म्यूज़िक ऐप्स (%1$d)</string>
+    <string name="empty_sandbox_hint">अभी कोई म्यूज़िक ऐप इम्पोर्ट नहीं किया गया है।\nYT Music, KKBOX, Spotify, Tidal आदि जोड़ने के लिए नीचे \"+ सिस्टम से म्यूज़िक ऐप इम्पोर्ट करें\" दबाएँ।</string>
+    <string name="btn_play">चलाएँ</string>
+    <string name="btn_open_tool">खोलें</string>
+    <string name="btn_shortcut_v">शॉर्टकट (V)</string>
+    <string name="btn_more">अधिक</string>
+    <string name="badge_update_available">अपडेट उपलब्ध (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ सिस्टम और Google सेवाएँ (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ सिस्टम और Google सेवाएँ (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">सैंडबॉक्स में Google साइन-इन और Play सेवाओं के लिए आवश्यक बैकग्राउंड घटक (म्यूज़िक ऐप्स से अलग)।</string>
+    <string name="btn_google_login">🔑 Google खाता साइन-इन (सैंडबॉक्स)</string>
+    <string name="btn_enable_gms_first">⚡ सैंडबॉक्स Google सेवाएँ चालू करें और साइन इन करें</string>
+    <string name="btn_clean_extra_gms">🧹 अतिरिक्त घटक साफ़ करें (%1$d)</string>
+    <string name="clean_extra_gms_done">%1$d गैर-जरूरी सिस्टम घटक साफ़ किए गए।</string>
+    <string name="google_accounts_logged_in">साइन-इन सैंडबॉक्स Google खाता: %1$s</string>
+    <string name="google_accounts_none">सैंडबॉक्स में अभी कोई Google खाता साइन-इन नहीं है</string>
+    <string name="google_login_launching">सैंडबॉक्स में Google साइन-इन खुल रहा है...</string>
+    <string name="google_login_fail">सैंडबॉक्स Google सेवाएँ खोलने में विफल: %1$s</string>
+    <string name="microg_dialog_title">सैंडबॉक्स Google सेवाएँ (microG) सेटअप</string>
+    <string name="microg_status_preparing">सैंडबॉक्स Google सेवाओं की जाँच जारी...</string>
+    <string name="microg_status_cleaning_legacy">असंगत पुराने GMS पैकेज हटाए जा रहे हैं...</string>
+    <string name="microg_status_downloading_core">हल्का microG डाउनलोड हो रहा है... %1$d%%</string>
+    <string name="microg_status_downloading_companion">सैंडबॉक्स Play कम्पैनियन डाउनलोड हो रहा है... %1$d%%</string>
+    <string name="microg_status_installing">microG इंस्टॉल हो रहा है और सिग्नेचर स्पूफ़िंग चालू की जा रही है...</string>
+    <string name="microg_manage_title">सैंडबॉक्स Google खाता प्रबंधित करें</string>
+    <string name="microg_opt_add_account">➕ Google खाता जोड़ें / साइन इन करें</string>
+    <string name="microg_opt_open_settings">⚙ microG सेटिंग्स और सेल्फ़-चेक खोलें</string>
+    <string name="microg_error_install_failed">microG इंस्टॉलेशन विफल</string>
+    <string name="microg_error_login_not_registered">इंस्टॉल के बाद microG साइन-इन घटक पंजीकृत नहीं हुआ</string>
+    <string name="microg_error_incomplete_download">अधूरा डाउनलोड (%1$d बाइट्स)</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">सिस्टम ऐप से अपडेट सिंक करें</string>
+    <string name="menu_stop_app">बलपूर्वक रोकें</string>
+    <string name="menu_clear_data">सैंडबॉक्स डेटा साफ़ करें</string>
+    <string name="menu_remove_app">सैंडबॉक्स से हटाएँ</string>
+
+    <string name="shortcut_dialog_title">होम स्क्रीन शॉर्टकट बनाएँ (V)</string>
+    <string name="shortcut_dialog_hint">शॉर्टकट नाम</string>
+    <string name="shortcut_dialog_desc">मूल आइकन के निचले-दाएँ कोने में \"V\" बैज के साथ सीधा शॉर्टकट जोड़ता है। यदि न दिखे तो vivo सेटिंग्स में \"डेस्कटॉप शॉर्टकट\" अनुमति दें।</string>
+    <string name="shortcut_created_toast">शॉर्टकट \"%1$s\" का अनुरोध भेजा गया! अपनी होम स्क्रीन देखें।</string>
+    <string name="shortcut_not_supported">यह लॉन्चर पिन किए गए शॉर्टकट का समर्थन नहीं करता।</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">इंस्टॉल किया गया ऐप सैंडबॉक्स में इम्पोर्ट करें</string>
+    <string name="picker_search_hint">ऐप का नाम या पैकेज खोजें...</string>
+    <string name="picker_show_system">सिस्टम / गैर-संगीत घटक दिखाएँ</string>
+    <string name="picker_btn_apk_file">📁 लोकल .APK फ़ाइल इम्पोर्ट करें (जैसे पैच्ड YT Music)</string>
+    <string name="picker_tag_imported">इम्पोर्ट किया गया (सिंक अपडेट के लिए टैप करें)</string>
+    <string name="picker_importing">\"%1$s\" को सैंडबॉक्स में कॉपी किया जा रहा है...</string>
+    <string name="picker_import_ok">\"%1$s\" इम्पोर्ट / अपडेट हो गया!</string>
+    <string name="picker_import_fail">इम्पोर्ट विफल: %1$s</string>
+    <string name="launching_app">%1$s खुल रहा है...</string>
+    <string name="launch_failed">%1$s खोलने में विफल</string>
+    <string name="clear_confirm_msg">क्या सैंडबॉक्स में \"%1$s\" का सारा लॉगिन और कैश डेटा मिटाएँ?</string>
+    <string name="remove_confirm_msg">क्या \"%1$s\" को सैंडबॉक्स से हटाएँ?</string>
+    <string name="action_done">पूर्ण</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_open_settings">ऐप अनुमतियाँ</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">अज्ञात त्रुटि</string>
+    <string name="error_generic">कार्रवाई विफल</string>
+    <string name="error_network">नेटवर्क त्रुटि</string>
+    <string name="error_microg_setup">microG सेटअप त्रुटि</string>
+    <string name="error_microg_login_ui">Google साइन-इन स्क्रीन</string>
+    <string name="error_microg_ui">microG सेटिंग्स UI</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">सेटिंग्स और परिचय</string>
+    <string name="pref_language">भाषा / Language</string>
+    <string name="lang_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">सैंडबॉक्स Google सेवाएँ (GMS)</string>
+    <string name="pref_gms_desc">सैंडबॉक्स में Google Play सेवाएँ चालू करें ताकि Google लॉगिन वाले ऐप अलग से साइन इन कर सकें।</string>
+    <string name="gms_installing">सैंडबॉक्स Google सेवाएँ कॉन्फ़िगर हो रही हैं...</string>
+    <string name="gms_enabled_toast">सैंडबॉक्स Google सेवाएँ चालू की गईं</string>
+    <string name="gms_disabled_toast">सैंडबॉक्स Google सेवाएँ बंद की गईं</string>
+
+    <string name="pref_notif_detect">बाहरी प्लेयर की सटीक पहचान (MediaSession)</string>
+    <string name="pref_notif_detect_on">नोटिफ़िकेशन / MediaSession अनुमति मिली</string>
+    <string name="pref_notif_detect_off">Shizuku के बिना बाहरी प्लेयर का सटीक नाम देखने के लिए नोटिफ़िकेशन एक्सेस दें</string>
+
+    <string name="pref_auto_update_switch">शुरू होते समय स्वतः अपडेट जाँचें</string>
+    <string name="pref_shizuku_granted">✅ Shizuku HAL मॉनिटर: स्वीकृत</string>
+    <string name="pref_shizuku_request">⚡ Shizuku अनुमति दें (HAL मॉनिटर)</string>
+    <string name="pref_shizuku_start_app">⚙ अनुमति के लिए Shizuku खोलें (वैकल्पिक)</string>
+    <string name="shizuku_granted_toast">Shizuku पहले से स्वीकृत और सक्रिय है!</string>
+    <string name="shizuku_not_running_toast">Shizuku सेवा अभी नहीं चल रही है। इसे Shizuku ऐप में शुरू करें (Wi-Fi प्लेबैक के लिए वैकल्पिक)।</string>
+    <string name="pref_check_update_now">अभी अपडेट जाँचें (GitHub)</string>
+    <string name="update_checking">GitHub Releases की जाँच हो रही है...</string>
+    <string name="update_latest_toast">आप नवीनतम संस्करण (v%1$s) पर हैं।</string>
+    <string name="update_found_title">नया संस्करण उपलब्ध: %1$s</string>
+    <string name="update_default_changelog">बग सुधार और स्थिरता में वृद्धि।</string>
+    <string name="update_btn_download">डाउनलोड और इंस्टॉल करें</string>
+    <string name="update_btn_download_shizuku">डाउनलोड और साइलेंट इंस्टॉल (Shizuku)</string>
+    <string name="update_downloading">अपडेट डाउनलोड हो रहा है (%1$d%%)...</string>
+    <string name="update_shizuku_installing">Shizuku द्वारा साइलेंट इंस्टॉल जारी... ऐप स्वतः पुनरारंभ होगा।</string>
+    <string name="update_shizuku_fallback">Shizuku इंस्टॉल विफल (%1$s), सिस्टम इंस्टॉलर पर स्विच किया जा रहा है।</string>
+    <string name="update_error">अपडेट जाँच विफल: %1$s</string>
+    <string name="update_error_no_apk">नवीनतम रिलीज़ में कोई APK फ़ाइल नहीं मिली</string>
+    <string name="update_error_download_failed">डाउनलोड विफल</string>
+    <string name="update_error_shizuku_not_granted">Shizuku अनुमति नहीं दी गई</string>
+    <string name="update_error_apk_empty">डाउनलोड की गई APK फ़ाइल खाली है</string>
+    <string name="update_error_install_create">इंस्टॉल सत्र बनाना विफल: %1$s</string>
+    <string name="update_error_install_write">इंस्टॉल पैकेज लिखना विफल: %1$s</string>
+    <string name="update_error_install_intent">सिस्टम इंस्टॉलर नहीं खुल सका</string>
+
+    <string name="about_title">डेवलपर के बारे में</string>
+    <string name="about_body">डेवलपर: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\nप्रोजेक्ट: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nसंपर्क: dx9901mk5@gmail.com\n\nvivo TWS 5 Pro और OriginOS Wi-Fi ऑडियो (xPlay) के ऑडियोफ़ाइल उपयोगकर्ताओं के लिए DX Ecosystem द्वारा स्वतंत्र रूप से निर्मित। निर्बाध OTA अपडेट के लिए स्थिर रिलीज़ हस्ताक्षर सक्षम। वर्चुअलाइज़ेशन कोर ओपन-सोर्स BlackBox Bcore (Apache-2.0) पर आधारित है।</string>
+    <string name="about_version_line">संस्करण: v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">स्थिर प्रमाणपत्र SHA-256: %1$s...</string>
+    <string name="btn_open_github">GitHub खोलें</string>
+</resources>

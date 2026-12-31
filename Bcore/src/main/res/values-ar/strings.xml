@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">أيقونة التطبيق</string>
+
+    <string name="bcore_daemon_channel_name">الخدمة الخلفية لـ DX Wi-Fi صندوق الموسيقى</string>
+    <string name="bcore_daemon_channel_desc">تحافظ على استقرار الصندوق وخدمات صوت Wi-Fi</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi صندوق الموسيقى</string>
+    <string name="bcore_daemon_notif_text">خدمة صندوق الصوت غير المضغوط عبر Wi-Fi قيد التشغيل</string>
+
+    <string name="bcore_media_meta_title">%1$s (صندوق Wi-Fi غير مضغوط)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi صندوق الموسيقى · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · بث Wi-Fi</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi صندوق الموسيقى · إبقاء نشط مع إطفاء الشاشة</string>
+    <string name="bcore_media_default_title">YouTube Music · بث Wi-Fi</string>
+    <string name="bcore_media_action_prev">السابق</string>
+    <string name="bcore_media_action_play_pause">تشغيل أو إيقاف مؤقت</string>
+    <string name="bcore_media_action_next">التالي</string>
+
+    <string name="bcore_channel_app_name">إشعارات تطبيقات الصندوق</string>
+    <string name="bcore_channel_core_name">الخدمة الأساسية للصندوق</string>
+
+    <string name="bcore_log_upload_failed_toast">فشل رفع السجلات: %1$s</string>
+    <string name="bcore_log_upload_failed_title">فشل رفع السجلات</string>
+    <string name="bcore_log_upload_success_toast">تم رفع السجلات بنجاح</string>
+    <string name="bcore_log_upload_success_title">رفع السجلات</string>
+    <string name="bcore_log_upload_success_text">تم إرسال السجلات بنجاح</string>
+
+    <string name="bcore_vpn_channel_name">خدمة VPN للصندوق</string>
+    <string name="bcore_vpn_channel_desc">خدمة VPN للوصول إلى الشبكة داخل الصندوق</string>
+    <string name="bcore_vpn_notif_title">VPN الصندوق نشط</string>
+    <string name="bcore_vpn_notif_text">إدارة وصول الشبكة لتطبيقات الصندوق</string>
+
+    <string name="bcore_xiaomi_main_channel_name">نواة الصندوق</string>
+    <string name="bcore_xiaomi_main_channel_desc">إشعارات الوظائف الأساسية للصندوق</string>
+    <string name="bcore_xiaomi_bg_channel_name">خلفية الصندوق</string>
+    <string name="bcore_xiaomi_bg_channel_desc">إشعارات الخدمة الخلفية</string>
+</resources>

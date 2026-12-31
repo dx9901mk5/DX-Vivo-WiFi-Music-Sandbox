@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">アプリアイコン</string>
+
+    <string name="bcore_daemon_channel_name">DX Wi-Fi 音楽サンドボックス バックグラウンドサービス</string>
+    <string name="bcore_daemon_channel_desc">サンドボックスと Wi-Fi オーディオサービスを安定動作させます</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi 音楽サンドボックス</string>
+    <string name="bcore_daemon_notif_text">Wi-Fi ロスレスオーディオ サンドボックス実行中</string>
+
+    <string name="bcore_media_meta_title">%1$s (Wi-Fi ロスレスサンドボックス)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi 音楽サンドボックス · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Wi-Fi ストリーミング中</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi 音楽サンドボックス · 画面消灯キープアライブ</string>
+    <string name="bcore_media_default_title">YouTube Music · Wi-Fi ストリーミング中</string>
+    <string name="bcore_media_action_prev">前の曲</string>
+    <string name="bcore_media_action_play_pause">再生または一時停止</string>
+    <string name="bcore_media_action_next">次の曲</string>
+
+    <string name="bcore_channel_app_name">サンドボックスアプリ通知</string>
+    <string name="bcore_channel_core_name">サンドボックスコアサービス</string>
+
+    <string name="bcore_log_upload_failed_toast">ログのアップロードに失敗しました：%1$s</string>
+    <string name="bcore_log_upload_failed_title">ログアップロード失敗</string>
+    <string name="bcore_log_upload_success_toast">ログをアップロードしました</string>
+    <string name="bcore_log_upload_success_title">ログアップロード</string>
+    <string name="bcore_log_upload_success_text">ログが正常に送信されました</string>
+
+    <string name="bcore_vpn_channel_name">サンドボックス VPN サービス</string>
+    <string name="bcore_vpn_channel_desc">サンドボックスのネットワークアクセス用 VPN サービス</string>
+    <string name="bcore_vpn_notif_title">サンドボックス VPN 有効</string>
+    <string name="bcore_vpn_notif_text">サンドボックス内アプリのネットワークアクセスを管理中</string>
+
+    <string name="bcore_xiaomi_main_channel_name">サンドボックスコア</string>
+    <string name="bcore_xiaomi_main_channel_desc">サンドボックスのコア機能に関する通知</string>
+    <string name="bcore_xiaomi_bg_channel_name">サンドボックス バックグラウンド</string>
+    <string name="bcore_xiaomi_bg_channel_desc">バックグラウンドサービスの通知</string>
+</resources>

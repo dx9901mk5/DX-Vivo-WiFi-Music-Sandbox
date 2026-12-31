@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">Uygulama simgesi</string>
+
+    <string name="bcore_daemon_channel_name">DX Wi-Fi Müzik Sandbox Arka Plan Hizmeti</string>
+    <string name="bcore_daemon_channel_desc">Sandbox ve Wi-Fi ses hizmetlerinin sorunsuz çalışmasını sağlar</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi Müzik Sandbox</string>
+    <string name="bcore_daemon_notif_text">Wi-Fi kayıpsız ses sandbox hizmeti çalışıyor</string>
+
+    <string name="bcore_media_meta_title">%1$s (Wi-Fi Kayıpsız Sandbox)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi Müzik Sandbox · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Wi-Fi Akışı</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi Müzik Sandbox · Ekran Kapalı Koruma</string>
+    <string name="bcore_media_default_title">YouTube Music · Wi-Fi Akışı</string>
+    <string name="bcore_media_action_prev">Önceki</string>
+    <string name="bcore_media_action_play_pause">Çal veya Duraklat</string>
+    <string name="bcore_media_action_next">Sonraki</string>
+
+    <string name="bcore_channel_app_name">Sandbox Uygulama Bildirimleri</string>
+    <string name="bcore_channel_core_name">Sandbox Çekirdek Hizmeti</string>
+
+    <string name="bcore_log_upload_failed_toast">Günlük yükleme başarısız: %1$s</string>
+    <string name="bcore_log_upload_failed_title">Günlük Yükleme Başarısız</string>
+    <string name="bcore_log_upload_success_toast">Günlük başarıyla yüklendi</string>
+    <string name="bcore_log_upload_success_title">Günlük Yükleme</string>
+    <string name="bcore_log_upload_success_text">Günlükler başarıyla gönderildi</string>
+
+    <string name="bcore_vpn_channel_name">Sandbox VPN Hizmeti</string>
+    <string name="bcore_vpn_channel_desc">Sandbox ağ erişimi için VPN hizmeti</string>
+    <string name="bcore_vpn_notif_title">Sandbox VPN Etkin</string>
+    <string name="bcore_vpn_notif_text">Sandbox uygulamalarının ağ erişimi yönetiliyor</string>
+
+    <string name="bcore_xiaomi_main_channel_name">Sandbox Çekirdeği</string>
+    <string name="bcore_xiaomi_main_channel_desc">Temel sandbox işlev bildirimleri</string>
+    <string name="bcore_xiaomi_bg_channel_name">Sandbox Arka Planı</string>
+    <string name="bcore_xiaomi_bg_channel_desc">Arka plan hizmeti bildirimleri</string>
+</resources>

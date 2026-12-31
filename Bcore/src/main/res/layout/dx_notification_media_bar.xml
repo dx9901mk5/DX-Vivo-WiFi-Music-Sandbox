@@ -22,7 +22,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="YouTube Music · Wi-Fi 串流中"
+            android:text="@string/bcore_media_default_title"
             android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -34,7 +34,7 @@
             android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="DX Wi-Fi 音樂沙盒 · 息屏保活中"
+            android:text="@string/bcore_media_notif_keepalive"
             android:textColor="#CBD5E1"
             android:textSize="12sp" />
     </LinearLayout>
@@ -44,7 +44,7 @@
         android:layout_width="36dp"
         android:layout_height="36dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Previous"
+        android:contentDescription="@string/bcore_media_action_prev"
         android:padding="6dp"
         android:scaleType="fitCenter"
         android:src="@android:drawable/ic_media_previous" />
@@ -56,7 +56,7 @@
         android:layout_marginStart="2dp"
         android:layout_marginEnd="2dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Play or Pause"
+        android:contentDescription="@string/bcore_media_action_play_pause"
         android:padding="5dp"
         android:scaleType="fitCenter"
         android:src="@android:drawable/ic_media_pause" />
@@ -66,7 +66,7 @@
         android:layout_width="36dp"
         android:layout_height="36dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Next"
+        android:contentDescription="@string/bcore_media_action_next"
         android:padding="6dp"
         android:scaleType="fitCenter"
         android:src="@android:drawable/ic_media_next" />

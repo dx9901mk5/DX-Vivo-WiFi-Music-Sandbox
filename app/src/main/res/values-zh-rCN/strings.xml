@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi 音乐沙盒</string>
+    <string name="subtitle_host_pkg">伪装为：番茄畅听音乐版／汽水音乐极速版 (请勿在 vivo 商店安装或更新此包名)</string>
+    <string name="channel_media_player_name">Wi-Fi 音乐播放控制栏</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">使用说明</string>
+    <string name="btn_settings">设置</string>
+    <string name="btn_import_app">＋ 从系统列表导入音乐 App</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">Wi-Fi 音频 · 码率与 SRC 实时监测</string>
+    <string name="monitor_refresh">刷新</string>
+    <string name="monitor_shizuku_enable">Shizuku 精准硬件检测</string>
+    <string name="monitor_shizuku_active">HAL 精准检测中</string>
+    <string name="label_wifi_status">Wi-Fi 运行状态</string>
+    <string name="label_playing_app">当前播放来源</string>
+    <string name="label_source_rate">来源音乐码率</string>
+    <string name="label_output_rate">输出音乐码率</string>
+    <string name="label_src_status">是否绕过 SRC</string>
+
+    <string name="wifi_active_p2p">运行成功 (5GHz Wi-Fi PCM 直连 · 通话默认走蓝牙 AAC)</string>
+    <string name="wifi_active_route">运行成功 (Wi-Fi PCM 白名单通道 · 通话默认走蓝牙 AAC)</string>
+    <string name="wifi_standby">待机 / 蓝牙模式 (在沙盒内播放音乐后自动切换)</string>
+    <string name="wifi_switch_off">未开启 (请先在 vivo 耳机设置中开启 Wi-Fi 音频)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">当前无音乐播放</string>
+    <string name="origin_sandbox">沙盒内播放：%1$s (已应用 Wi-Fi 白名单)</string>
+    <string name="origin_sandbox_fallback">沙盒</string>
+    <string name="origin_external_named">非沙盒外部播放：%1$s (外层系统直接播放)</string>
+    <string name="origin_external_unnamed">检测到非沙盒外部音频播放中 (启用 Shizuku 可显示名称)</string>
+    <string name="external_warn_title">⚠ 检测到正在播放“非沙盒”音乐：%1$s</string>
+    <string name="external_warn_unnamed">外部音乐 App</string>
+    <string name="external_warn_desc">当前由手机外层直接播放，非官方白名单 App 在外层播放不会走 vivo 5GHz Wi-Fi 无损通道，请改在沙盒内启动播放。</string>
+    <string name="external_btn_switch_sandbox">切换至沙盒版播放</string>
+    <string name="external_btn_import_now">立即导入沙盒</string>
+    <string name="external_btn_grant_detect">授权显示外部 App 名称</string>
+
+    <string name="audio_idle">未播放 (等待音乐播放)</string>
+    <string name="audio_external_unknown_rate">外部音频播放中 (开启 Shizuku 可读取精准采样率)</string>
+    <string name="src_bypassed">已绕过强制 SRC (原生采样率对齐直出)</string>
+    <string name="src_bypassed_spatial">已绕过 48kHz SRC (原生采样率 · Spatializer 混音开)</string>
+    <string name="src_resampled">经过 SRC 重采样 (%1$s → %2$s)</string>
+    <string name="src_waiting">等待播放检测中</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">简要用法与沙盒说明</string>
+    <string name="guide_body">⚠ 重要提醒（白名单伪装）：本沙盒底层伪装为“番茄畅听音乐版／汽水音乐极速版 (com.xs.fm.lite)”以获取 vivo 最高等级 Wi-Fi 音频白名单（忽略 MV 状态）。请勿在 vivo 应用商店安装或更新“番茄畅听音乐版／汽水音乐极速版”，以免包名与签名冲突！\n\n1. 导入与播放：点击下方“＋ 从系统列表导入音乐 App”将手机已安装的音乐 App 复制进沙盒，直接启动播放即可触发 vivo 5GHz Wi-Fi 无损音频。\n\n2. 沙盒独立登录（Google 与其他音乐 App）：沙盒为独立隔离空间，不会共享外层登录状态；请先在下方“系统与 Google 基础组件”区域完成沙盒 Google 账号登录。登录其他音乐 App 时，如支持邮箱／账号密码登录，优先使用账密（或已登录的沙盒 Google 账号）最稳，避免跳转外层社交一键登录。\n\n3. 非沙盒外部播放检测：顶部监测面板会自动检测当前是否误用“外层非沙盒音乐 App”播放，并提供提醒与切换。\n\n4. 更新音乐 App：当外层音乐 App 在商店更新后，打开沙盒点击该 App 菜单的“同步更新”即可覆盖升级并保留登录数据。\n\n5. 桌面快捷方式 (V)：点击“快捷方式 (V)”可在桌面创建右下角带“V”标记、名称自动改为“App名称(V)”的直达快捷方式（vivo 首次需允许“桌面快捷方式”权限）。\n\n6. Wi-Fi 触发提醒：需国行版 vivo/iQOO 支持机型并双耳佩戴；家用 5GHz Wi-Fi 建议 149~165 信道（或连 2.4GHz），若从蓝牙切换过来，暂停 3 秒或切下一首即生效。</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">沙盒内音乐 App (%1$d)</string>
+    <string name="empty_sandbox_hint">尚未导入任何音乐 App。\n请点击下方“＋ 从系统列表导入音乐 App”，将手机内的 YT Music、KKBOX、Spotify、Tidal 等复制进 Wi-Fi 音频沙盒。</string>
+    <string name="btn_play">播放</string>
+    <string name="btn_open_tool">打开</string>
+    <string name="btn_shortcut_v">快捷方式 (V)</string>
+    <string name="btn_more">更多</string>
+    <string name="badge_update_available">可同步更新 (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ 系统与 Google 基础组件 (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ 系统与 Google 基础组件 (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">此区域专门收纳沙盒运行与 Google 账号登录所需的非音乐系统组件，不与上方音乐 App 混排。</string>
+    <string name="btn_google_login">🔑 登录／管理沙盒 Google 账号</string>
+    <string name="btn_enable_gms_first">⚡ 一键启用 Google 服务并登录账号</string>
+    <string name="btn_clean_extra_gms">🧹 清理非必要附属组件 (%1$d)</string>
+    <string name="clean_extra_gms_done">已清理 %1$d 个非必要附属系统组件。</string>
+    <string name="google_accounts_logged_in">沙盒已登录 Google：%1$s</string>
+    <string name="google_accounts_none">沙盒内尚未登录 Google 账号</string>
+    <string name="google_login_launching">正在打开沙盒 Google 账号登录界面...</string>
+    <string name="google_login_fail">打开沙盒 Google 服务失败：%1$s</string>
+    <string name="microg_dialog_title">配置沙盒专用 Google 服务 (microG)</string>
+    <string name="microg_status_preparing">正在检查沙盒 Google 服务环境...</string>
+    <string name="microg_status_cleaning_legacy">正在清理旧版不兼容系统 GMS 组件...</string>
+    <string name="microg_status_downloading_core">首次下载沙盒专用轻量 Google 服务 (microG)... %1$d%%</string>
+    <string name="microg_status_downloading_companion">正在下载沙盒 Play 凭据组件... %1$d%%</string>
+    <string name="microg_status_installing">正在安装并启用沙盒 Google 服务与签名伪装...</string>
+    <string name="microg_manage_title">管理沙盒 Google 账号</string>
+    <string name="microg_opt_add_account">➕ 添加／登录 Google 账号</string>
+    <string name="microg_opt_open_settings">⚙ 打开 microG 服务设置与状态检查</string>
+    <string name="microg_error_install_failed">microG 安装失败</string>
+    <string name="microg_error_login_not_registered">安装后未注册 microG 登录组件</string>
+    <string name="microg_error_incomplete_download">下载不完整（%1$d 字节）</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">从系统同步更新此音乐 App</string>
+    <string name="menu_stop_app">强制停止</string>
+    <string name="menu_clear_data">清除沙盒内数据</string>
+    <string name="menu_remove_app">从沙盒移除</string>
+
+    <string name="shortcut_dialog_title">创建桌面快捷方式 (V)</string>
+    <string name="shortcut_dialog_hint">桌面快捷方式名称</string>
+    <string name="shortcut_dialog_desc">将在原图标右下角加上“V”字标记并固定到桌面。若未出现，请在 vivo 应用权限中开启本沙盒的“桌面快捷方式”权限。</string>
+    <string name="shortcut_created_toast">已发送桌面快捷方式“%1$s”！请返回桌面查看。</string>
+    <string name="shortcut_not_supported">当前桌面启动器不支持创建固定快捷方式。</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">选择系统已安装 App 导入沙盒</string>
+    <string name="picker_search_hint">搜索 App 名称或包名...</string>
+    <string name="picker_show_system">显示系统内置／非音乐组件</string>
+    <string name="picker_btn_apk_file">📁 从文件导入本地 .APK (例如修改版 YT Music)</string>
+    <string name="picker_tag_imported">已在沙盒内 (点击可同步更新)</string>
+    <string name="picker_importing">正在将“%1$s”复制至沙盒...</string>
+    <string name="picker_import_ok">“%1$s”已导入／同步更新完成！</string>
+    <string name="picker_import_fail">导入失败：%1$s</string>
+    <string name="launching_app">正在启动 %1$s...</string>
+    <string name="launch_failed">启动 %1$s 失败</string>
+    <string name="clear_confirm_msg">确定要清除“%1$s”在沙盒内的登录账号与缓存数据吗？</string>
+    <string name="remove_confirm_msg">确定要从沙盒移除“%1$s”吗？</string>
+    <string name="action_done">完成</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确定</string>
+    <string name="action_open_settings">打开权限设置</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">未知错误</string>
+    <string name="error_generic">操作失败</string>
+    <string name="error_network">网络错误</string>
+    <string name="error_microg_setup">microG 配置失败</string>
+    <string name="error_microg_login_ui">Google 登录界面</string>
+    <string name="error_microg_ui">microG 设置界面</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">设置与关于</string>
+    <string name="pref_language">界面语言 / Language</string>
+    <string name="lang_system">跟随系统默认</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">沙盒 Google 基础服务 (GMS)</string>
+    <string name="pref_gms_desc">在沙盒内启用独立 Google 服务环境，让需要 Google 登录的音乐 App 可在沙盒内单独登录账号。</string>
+    <string name="gms_installing">正在配置沙盒 Google 服务...</string>
+    <string name="gms_enabled_toast">已启用沙盒 Google 基础服务</string>
+    <string name="gms_disabled_toast">已停用沙盒 Google 基础服务</string>
+
+    <string name="pref_notif_detect">精准识别外部非沙盒播放器 (通知/媒体访问权限)</string>
+    <string name="pref_notif_detect_on">已授权：无需 Shizuku 也可精准显示外部播放中的音乐 App 名称</string>
+    <string name="pref_notif_detect_off">点击前往开启通知访问权限，即可在无 Shizuku 时识别外部正在播放的音乐 App</string>
+
+    <string name="pref_auto_update_switch">启动时自动检查新版本</string>
+    <string name="pref_shizuku_granted">✅ Shizuku HAL 精准检测：已授权</string>
+    <string name="pref_shizuku_request">⚡ 点击授权 Shizuku (HAL 精准检测)</string>
+    <string name="pref_shizuku_start_app">⚙ 打开 Shizuku 并申请授权 (可选)</string>
+    <string name="shizuku_granted_toast">Shizuku 已授权，正在使用 HAL 精准检测！</string>
+    <string name="shizuku_not_running_toast">Shizuku 服务尚未启动，请先打开 Shizuku App 启动服务（不影响沙盒 Wi-Fi 播放）。</string>
+    <string name="pref_check_update_now">立即检查更新 (GitHub 自动下载安装)</string>
+    <string name="update_checking">正在连接 GitHub 检查最新版本...</string>
+    <string name="update_latest_toast">当前已是最新版本 (v%1$s)。</string>
+    <string name="update_found_title">发现新版本：%1$s</string>
+    <string name="update_default_changelog">问题修复与稳定性优化。</string>
+    <string name="update_btn_download">自动下载并更新安装</string>
+    <string name="update_btn_download_shizuku">下载并通过 Shizuku 静默安装</string>
+    <string name="update_downloading">正在下载更新包 (%1$d%%)...</string>
+    <string name="update_shizuku_installing">正在通过 Shizuku 静默安装，完成后将自动重启...</string>
+    <string name="update_shizuku_fallback">Shizuku 静默安装失败（%1$s），已改用系统安装器</string>
+    <string name="update_error">检查或下载更新失败：%1$s</string>
+    <string name="update_error_no_apk">最新版本中未找到 APK 文件</string>
+    <string name="update_error_download_failed">下载失败</string>
+    <string name="update_error_shizuku_not_granted">尚未授予 Shizuku 权限</string>
+    <string name="update_error_apk_empty">下载的 APK 文件为空</string>
+    <string name="update_error_install_create">创建安装会话失败：%1$s</string>
+    <string name="update_error_install_write">写入安装包失败：%1$s</string>
+    <string name="update_error_install_intent">无法打开系统安装程序</string>
+
+    <string name="about_title">关于开发者</string>
+    <string name="about_body">开发者：DX Ecosystem (dx9901mk5)\nGitHub 主页：https://github.com/dx9901mk5\n项目仓库：https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\n联系邮箱：dx9901mk5@gmail.com\n\n由 DX Ecosystem 独立开发，专为 vivo TWS 5 Pro 与 OriginOS Wi-Fi 无损音频（xPlay）玩家打造。采用永久固定正式签名以支持无缝自动更新，底层沙盒虚拟化核心基于开源 BlackBox Bcore (Apache-2.0)。</string>
+    <string name="about_version_line">版本：v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">固定签名 SHA-256：%1$s...</string>
+    <string name="btn_open_github">打开 GitHub</string>
+</resources>

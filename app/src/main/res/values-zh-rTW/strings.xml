@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">DX Wi-Fi 音樂沙盒</string>
     <string name="subtitle_host_pkg">偽裝為：番茄暢聽音樂版／汽水極速版 (請勿於 vivo 商店安裝或更新此包名)</string>
+    <string name="channel_media_player_name">Wi-Fi 音樂播放控制列</string>
 
     <!-- Top Actions -->
     <string name="btn_guide">用法說明</string>
@@ -27,6 +28,7 @@
     <!-- Active Playback Origin Detection (Sandbox vs Non-Sandbox) -->
     <string name="origin_idle">目前無音樂播放</string>
     <string name="origin_sandbox">沙盒內播放：%1$s (已套用 Wi-Fi 白名單)</string>
+    <string name="origin_sandbox_fallback">沙盒</string>
     <string name="origin_external_named">非沙盒外部播放：%1$s (外層系統直播)</string>
     <string name="origin_external_unnamed">偵測到非沙盒外部音訊播放中 (啟用 Shizuku 可顯示名稱)</string>
     <string name="external_warn_title">⚠ 偵測到正在播放「非沙盒」音樂：%1$s</string>
@@ -78,6 +80,9 @@
     <string name="microg_manage_title">管理沙盒 Google 帳號</string>
     <string name="microg_opt_add_account">➕ 新增／登入 Google 帳號</string>
     <string name="microg_opt_open_settings">⚙ 開啟 microG 服務設定與狀態檢查</string>
+    <string name="microg_error_install_failed">microG 安裝失敗</string>
+    <string name="microg_error_login_not_registered">安裝後未註冊 microG 登入組件</string>
+    <string name="microg_error_incomplete_download">下載不完整（%1$d 位元組）</string>
 
     <!-- App Menu & Dialogs -->
     <string name="menu_sync_update">從系統同步更新此音樂 App</string>
@@ -109,6 +114,14 @@
     <string name="action_confirm">確定</string>
     <string name="action_open_settings">開啟權限設定</string>
 
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">未知錯誤</string>
+    <string name="error_generic">操作失敗</string>
+    <string name="error_network">網路錯誤</string>
+    <string name="error_microg_setup">microG 設定失敗</string>
+    <string name="error_microg_login_ui">Google 登入畫面</string>
+    <string name="error_microg_ui">microG 設定介面</string>
+
     <!-- Settings & Auto Update & About -->
     <string name="settings_title">設定與關於</string>
     <string name="pref_language">介面語系 / Language</string>
@@ -136,14 +149,24 @@
     <string name="update_checking">正在連線 GitHub 檢查最新版本...</string>
     <string name="update_latest_toast">目前已是最新版本 (v%1$s)。</string>
     <string name="update_found_title">發現新版本：%1$s</string>
+    <string name="update_default_changelog">錯誤修正與穩定性改善。</string>
     <string name="update_btn_download">自動下載並更新安裝</string>
     <string name="update_btn_download_shizuku">下載並透過 Shizuku 靜默安裝</string>
     <string name="update_downloading">正在下載更新套件 (%1$d%%)...</string>
     <string name="update_shizuku_installing">正在透過 Shizuku 靜默安裝，完成後將自動重啟...</string>
     <string name="update_shizuku_fallback">Shizuku 靜默安裝失敗（%1$s），已改用系統安裝器</string>
     <string name="update_error">檢查或下載更新失敗：%1$s</string>
+    <string name="update_error_no_apk">最新版本中找不到 APK 檔案</string>
+    <string name="update_error_download_failed">下載失敗</string>
+    <string name="update_error_shizuku_not_granted">尚未授予 Shizuku 權限</string>
+    <string name="update_error_apk_empty">下載的 APK 檔案為空</string>
+    <string name="update_error_install_create">建立安裝工作階段失敗：%1$s</string>
+    <string name="update_error_install_write">寫入安裝套件失敗：%1$s</string>
+    <string name="update_error_install_intent">無法開啟系統安裝程式</string>
 
-    <string name="about_title">關於我 / About Developer</string>
+    <string name="about_title">關於開發者</string>
     <string name="about_body">開發者：DX Ecosystem (dx9901mk5)\nGitHub 主頁：https://github.com/dx9901mk5\n專案儲存庫：https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\n聯絡信箱：dx9901mk5@gmail.com\n\n由 DX Ecosystem 獨立開發，專為 vivo TWS 5 Pro 與 OriginOS Wi-Fi 無損音訊（xPlay）玩家打造。採用永久固定正式簽章以支援無縫自動更新，底層沙盒虛擬化核心基於開源 BlackBox Bcore (Apache-2.0)。</string>
+    <string name="about_version_line">版本：v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">固定簽章 SHA-256：%1$s...</string>
     <string name="btn_open_github">開啟 GitHub</string>
 </resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">ऐप आइकन</string>
+
+    <string name="bcore_daemon_channel_name">DX Wi-Fi म्यूज़िक सैंडबॉक्स बैकग्राउंड सेवा</string>
+    <string name="bcore_daemon_channel_desc">सैंडबॉक्स और Wi-Fi ऑडियो सेवाओं को सुचारू रूप से चलाता है</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi म्यूज़िक सैंडबॉक्स</string>
+    <string name="bcore_daemon_notif_text">Wi-Fi लॉसलेस ऑडियो सैंडबॉक्स सेवा चालू है</string>
+
+    <string name="bcore_media_meta_title">%1$s (Wi-Fi लॉसलेस सैंडबॉक्स)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi म्यूज़िक सैंडबॉक्स · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Wi-Fi स्ट्रीमिंग</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi म्यूज़िक सैंडबॉक्स · स्क्रीन-ऑफ़ कीप-अलाइव</string>
+    <string name="bcore_media_default_title">YouTube Music · Wi-Fi स्ट्रीमिंग</string>
+    <string name="bcore_media_action_prev">पिछला</string>
+    <string name="bcore_media_action_play_pause">चलाएँ या रोकें</string>
+    <string name="bcore_media_action_next">अगला</string>
+
+    <string name="bcore_channel_app_name">सैंडबॉक्स ऐप सूचनाएँ</string>
+    <string name="bcore_channel_core_name">सैंडबॉक्स कोर सेवा</string>
+
+    <string name="bcore_log_upload_failed_toast">लॉग अपलोड विफल: %1$s</string>
+    <string name="bcore_log_upload_failed_title">लॉग अपलोड विफल</string>
+    <string name="bcore_log_upload_success_toast">लॉग सफलतापूर्वक अपलोड हुए</string>
+    <string name="bcore_log_upload_success_title">लॉग अपलोड</string>
+    <string name="bcore_log_upload_success_text">लॉग सफलतापूर्वक भेजे गए</string>
+
+    <string name="bcore_vpn_channel_name">सैंडबॉक्स VPN सेवा</string>
+    <string name="bcore_vpn_channel_desc">सैंडबॉक्स नेटवर्क एक्सेस के लिए VPN सेवा</string>
+    <string name="bcore_vpn_notif_title">सैंडबॉक्स VPN सक्रिय</string>
+    <string name="bcore_vpn_notif_text">सैंडबॉक्स ऐप्स का नेटवर्क एक्सेस प्रबंधित किया जा रहा है</string>
+
+    <string name="bcore_xiaomi_main_channel_name">सैंडबॉक्स कोर</string>
+    <string name="bcore_xiaomi_main_channel_desc">मुख्य सैंडबॉक्स सुविधाओं की सूचनाएँ</string>
+    <string name="bcore_xiaomi_bg_channel_name">सैंडबॉक्स बैकग्राउंड</string>
+    <string name="bcore_xiaomi_bg_channel_desc">बैकग्राउंड सेवा की सूचनाएँ</string>
+</resources>

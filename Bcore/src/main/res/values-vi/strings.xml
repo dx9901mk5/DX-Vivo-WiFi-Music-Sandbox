@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">Biểu tượng ứng dụng</string>
+
+    <string name="bcore_daemon_channel_name">Dịch vụ nền DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_channel_desc">Giữ hộp cát và dịch vụ âm thanh Wi-Fi hoạt động ổn định</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_notif_text">Dịch vụ hộp cát âm thanh Wi-Fi lossless đang chạy</string>
+
+    <string name="bcore_media_meta_title">%1$s (Hộp cát Wi-Fi Lossless)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi Music Sandbox · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Đang phát Wi-Fi</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi Music Sandbox · Duy trì khi tắt màn hình</string>
+    <string name="bcore_media_default_title">YouTube Music · Đang phát Wi-Fi</string>
+    <string name="bcore_media_action_prev">Bài trước</string>
+    <string name="bcore_media_action_play_pause">Phát hoặc tạm dừng</string>
+    <string name="bcore_media_action_next">Bài tiếp theo</string>
+
+    <string name="bcore_channel_app_name">Thông báo ứng dụng hộp cát</string>
+    <string name="bcore_channel_core_name">Dịch vụ lõi hộp cát</string>
+
+    <string name="bcore_log_upload_failed_toast">Tải nhật ký lên thất bại: %1$s</string>
+    <string name="bcore_log_upload_failed_title">Tải nhật ký lên thất bại</string>
+    <string name="bcore_log_upload_success_toast">Tải nhật ký lên thành công</string>
+    <string name="bcore_log_upload_success_title">Tải nhật ký lên</string>
+    <string name="bcore_log_upload_success_text">Đã gửi nhật ký thành công</string>
+
+    <string name="bcore_vpn_channel_name">Dịch vụ VPN hộp cát</string>
+    <string name="bcore_vpn_channel_desc">Dịch vụ VPN cho truy cập mạng của hộp cát</string>
+    <string name="bcore_vpn_notif_title">VPN hộp cát đang hoạt động</string>
+    <string name="bcore_vpn_notif_text">Đang quản lý truy cập mạng cho ứng dụng trong hộp cát</string>
+
+    <string name="bcore_xiaomi_main_channel_name">Lõi hộp cát</string>
+    <string name="bcore_xiaomi_main_channel_desc">Thông báo chức năng lõi của hộp cát</string>
+    <string name="bcore_xiaomi_bg_channel_name">Nền hộp cát</string>
+    <string name="bcore_xiaomi_bg_channel_desc">Thông báo dịch vụ nền</string>
+</resources>

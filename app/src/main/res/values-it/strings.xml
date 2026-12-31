@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi Music Sandbox</string>
+    <string name="subtitle_host_pkg">Mascherata come Fanqie/Soda Music Lite (NON installarla da vivo App Store)</string>
+    <string name="channel_media_player_name">Controlli riproduzione musica Wi-Fi</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">Guida</string>
+    <string name="btn_settings">Impostazioni</string>
+    <string name="btn_import_app">+ Importa app musicale dal sistema</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">Monitor live Audio Wi-Fi e SRC</string>
+    <string name="monitor_refresh">Aggiorna</string>
+    <string name="monitor_shizuku_enable">Precisione HAL Shizuku</string>
+    <string name="monitor_shizuku_active">Precisione HAL ATTIVA</string>
+    <string name="label_wifi_status">Canale Wi-Fi</string>
+    <string name="label_playing_app">Sorgente attiva</string>
+    <string name="label_source_rate">Audio sorgente</string>
+    <string name="label_output_rate">Audio uscita</string>
+    <string name="label_src_status">Bypass SRC</string>
+
+    <string name="wifi_active_p2p">Attivo (Wi-Fi 5GHz PCM · Chiamate su BT AAC)</string>
+    <string name="wifi_active_route">Attivo (Whitelist Wi-Fi PCM · Chiamate su BT AAC)</string>
+    <string name="wifi_standby">Standby / Bluetooth (Riproduci nella sandbox per attivare)</string>
+    <string name="wifi_switch_off">Disattivato (Attiva Audio Wi-Fi nelle impostazioni auricolari vivo)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">Nessuna riproduzione musicale attiva</string>
+    <string name="origin_sandbox">Nella sandbox: %1$s (Whitelist Audio Wi-Fi)</string>
+    <string name="origin_sandbox_fallback">Sandbox</string>
+    <string name="origin_external_named">App esterna: %1$s (Riproduzione fuori sandbox)</string>
+    <string name="origin_external_unnamed">App esterna in riproduzione (Attiva Shizuku per il nome)</string>
+    <string name="external_warn_title">⚠ Rilevata riproduzione fuori dalla sandbox: %1$s</string>
+    <string name="external_warn_unnamed">App esterna</string>
+    <string name="external_warn_desc">Stai riproducendo musica da un\'app esterna invece della sandbox: le app non autorizzate non possono attivare l\'Audio Wi-Fi 5GHz di vivo.</string>
+    <string name="external_btn_switch_sandbox">Apri copia sandbox</string>
+    <string name="external_btn_import_now">Importa nella sandbox</string>
+    <string name="external_btn_grant_detect">Attiva rilevamento nome app</string>
+
+    <string name="audio_idle">Inattivo (In attesa di riproduzione)</string>
+    <string name="audio_external_unknown_rate">Flusso esterno attivo (Attiva Shizuku per Hz esatti)</string>
+    <string name="src_bypassed">Bypassato (Frequenza nativa allineata)</string>
+    <string name="src_bypassed_spatial">SRC 48kHz bypassato (Hz nativi · Spatializer ATTIVO)</string>
+    <string name="src_resampled">Ricampionato (%1$s → %2$s)</string>
+    <string name="src_waiting">In attesa di riproduzione</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">Guida rapida e note della sandbox</string>
+    <string name="guide_body">⚠ Avviso importante: questa sandbox si maschera con l\'ID pacchetto \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\" per sbloccare il massimo privilegio whitelist Audio Wi-Fi di vivo. NON installare o aggiornare quell\'app dal vivo App Store o andrà in conflitto!\n\n1. Importa e riproduci: tocca \"+ Importa app musicale\" per copiare un\'app installata nella sandbox, poi avviala per instradare l\'audio su vivo 5GHz Wi-Fi Audio.\n\n2. Accesso separato (Google e app musicali): la sandbox ha archiviazione isolata. Accedi prima in \"Servizi di sistema e Google\". Per altre app musicali usa preferibilmente email/password o l\'account Google della sandbox.\n\n3. Avviso riproduzione esterna: il monitor in alto rileva automaticamente se stai riproducendo fuori dalla sandbox.\n\n4. Aggiornare le app musicali: dopo aver aggiornato un\'app sul telefono, apri la sandbox e tocca \"Sincronizza aggiornamento\" per mantenere accesso e dati.\n\n5. Scorciatoia home (V): tocca \"Scorciatoia (V)\" per aggiungere un\'icona diretta con badge \"V\" in basso a destra (consenti il permesso Scorciatoia desktop nelle impostazioni vivo).\n\n6. Consigli Wi-Fi: indossa entrambi gli auricolari su un vivo/iQOO ROM Cina supportato. Per il Wi-Fi 5GHz domestico sono consigliati i canali 149–165 (o 2,4GHz).</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">App musicali nella sandbox (%1$d)</string>
+    <string name="empty_sandbox_hint">Nessuna app musicale importata.\nTocca \"+ Importa app musicale dal sistema\" in basso per copiare YT Music, KKBOX, Spotify, Tidal, ecc.</string>
+    <string name="btn_play">Riproduci</string>
+    <string name="btn_open_tool">Apri</string>
+    <string name="btn_shortcut_v">Scorciatoia (V)</string>
+    <string name="btn_more">Altro</string>
+    <string name="badge_update_available">Aggiornamento disponibile (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ Servizi di sistema e Google (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ Servizi di sistema e Google (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">Componenti in background necessari per l\'accesso Google e i servizi Play nella sandbox (separati dalle app musicali).</string>
+    <string name="btn_google_login">🔑 Accesso account Google (Sandbox)</string>
+    <string name="btn_enable_gms_first">⚡ Attiva servizi Google sandbox e accedi</string>
+    <string name="btn_clean_extra_gms">🧹 Pulisci componenti superflui (%1$d)</string>
+    <string name="clean_extra_gms_done">Rimossi %1$d componenti di sistema non essenziali.</string>
+    <string name="google_accounts_logged_in">Account Google sandbox connesso: %1$s</string>
+    <string name="google_accounts_none">Nessun account Google connesso nella sandbox</string>
+    <string name="google_login_launching">Apertura accesso Google nella sandbox...</string>
+    <string name="google_login_fail">Impossibile aprire i servizi Google sandbox: %1$s</string>
+    <string name="microg_dialog_title">Configurazione servizi Google sandbox (microG)</string>
+    <string name="microg_status_preparing">Verifica servizi Google sandbox...</string>
+    <string name="microg_status_cleaning_legacy">Pulizia pacchetti GMS obsoleti incompatibili...</string>
+    <string name="microg_status_downloading_core">Download di microG leggero... %1$d%%</string>
+    <string name="microg_status_downloading_companion">Download di Play Companion... %1$d%%</string>
+    <string name="microg_status_installing">Installazione di microG e attivazione spoofing firma Google...</string>
+    <string name="microg_manage_title">Gestisci account Google sandbox</string>
+    <string name="microg_opt_add_account">➕ Aggiungi / Accedi all\'account Google</string>
+    <string name="microg_opt_open_settings">⚙ Apri impostazioni e autoverifica microG</string>
+    <string name="microg_error_install_failed">Installazione di microG non riuscita</string>
+    <string name="microg_error_login_not_registered">Componente di accesso microG non registrato dopo l\'installazione</string>
+    <string name="microg_error_incomplete_download">Download incompleto (%1$d byte)</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">Sincronizza aggiornamento dall\'app di sistema</string>
+    <string name="menu_stop_app">Arresto forzato</string>
+    <string name="menu_clear_data">Cancella dati sandbox</string>
+    <string name="menu_remove_app">Rimuovi dalla sandbox</string>
+
+    <string name="shortcut_dialog_title">Crea scorciatoia home (V)</string>
+    <string name="shortcut_dialog_hint">Nome scorciatoia</string>
+    <string name="shortcut_dialog_desc">Aggiunge una scorciatoia diretta con badge \"V\" in basso a destra. Consenti \"Scorciatoia desktop\" nelle impostazioni vivo se non appare.</string>
+    <string name="shortcut_created_toast">Scorciatoia \"%1$s\" richiesta! Controlla la schermata home.</string>
+    <string name="shortcut_not_supported">Il launcher non supporta le scorciatoie fissate.</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">Importa app installata nella sandbox</string>
+    <string name="picker_search_hint">Cerca nome app o pacchetto...</string>
+    <string name="picker_show_system">Mostra componenti di sistema / non musicali</string>
+    <string name="picker_btn_apk_file">📁 Importa file .APK locale (es. YT Music modificata)</string>
+    <string name="picker_tag_imported">Importata (Tocca per sincronizzare)</string>
+    <string name="picker_importing">Copia di \"%1$s\" nella sandbox...</string>
+    <string name="picker_import_ok">\"%1$s\" importata / aggiornata!</string>
+    <string name="picker_import_fail">Importazione non riuscita: %1$s</string>
+    <string name="launching_app">Avvio di %1$s...</string>
+    <string name="launch_failed">Avvio di %1$s non riuscito</string>
+    <string name="clear_confirm_msg">Cancellare tutti i dati di accesso e la cache di \"%1$s\" nella sandbox?</string>
+    <string name="remove_confirm_msg">Rimuovere \"%1$s\" dalla sandbox?</string>
+    <string name="action_done">Fatto</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_confirm">Conferma</string>
+    <string name="action_open_settings">Permessi app</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">Errore sconosciuto</string>
+    <string name="error_generic">Operazione non riuscita</string>
+    <string name="error_network">Errore di rete</string>
+    <string name="error_microg_setup">Errore di configurazione microG</string>
+    <string name="error_microg_login_ui">Schermata di accesso Google</string>
+    <string name="error_microg_ui">Interfaccia impostazioni microG</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">Impostazioni e Informazioni</string>
+    <string name="pref_language">Lingua / Language</string>
+    <string name="lang_system">Predefinita di sistema</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">Servizi Google sandbox (GMS)</string>
+    <string name="pref_gms_desc">Abilita Google Play Services nella sandbox per consentire l\'accesso separato alle app che richiedono Google.</string>
+    <string name="gms_installing">Configurazione servizi Google sandbox...</string>
+    <string name="gms_enabled_toast">Servizi Google sandbox attivati</string>
+    <string name="gms_disabled_toast">Servizi Google sandbox disattivati</string>
+
+    <string name="pref_notif_detect">Rilevamento preciso lettore esterno (MediaSession)</string>
+    <string name="pref_notif_detect_on">Accesso notifiche / MediaSession concesso</string>
+    <string name="pref_notif_detect_off">Tocca per concedere l\'accesso alle notifiche e mostrare il nome dei lettori esterni senza Shizuku</string>
+
+    <string name="pref_auto_update_switch">Verifica aggiornamenti automaticamente all\'avvio</string>
+    <string name="pref_shizuku_granted">✅ Monitor HAL Shizuku: Concesso</string>
+    <string name="pref_shizuku_request">⚡ Concedi permesso Shizuku (Monitor HAL)</string>
+    <string name="pref_shizuku_start_app">⚙ Apri Shizuku per concedere il permesso (Opzionale)</string>
+    <string name="shizuku_granted_toast">Shizuku è già concesso e attivo!</string>
+    <string name="shizuku_not_running_toast">Il servizio Shizuku non è in esecuzione. Avvialo nell\'app Shizuku (opzionale per la riproduzione Wi-Fi).</string>
+    <string name="pref_check_update_now">Cerca aggiornamenti ora (GitHub)</string>
+    <string name="update_checking">Controllo GitHub Releases...</string>
+    <string name="update_latest_toast">Hai già l\'ultima versione (v%1$s).</string>
+    <string name="update_found_title">Nuova versione disponibile: %1$s</string>
+    <string name="update_default_changelog">Correzioni di bug e miglioramenti di stabilità.</string>
+    <string name="update_btn_download">Scarica e installa</string>
+    <string name="update_btn_download_shizuku">Scarica e installa silenziosamente (Shizuku)</string>
+    <string name="update_downloading">Download aggiornamento (%1$d%%)...</string>
+    <string name="update_shizuku_installing">Installazione silenziosa tramite Shizuku... L\'app si riavvierà automaticamente.</string>
+    <string name="update_shizuku_fallback">Installazione Shizuku fallita (%1$s), passaggio al programma di installazione di sistema.</string>
+    <string name="update_error">Verifica aggiornamento non riuscita: %1$s</string>
+    <string name="update_error_no_apk">Nessun file APK nell\'ultima release</string>
+    <string name="update_error_download_failed">Download non riuscito</string>
+    <string name="update_error_shizuku_not_granted">Permesso Shizuku non concesso</string>
+    <string name="update_error_apk_empty">Il file APK scaricato è vuoto</string>
+    <string name="update_error_install_create">Creazione sessione di installazione non riuscita: %1$s</string>
+    <string name="update_error_install_write">Scrittura pacchetto di installazione non riuscita: %1$s</string>
+    <string name="update_error_install_intent">Impossibile aprire il programma di installazione di sistema</string>
+
+    <string name="about_title">Informazioni sullo sviluppatore</string>
+    <string name="about_body">Sviluppatore: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\nProgetto: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nContatto: dx9901mk5@gmail.com\n\nRealizzato in modo indipendente da DX Ecosystem per gli audiofili con vivo TWS 5 Pro e OriginOS Wi-Fi Audio (xPlay). Firma di rilascio fissa per aggiornamenti OTA fluidi. Motore di virtualizzazione basato su BlackBox Bcore open source (Apache-2.0).</string>
+    <string name="about_version_line">Versione: v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">Certificato fisso SHA-256: %1$s...</string>
+    <string name="btn_open_github">Apri GitHub</string>
+</resources>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi Music Sandbox</string>
+    <string name="subtitle_host_pkg">ปลอมตัวเป็น Fanqie/Soda Music Lite (ห้ามติดตั้งจาก vivo App Store)</string>
+    <string name="channel_media_player_name">ตัวควบคุมการเล่นเพลง Wi-Fi</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">คู่มือ</string>
+    <string name="btn_settings">ตั้งค่า</string>
+    <string name="btn_import_app">+ นำเข้าแอปเพลงจากระบบ</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">มอนิเตอร์เสียง Wi-Fi และ SRC แบบเรียลไทม์</string>
+    <string name="monitor_refresh">รีเฟรช</string>
+    <string name="monitor_shizuku_enable">ความแม่นยำ HAL Shizuku</string>
+    <string name="monitor_shizuku_active">เปิดความแม่นยำ HAL แล้ว</string>
+    <string name="label_wifi_status">ช่อง Wi-Fi</string>
+    <string name="label_playing_app">แหล่งที่กำลังเล่น</string>
+    <string name="label_source_rate">เสียงต้นฉบับ</string>
+    <string name="label_output_rate">เสียงขาออก</string>
+    <string name="label_src_status">ข้าม SRC</string>
+
+    <string name="wifi_active_p2p">ทำงานอยู่ (5GHz Wi-Fi PCM · โทรศัพท์สลับไป BT AAC)</string>
+    <string name="wifi_active_route">ทำงานอยู่ (ไวท์ลิสต์ Wi-Fi PCM · โทรศัพท์สลับไป BT AAC)</string>
+    <string name="wifi_standby">สแตนด์บาย / บลูทูธ (เล่นเพลงในแซนด์บ็อกซ์เพื่อเริ่ม)</string>
+    <string name="wifi_switch_off">ปิดอยู่ (เปิดเสียง Wi-Fi ในการตั้งค่าหูฟัง vivo)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">ไม่มีการเล่นเพลงในขณะนี้</string>
+    <string name="origin_sandbox">ในแซนด์บ็อกซ์: %1$s (ไวท์ลิสต์ Wi-Fi)</string>
+    <string name="origin_sandbox_fallback">แซนด์บ็อกซ์</string>
+    <string name="origin_external_named">แอปภายนอก: %1$s (เล่นจากระบบภายนอก)</string>
+    <string name="origin_external_unnamed">แอปภายนอกกำลังเล่น (เปิด Shizuku เพื่อแสดงชื่อแอป)</string>
+    <string name="external_warn_title">⚠ ตรวจพบการเล่นเพลงนอกแซนด์บ็อกซ์: %1$s</string>
+    <string name="external_warn_unnamed">แอปภายนอก</string>
+    <string name="external_warn_desc">ขณะนี้คุณกำลังเล่นเพลงจากแอปภายนอกแทนแซนด์บ็อกซ์ แอปที่ไม่อยู่ในไวท์ลิสต์จึงไม่สามารถเรียกใช้เสียง Wi-Fi 5GHz ของ vivo ได้</string>
+    <string name="external_btn_switch_sandbox">เปิดเวอร์ชันแซนด์บ็อกซ์</string>
+    <string name="external_btn_import_now">นำเข้าสู่แซนด์บ็อกซ์</string>
+    <string name="external_btn_grant_detect">เปิดการตรวจจับชื่อแอป</string>
+
+    <string name="audio_idle">ว่าง (รอการเล่น)</string>
+    <string name="audio_external_unknown_rate">สตรีมภายนอกกำลังทำงาน (เปิด Shizuku เพื่อดู Hz ที่แม่นยำ)</string>
+    <string name="src_bypassed">ข้ามแล้ว (อัตราสุ่มตัวอย่างต้นฉบับตรงกัน)</string>
+    <string name="src_bypassed_spatial">ข้าม SRC 48kHz (Hz ต้นฉบับ · Spatializer เปิด)</string>
+    <string name="src_resampled">รีแซมเปิลแล้ว (%1$s → %2$s)</string>
+    <string name="src_waiting">รอการเล่น</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">คู่มือฉบับย่อและข้อควรรู้</string>
+    <string name="guide_body">⚠ ข้อควรระวังสำคัญ: แซนด์บ็อกซ์นี้ปลอมรหัสแพ็กเกจเป็น \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\" เพื่อปลดล็อกสิทธิ์ไวท์ลิสต์เสียง Wi-Fi ระดับสูงสุดของ vivo ห้ามติดตั้งหรืออัปเดตแอปดังกล่าวจาก vivo App Store มิฉะนั้นจะเกิดข้อขัดแย้ง!\n\n1. นำเข้าและเล่น: แตะ \"+ นำเข้าแอปเพลงจากระบบ\" เพื่อคัดลอกแอปเพลงเข้าสู่แซนด์บ็อกซ์ แล้วเปิดเล่นเพื่อส่งเสียงผ่าน vivo 5GHz Wi-Fi\n\n2. การเข้าสู่ระบบแยกส่วน (Google และแอปเพลง): แซนด์บ็อกซ์มีพื้นที่จัดเก็บแยกต่างหาก โปรดเข้าสู่ระบบในส่วน \"ระบบและบริการ Google\" ก่อน สำหรับแอปเพลงอื่น แนะนำให้ใช้อีเมล/รหัสผ่านหรือบัญชี Google ในแซนด์บ็อกซ์\n\n3. การแจ้งเตือนการเล่นภายนอก: มอนิเตอร์ด้านบนจะตรวจจับโดยอัตโนมัติหากมีการเล่นเพลงนอกแซนด์บ็อกซ์\n\n4. อัปเดตแอปเพลง: เมื่ออัปเดตแอปในเครื่องแล้ว ให้แตะ \"ซิงค์อัปเดต\" ในเมนูของแอปในแซนด์บ็อกซ์เพื่อเก็บข้อมูลและสถานะล็อกอินไว้ครบ\n\n5. ทางลัดหน้าจอหลัก (V): แตะ \"ทางลัด (V)\" เพื่อสร้างไอคอนทางลัดที่มีเครื่องหมาย \"V\" ที่มุมขวาล่าง (อนุญาตสิทธิ์ทางลัดเดสก์ท็อปในการตั้งค่า vivo)\n\n6. เคล็ดลับ Wi-Fi: สวมหูฟังทั้งสองข้างบนเครื่อง vivo/iQOO ROM จีนที่รองรับ แนะนำช่องสัญญาณ Wi-Fi 5GHz ช่อง 149–165 (หรือ 2.4GHz)</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">แอปเพลงในแซนด์บ็อกซ์ (%1$d)</string>
+    <string name="empty_sandbox_hint">ยังไม่ได้นำเข้าแอปเพลง\nแตะ \"+ นำเข้าแอปเพลงจากระบบ\" ด้านล่างเพื่อคัดลอก YT Music, KKBOX, Spotify, Tidal ฯลฯ</string>
+    <string name="btn_play">เล่น</string>
+    <string name="btn_open_tool">เปิด</string>
+    <string name="btn_shortcut_v">ทางลัด (V)</string>
+    <string name="btn_more">เพิ่มเติม</string>
+    <string name="badge_update_available">มีอัปเดต (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ ระบบและบริการ Google (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ ระบบและบริการ Google (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">องค์ประกอบพื้นหลังที่จำเป็นสำหรับการลงชื่อเข้าใช้ Google และบริการ Play ภายในแซนด์บ็อกซ์ (แยกจากแอปเพลงของคุณ)</string>
+    <string name="btn_google_login">🔑 ลงชื่อเข้าใช้บัญชี Google (แซนด์บ็อกซ์)</string>
+    <string name="btn_enable_gms_first">⚡ เปิดใช้บริการ Google แซนด์บ็อกซ์และลงชื่อเข้าใช้</string>
+    <string name="btn_clean_extra_gms">🧹 ล้างองค์ประกอบที่ไม่จำเป็น (%1$d)</string>
+    <string name="clean_extra_gms_done">ล้างองค์ประกอบระบบที่ไม่จำเป็น %1$d รายการแล้ว</string>
+    <string name="google_accounts_logged_in">บัญชี Google ในแซนด์บ็อกซ์: %1$s</string>
+    <string name="google_accounts_none">ยังไม่มีบัญชี Google ที่ลงชื่อเข้าใช้ในแซนด์บ็อกซ์</string>
+    <string name="google_login_launching">กำลังเปิดหน้าลงชื่อเข้าใช้ Google ในแซนด์บ็อกซ์...</string>
+    <string name="google_login_fail">เปิดบริการ Google แซนด์บ็อกซ์ไม่สำเร็จ: %1$s</string>
+    <string name="microg_dialog_title">กำลังตั้งค่าบริการ Google แซนด์บ็อกซ์ (microG)</string>
+    <string name="microg_status_preparing">กำลังตรวจสอบบริการ Google แซนด์บ็อกซ์...</string>
+    <string name="microg_status_cleaning_legacy">กำลังล้างแพ็กเกจ GMS รุ่นเก่าที่ไม่เข้ากัน...</string>
+    <string name="microg_status_downloading_core">กำลังดาวน์โหลด microG ขนาดเบา... %1$d%%</string>
+    <string name="microg_status_downloading_companion">กำลังดาวน์โหลด Play Companion... %1$d%%</string>
+    <string name="microg_status_installing">กำลังติดตั้ง microG และเปิดการปลอมลายเซ็น Google...</string>
+    <string name="microg_manage_title">จัดการบัญชี Google แซนด์บ็อกซ์</string>
+    <string name="microg_opt_add_account">➕ เพิ่ม / ลงชื่อเข้าใช้บัญชี Google</string>
+    <string name="microg_opt_open_settings">⚙ เปิดการตั้งค่าและการตรวจสอบตนเอง microG</string>
+    <string name="microg_error_install_failed">ติดตั้ง microG ไม่สำเร็จ</string>
+    <string name="microg_error_login_not_registered">ไม่ได้ลงทะเบียนองค์ประกอบล็อกอิน microG หลังการติดตั้ง</string>
+    <string name="microg_error_incomplete_download">ดาวน์โหลดไม่สมบูรณ์ (%1$d ไบต์)</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">ซิงค์อัปเดตจากแอประบบ</string>
+    <string name="menu_stop_app">บังคับหยุด</string>
+    <string name="menu_clear_data">ล้างข้อมูลแซนด์บ็อกซ์</string>
+    <string name="menu_remove_app">ลบออกจากแซนด์บ็อกซ์</string>
+
+    <string name="shortcut_dialog_title">สร้างทางลัดหน้าจอหลัก (V)</string>
+    <string name="shortcut_dialog_hint">ชื่อทางลัด</string>
+    <string name="shortcut_dialog_desc">เพิ่มทางลัดโดยตรงพร้อมป้าย \"V\" ที่มุมขวาล่างของไอคอนเดิม โปรดอนุญาตสิทธิ์ \"ทางลัดเดสก์ท็อป\" ในการตั้งค่า vivo หากไม่ปรากฏ</string>
+    <string name="shortcut_created_toast">ส่งคำขอทางลัด \"%1$s\" แล้ว! ตรวจสอบหน้าจอหลักของคุณ</string>
+    <string name="shortcut_not_supported">ตัวเรียกใช้งานไม่รองรับการปักหมุดทางลัด</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">นำเข้าแอปที่ติดตั้งแล้วสู่แซนด์บ็อกซ์</string>
+    <string name="picker_search_hint">ค้นหาชื่อแอปหรือแพ็กเกจ...</string>
+    <string name="picker_show_system">แสดงองค์ประกอบระบบ / ที่ไม่ใช่เพลง</string>
+    <string name="picker_btn_apk_file">📁 นำเข้าไฟล์ .APK ในเครื่อง (เช่น YT Music ที่ปรับแต่งแล้ว)</string>
+    <string name="picker_tag_imported">นำเข้าแล้ว (แตะเพื่อซิงค์อัปเดต)</string>
+    <string name="picker_importing">กำลังคัดลอก \"%1$s\" เข้าสู่แซนด์บ็อกซ์...</string>
+    <string name="picker_import_ok">นำเข้า / อัปเดต \"%1$s\" สำเร็จ!</string>
+    <string name="picker_import_fail">นำเข้าไม่สำเร็จ: %1$s</string>
+    <string name="launching_app">กำลังเปิด %1$s...</string>
+    <string name="launch_failed">เปิด %1$s ไม่สำเร็จ</string>
+    <string name="clear_confirm_msg">ล้างข้อมูลล็อกอินและแคชทั้งหมดของ \"%1$s\" ภายในแซนด์บ็อกซ์หรือไม่?</string>
+    <string name="remove_confirm_msg">ลบ \"%1$s\" ออกจากแซนด์บ็อกซ์หรือไม่?</string>
+    <string name="action_done">เสร็จสิ้น</string>
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="action_confirm">ยืนยัน</string>
+    <string name="action_open_settings">สิทธิ์ของแอป</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">ข้อผิดพลาดที่ไม่ทราบสาเหตุ</string>
+    <string name="error_generic">การดำเนินการล้มเหลว</string>
+    <string name="error_network">ข้อผิดพลาดเครือข่าย</string>
+    <string name="error_microg_setup">ข้อผิดพลาดการตั้งค่า microG</string>
+    <string name="error_microg_login_ui">หน้าจอลงชื่อเข้าใช้ Google</string>
+    <string name="error_microg_ui">หน้าจอตั้งค่า microG</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">การตั้งค่าและเกี่ยวกับ</string>
+    <string name="pref_language">ภาษา / Language</string>
+    <string name="lang_system">ค่าเริ่มต้นของระบบ</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">บริการ Google แซนด์บ็อกซ์ (GMS)</string>
+    <string name="pref_gms_desc">เปิดใช้บริการ Google Play ภายในแซนด์บ็อกซ์ เพื่อให้แอปที่ต้องใช้บัญชี Google ลงชื่อเข้าใช้แยกต่างหากได้</string>
+    <string name="gms_installing">กำลังตั้งค่าบริการ Google แซนด์บ็อกซ์...</string>
+    <string name="gms_enabled_toast">เปิดใช้บริการ Google แซนด์บ็อกซ์แล้ว</string>
+    <string name="gms_disabled_toast">ปิดใช้บริการ Google แซนด์บ็อกซ์แล้ว</string>
+
+    <string name="pref_notif_detect">ตรวจจับเครื่องเล่นภายนอกอย่างแม่นยำ (MediaSession)</string>
+    <string name="pref_notif_detect_on">ได้รับสิทธิ์เข้าถึงการแจ้งเตือน / MediaSession แล้ว</string>
+    <string name="pref_notif_detect_off">แตะเพื่ออนุญาตการเข้าถึงการแจ้งเตือนเพื่อแสดงชื่อเครื่องเล่นภายนอกโดยไม่ต้องใช้ Shizuku</string>
+
+    <string name="pref_auto_update_switch">ตรวจสอบอัปเดตอัตโนมัติเมื่อเปิดแอป</string>
+    <string name="pref_shizuku_granted">✅ มอนิเตอร์ HAL Shizuku: อนุญาตแล้ว</string>
+    <string name="pref_shizuku_request">⚡ อนุญาตสิทธิ์ Shizuku (มอนิเตอร์ HAL)</string>
+    <string name="pref_shizuku_start_app">⚙ เปิด Shizuku เพื่อขอสิทธิ์ (ไม่บังคับ)</string>
+    <string name="shizuku_granted_toast">Shizuku ได้รับอนุญาตและทำงานอยู่แล้ว!</string>
+    <string name="shizuku_not_running_toast">บริการ Shizuku ยังไม่ทำงาน โปรดเริ่มในแอป Shizuku (ไม่บังคับสำหรับการเล่นผ่าน Wi-Fi)</string>
+    <string name="pref_check_update_now">ตรวจสอบอัปเดตตอนนี้ (GitHub)</string>
+    <string name="update_checking">กำลังตรวจสอบ GitHub Releases...</string>
+    <string name="update_latest_toast">คุณใช้เวอร์ชันล่าสุดแล้ว (v%1$s)</string>
+    <string name="update_found_title">มีเวอร์ชันใหม่: %1$s</string>
+    <string name="update_default_changelog">แก้ไขข้อบกพร่องและปรับปรุงความเสถียร</string>
+    <string name="update_btn_download">ดาวน์โหลดและติดตั้ง</string>
+    <string name="update_btn_download_shizuku">ดาวน์โหลดและติดตั้งแบบเงียบ (Shizuku)</string>
+    <string name="update_downloading">กำลังดาวน์โหลดอัปเดต (%1$d%%)...</string>
+    <string name="update_shizuku_installing">กำลังติดตั้งแบบเงียบผ่าน Shizuku... แอปจะรีสตาร์ทอัตโนมัติ</string>
+    <string name="update_shizuku_fallback">การติดตั้งผ่าน Shizuku ล้มเหลว (%1$s) กำลังสลับไปตัวติดตั้งระบบ</string>
+    <string name="update_error">ตรวจสอบอัปเดตไม่สำเร็จ: %1$s</string>
+    <string name="update_error_no_apk">ไม่พบไฟล์ APK ในรุ่นล่าสุด</string>
+    <string name="update_error_download_failed">ดาวน์โหลดล้มเหลว</string>
+    <string name="update_error_shizuku_not_granted">ยังไม่ได้รับสิทธิ์ Shizuku</string>
+    <string name="update_error_apk_empty">ไฟล์ APK ที่ดาวน์โหลดว่างเปล่า</string>
+    <string name="update_error_install_create">สร้างเซสชันการติดตั้งไม่สำเร็จ: %1$s</string>
+    <string name="update_error_install_write">เขียนแพ็กเกจการติดตั้งไม่สำเร็จ: %1$s</string>
+    <string name="update_error_install_intent">ไม่สามารถเปิดโปรแกรมติดตั้งของระบบได้</string>
+
+    <string name="about_title">เกี่ยวกับผู้พัฒนา</string>
+    <string name="about_body">ผู้พัฒนา: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\nโปรเจกต์: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nติดต่อ: dx9901mk5@gmail.com\n\nพัฒนาโดยอิสระโดย DX Ecosystem สำหรับผู้รักเสียงเพลงที่ใช้ vivo TWS 5 Pro และ OriginOS Wi-Fi Audio (xPlay) ใช้ลายเซ็นคงที่เพื่อการอัปเดต OTA ที่ราบรื่น แกนจำลองทำงานบนโอเพนซอร์ส BlackBox Bcore (Apache-2.0)</string>
+    <string name="about_version_line">เวอร์ชัน: v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">ใบรับรองคงที่ SHA-256: %1$s...</string>
+    <string name="btn_open_github">เปิด GitHub</string>
+</resources>

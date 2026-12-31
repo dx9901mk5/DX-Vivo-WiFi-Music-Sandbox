@@ -164,7 +164,7 @@ object AudioMonitor {
             PlaybackOrigin.IDLE -> context.getString(R.string.origin_idle)
             PlaybackOrigin.SANDBOX -> context.getString(
                 R.string.origin_sandbox,
-                activeAppName.ifBlank { activePkg.ifBlank { "Sandbox" } }
+                activeAppName.ifBlank { activePkg.ifBlank { context.getString(R.string.origin_sandbox_fallback) } }
             )
             PlaybackOrigin.EXTERNAL -> {
                 if (activeAppName.isNotBlank()) {

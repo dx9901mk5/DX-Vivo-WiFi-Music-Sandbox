@@ -1487,7 +1487,7 @@ public class BlackBoxCore extends ClientConfiguration {
     private void initNotificationManager() {
         NotificationManager nm = (NotificationManager) BlackBoxCore.getContext().getSystemService(Context.NOTIFICATION_SERVICE);
         String CHANNEL_ONE_ID = BlackBoxCore.getContext().getPackageName() + ".blackbox_core";
-        String CHANNEL_ONE_NAME = "blackbox_core";
+        String CHANNEL_ONE_NAME = BlackBoxCore.getContext().getString(top.niunaijun.blackbox.R.string.bcore_channel_core_name);
         if (BuildCompat.isOreo()) {
             NotificationChannel notificationChannel = new NotificationChannel(CHANNEL_ONE_ID,
                     CHANNEL_ONE_NAME, NotificationManager.IMPORTANCE_HIGH);
@@ -2154,7 +2154,7 @@ public class BlackBoxCore extends ClientConfiguration {
                     
                     new Handler(Looper.getMainLooper()).post(() -> {
                          try {
-                             android.widget.Toast.makeText(getContext(), "Log Upload Failed: " + error, android.widget.Toast.LENGTH_LONG).show();
+                             android.widget.Toast.makeText(getContext(), getContext().getString(top.niunaijun.blackbox.R.string.bcore_log_upload_failed_toast, error), android.widget.Toast.LENGTH_LONG).show();
                          } catch (Exception e) {}
                         if (listener != null) {
                             listener.onFailure(error);
@@ -2174,7 +2174,7 @@ public class BlackBoxCore extends ClientConfiguration {
                             }
                             
                             builder.setSmallIcon(android.R.drawable.stat_notify_error)
-                                   .setContentTitle("BlackBox Log Upload Failed")
+                                   .setContentTitle(getContext().getString(top.niunaijun.blackbox.R.string.bcore_log_upload_failed_title))
                                    .setContentText(error)
                                    .setAutoCancel(true);
                                    
@@ -2185,7 +2185,7 @@ public class BlackBoxCore extends ClientConfiguration {
                     
                      new Handler(Looper.getMainLooper()).post(() -> {
                          try {
-                             android.widget.Toast.makeText(getContext(), "Log Upload Success", android.widget.Toast.LENGTH_SHORT).show();
+                             android.widget.Toast.makeText(getContext(), getContext().getString(top.niunaijun.blackbox.R.string.bcore_log_upload_success_toast), android.widget.Toast.LENGTH_SHORT).show();
                          } catch (Exception e) {}
                          if (listener != null) {
                              listener.onSuccess();
@@ -2205,8 +2205,8 @@ public class BlackBoxCore extends ClientConfiguration {
                             }
 
                             builder.setSmallIcon(android.R.drawable.stat_sys_upload_done)
-                                   .setContentTitle("BlackBox Log Upload")
-                                   .setContentText("Logs sent successfully")
+                                   .setContentTitle(getContext().getString(top.niunaijun.blackbox.R.string.bcore_log_upload_success_title))
+                                   .setContentText(getContext().getString(top.niunaijun.blackbox.R.string.bcore_log_upload_success_text))
                                    .setAutoCancel(true);
 
                             nm.notify(9999, builder.build());

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi Müzik Sandbox</string>
+    <string name="subtitle_host_pkg">Fanqie/Soda Music Lite olarak maskelendi (vivo App Store\'dan YÜKLEMEYİN)</string>
+    <string name="channel_media_player_name">Wi-Fi Müzik Çalma Kontrolleri</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">Rehber</string>
+    <string name="btn_settings">Ayarlar</string>
+    <string name="btn_import_app">+ Sistemden Müzik Uygulaması İçe Aktar</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">Wi-Fi Ses ve SRC Canlı İzleyici</string>
+    <string name="monitor_refresh">Yenile</string>
+    <string name="monitor_shizuku_enable">Shizuku HAL Hassasiyeti</string>
+    <string name="monitor_shizuku_active">HAL Hassasiyeti AÇIK</string>
+    <string name="label_wifi_status">Wi-Fi Kanalı</string>
+    <string name="label_playing_app">Aktif Kaynak</string>
+    <string name="label_source_rate">Kaynak Ses</string>
+    <string name="label_output_rate">Çıkış Sesi</string>
+    <string name="label_src_status">SRC Atlama</string>
+
+    <string name="wifi_active_p2p">Etkin (5GHz Wi-Fi PCM · Aramalar BT AAC)</string>
+    <string name="wifi_active_route">Etkin (Wi-Fi PCM Beyaz Liste · Aramalar BT AAC)</string>
+    <string name="wifi_standby">Beklemede / Bluetooth (Tetiklemek için sandbox içinde çalın)</string>
+    <string name="wifi_switch_off">Kapalı (vivo kulaklık ayarlarından Wi-Fi Ses\'i açın)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">Aktif müzik çalma yok</string>
+    <string name="origin_sandbox">Sandbox içinde: %1$s (Wi-Fi Beyaz Liste)</string>
+    <string name="origin_sandbox_fallback">Sandbox</string>
+    <string name="origin_external_named">Harici uygulama: %1$s (Sandbox dışı oynatma)</string>
+    <string name="origin_external_unnamed">Harici uygulama çalıyor (Uygulama adı için Shizuku\'yu etkinleştirin)</string>
+    <string name="external_warn_title">⚠ Sandbox Dışı Müzik Çalma Algılandı: %1$s</string>
+    <string name="external_warn_unnamed">Harici Uygulama</string>
+    <string name="external_warn_desc">Şu anda sandbox yerine harici sistem uygulamasından çalıyorsunuz; beyaz listede olmayan uygulamalar vivo 5GHz Wi-Fi Ses\'i tetikleyemez.</string>
+    <string name="external_btn_switch_sandbox">Sandbox Kopyasını Aç</string>
+    <string name="external_btn_import_now">Sandbox\'a İçe Aktar</string>
+    <string name="external_btn_grant_detect">Uygulama Adı Algılamayı Aç</string>
+
+    <string name="audio_idle">Boşta (Oynatma bekleniyor)</string>
+    <string name="audio_external_unknown_rate">Harici akış etkin (Tam Hz için Shizuku\'yu açın)</string>
+    <string name="src_bypassed">Atlandı (Doğal Örnekleme Hızı Hizalı)</string>
+    <string name="src_bypassed_spatial">48kHz SRC Atlandı (Doğal Hz · Spatializer AÇIK)</string>
+    <string name="src_resampled">Yeniden örneklendi (%1$s → %2$s)</string>
+    <string name="src_waiting">Oynatma bekleniyor</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">Hızlı Kullanım ve Sandbox Notları</string>
+    <string name="guide_body">⚠ Önemli Maskeleme Uyarısı: Bu sandbox, vivo\'nun en yüksek Wi-Fi Ses beyaz liste ayrıcalığını açmak için paket kimliğini \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\" olarak maskeler. Çakışma olmaması için bu uygulamayı vivo App Store\'dan yüklemeyin veya güncellemeyin!\n\n1. İçe Aktar ve Çal: Yüklü bir müzik uygulamasını sandbox\'a kopyalamak için \"+ Sistemden Müzik Uygulaması İçe Aktar\"a dokunun ve vivo 5GHz Wi-Fi Ses için buradan açın.\n\n2. Ayrı Oturum Açma (Google ve Müzik Uygulamaları): Sandbox yalıtılmış depolama kullanır. Önce \"Sistem ve Google Hizmetleri\" bölümünden giriş yapın. Diğer müzik uygulamalarında en yüksek kararlılık için E-posta/Şifre veya sandbox Google hesabını kullanın.\n\n3. Harici Oynatma Uyarısı: Üst izleyici, sandbox dışından müzik çalındığında otomatik uyarır.\n\n4. Müzik Uygulamalarını Güncelleme: Telefonda bir uygulama güncellendiğinde, giriş ve verilerinizi korumak için sandbox menüsünden \"Güncellemeyi Eşitle\"ye dokunun.\n\n5. Ana Ekran Kısayolu (V): Sağ alt köşesinde \"V\" rozeti olan doğrudan kısayol eklemek için \"Kısayol (V)\"ye dokunun (vivo ayarlarından Masaüstü Kısayolu izni verin).\n\n6. Wi-Fi İpuçları: Desteklenen Çin ROM\'lu vivo/iQOO telefonda her iki kulaklığı da takın. Ev 5GHz Wi-Fi için Kanal 149–165 (veya 2.4GHz) önerilir.</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">Sandbox Müzik Uygulamaları (%1$d)</string>
+    <string name="empty_sandbox_hint">Henüz müzik uygulaması içe aktarılmadı.\nYT Music, KKBOX, Spotify, Tidal vb. kopyalamak için aşağıdaki \"+ Sistemden Müzik Uygulaması İçe Aktar\"a dokunun.</string>
+    <string name="btn_play">Çal</string>
+    <string name="btn_open_tool">Aç</string>
+    <string name="btn_shortcut_v">Kısayol (V)</string>
+    <string name="btn_more">Daha fazla</string>
+    <string name="badge_update_available">Güncelleme Mevcut (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ Sistem ve Google Hizmetleri (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ Sistem ve Google Hizmetleri (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">Sandbox içinde Google oturum açma ve Play hizmetleri için gereken arka plan bileşenleri (müzik uygulamalarınızdan ayrı).</string>
+    <string name="btn_google_login">🔑 Google Hesabı Girişi (Sandbox)</string>
+    <string name="btn_enable_gms_first">⚡ Sandbox Google Hizmetlerini Etkinleştir ve Giriş Yap</string>
+    <string name="btn_clean_extra_gms">🧹 Gereksiz Bileşenleri Temizle (%1$d)</string>
+    <string name="clean_extra_gms_done">%1$d gereksiz sistem bileşeni temizlendi.</string>
+    <string name="google_accounts_logged_in">Oturum Açık Sandbox Google Hesabı: %1$s</string>
+    <string name="google_accounts_none">Sandbox içinde henüz oturum açılmış Google hesabı yok</string>
+    <string name="google_login_launching">Sandbox içinde Google girişi açılıyor...</string>
+    <string name="google_login_fail">Sandbox Google Hizmetleri açılamadı: %1$s</string>
+    <string name="microg_dialog_title">Sandbox Google Hizmetleri (microG) Kuruluyor</string>
+    <string name="microg_status_preparing">Sandbox Google Hizmetleri kontrol ediliyor...</string>
+    <string name="microg_status_cleaning_legacy">Uyumsuz eski GMS paketleri temizleniyor...</string>
+    <string name="microg_status_downloading_core">Hafif microG indiriliyor... %1$d%%</string>
+    <string name="microg_status_downloading_companion">Sandbox Play Companion indiriliyor... %1$d%%</string>
+    <string name="microg_status_installing">microG yükleniyor ve Google imza taklidi etkinleştiriliyor...</string>
+    <string name="microg_manage_title">Sandbox Google Hesabını Yönet</string>
+    <string name="microg_opt_add_account">➕ Google Hesabı Ekle / Giriş Yap</string>
+    <string name="microg_opt_open_settings">⚙ microG Ayarlarını ve Öz Denetimi Aç</string>
+    <string name="microg_error_install_failed">microG kurulumu başarısız oldu</string>
+    <string name="microg_error_login_not_registered">Kurulumdan sonra microG giriş bileşeni kaydedilmedi</string>
+    <string name="microg_error_incomplete_download">Eksik indirme (%1$d bayt)</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">Sistem Uygulamasından Güncellemeyi Eşitle</string>
+    <string name="menu_stop_app">Durmaya Zorla</string>
+    <string name="menu_clear_data">Sandbox Verilerini Temizle</string>
+    <string name="menu_remove_app">Sandbox\'tan Kaldır</string>
+
+    <string name="shortcut_dialog_title">Ana Ekran Kısayolu Oluştur (V)</string>
+    <string name="shortcut_dialog_hint">Kısayol Adı</string>
+    <string name="shortcut_dialog_desc">Orijinal simgenin sağ alt köşesine \"V\" rozeti ekleyerek doğrudan kısayol oluşturur. Görünmezse vivo Ayarlarından \"Masaüstü Kısayolu\" iznini verin.</string>
+    <string name="shortcut_created_toast">\"%1$s\" kısayolu istendi! Ana ekranınızı kontrol edin.</string>
+    <string name="shortcut_not_supported">Başlatıcı sabitlenmiş kısayolları desteklemiyor.</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">Yüklü Uygulamayı Sandbox\'a İçe Aktar</string>
+    <string name="picker_search_hint">Uygulama adı veya paket ara...</string>
+    <string name="picker_show_system">Sistem / müzik dışı bileşenleri göster</string>
+    <string name="picker_btn_apk_file">📁 Yerel .APK Dosyası İçe Aktar (örn. Yamalı YT Music)</string>
+    <string name="picker_tag_imported">İçe Aktarıldı (Güncellemek için dokunun)</string>
+    <string name="picker_importing">\"%1$s\" sandbox\'a kopyalanıyor...</string>
+    <string name="picker_import_ok">\"%1$s\" içe aktarıldı / güncellendi!</string>
+    <string name="picker_import_fail">İçe aktarma başarısız: %1$s</string>
+    <string name="launching_app">%1$s başlatılıyor...</string>
+    <string name="launch_failed">%1$s başlatılamadı</string>
+    <string name="clear_confirm_msg">Sandbox içindeki \"%1$s\" için tüm giriş ve önbellek verileri temizlensin mi?</string>
+    <string name="remove_confirm_msg">\"%1$s\" sandbox\'tan kaldırılsın mı?</string>
+    <string name="action_done">Bitti</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_confirm">Onayla</string>
+    <string name="action_open_settings">Uygulama İzinleri</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">Bilinmeyen hata</string>
+    <string name="error_generic">İşlem başarısız</string>
+    <string name="error_network">Ağ hatası</string>
+    <string name="error_microg_setup">microG kurulum hatası</string>
+    <string name="error_microg_login_ui">Google giriş ekranı</string>
+    <string name="error_microg_ui">microG ayar arayüzü</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">Ayarlar ve Hakkında</string>
+    <string name="pref_language">Dil / Language</string>
+    <string name="lang_system">Sistem Varsayılanı</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">Sandbox Google Hizmetleri (GMS)</string>
+    <string name="pref_gms_desc">Google girişi gerektiren uygulamaların ayrı oturum açabilmesi için sandbox içinde Google Play Hizmetlerini etkinleştirin.</string>
+    <string name="gms_installing">Sandbox Google Hizmetleri yapılandırılıyor...</string>
+    <string name="gms_enabled_toast">Sandbox Google Hizmetleri etkinleştirildi</string>
+    <string name="gms_disabled_toast">Sandbox Google Hizmetleri devre dışı bırakıldı</string>
+
+    <string name="pref_notif_detect">Kesin Harici Oynatıcı Algılama (MediaSession)</string>
+    <string name="pref_notif_detect_on">Bildirim / MediaSession erişimi verildi</string>
+    <string name="pref_notif_detect_off">Shizuku olmadan harici oynatıcı adlarını göstermek için Bildirim Erişimi izni verin</string>
+
+    <string name="pref_auto_update_switch">Başlangıçta güncellemeleri otomatik kontrol et</string>
+    <string name="pref_shizuku_granted">✅ Shizuku HAL İzleyici: İzin Verildi</string>
+    <string name="pref_shizuku_request">⚡ Shizuku İzni Ver (HAL İzleyici)</string>
+    <string name="pref_shizuku_start_app">⚙ İzin Vermek İçin Shizuku\'yu Aç (İsteğe Bağlı)</string>
+    <string name="shizuku_granted_toast">Shizuku zaten izinli ve etkin!</string>
+    <string name="shizuku_not_running_toast">Shizuku hizmeti henüz çalışmıyor. Shizuku uygulamasından başlatın (Wi-Fi oynatma için isteğe bağlıdır).</string>
+    <string name="pref_check_update_now">Şimdi Güncellemeleri Kontrol Et (GitHub)</string>
+    <string name="update_checking">GitHub Sürümleri kontrol ediliyor...</string>
+    <string name="update_latest_toast">En son sürümü kullanıyorsunuz (v%1$s).</string>
+    <string name="update_found_title">Yeni Sürüm Mevcut: %1$s</string>
+    <string name="update_default_changelog">Hata düzeltmeleri ve kararlılık iyileştirmeleri.</string>
+    <string name="update_btn_download">İndir ve Yükle</string>
+    <string name="update_btn_download_shizuku">İndir ve Sessiz Yükle (Shizuku)</string>
+    <string name="update_downloading">Güncelleme indiriliyor (%1$d%%)...</string>
+    <string name="update_shizuku_installing">Shizuku ile sessizce yükleniyor... Uygulama otomatik olarak yeniden başlayacak.</string>
+    <string name="update_shizuku_fallback">Shizuku sessiz kurulum başarısız (%1$s), sistem yükleyicisine geçiliyor.</string>
+    <string name="update_error">Güncelleme kontrolü başarısız: %1$s</string>
+    <string name="update_error_no_apk">Son sürümde APK dosyası bulunamadı</string>
+    <string name="update_error_download_failed">İndirme başarısız</string>
+    <string name="update_error_shizuku_not_granted">Shizuku izni verilmedi</string>
+    <string name="update_error_apk_empty">İndirilen APK dosyası boş</string>
+    <string name="update_error_install_create">Kurulum oturumu oluşturulamadı: %1$s</string>
+    <string name="update_error_install_write">Kurulum paketi yazılamadı: %1$s</string>
+    <string name="update_error_install_intent">Sistem yükleyicisi açılamadı</string>
+
+    <string name="about_title">Geliştirici Hakkında</string>
+    <string name="about_body">Geliştirici: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\nProje: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nİletişim: dx9901mk5@gmail.com\n\nvivo TWS 5 Pro ve OriginOS Wi-Fi Audio (xPlay) kullanan odyofiller için DX Ecosystem tarafından bağımsız olarak geliştirildi. Sorunsuz OTA güncellemeleri için sabit sürüm imzası etkindir. Sanallaştırma çekirdeği açık kaynaklı BlackBox Bcore (Apache-2.0) tabanlıdır.</string>
+    <string name="about_version_line">Sürüm: v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">Sabit Sertifika SHA-256: %1$s...</string>
+    <string name="btn_open_github">GitHub\'ı Aç</string>
+</resources>

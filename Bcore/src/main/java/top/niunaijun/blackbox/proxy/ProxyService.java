@@ -205,7 +205,7 @@ public class ProxyService extends Service {
             return mCachedAppLabel;
         }
         String vPkg = BActivityThread.getAppPackageName();
-        if (vPkg == null || vPkg.isEmpty()) return "DX Wi-Fi 音樂沙盒";
+        if (vPkg == null || vPkg.isEmpty()) return getString(top.niunaijun.blackbox.R.string.bcore_daemon_notif_title);
         try {
             android.content.pm.ApplicationInfo ai = BlackBoxCore.getBPackageManager().getApplicationInfo(vPkg, 0, BActivityThread.getUserId());
             if (ai != null) {
@@ -268,8 +268,8 @@ public class ProxyService extends Service {
                 });
             }
             mMediaSession.setMetadata(new MediaMetadata.Builder()
-                    .putString(MediaMetadata.METADATA_KEY_TITLE, title != null ? title : (appLabel + " (Wi-Fi 無損沙盒)"))
-                    .putString(MediaMetadata.METADATA_KEY_ARTIST, artist != null ? artist : "DX Wi-Fi 音樂沙盒 · vivo xPlay")
+                    .putString(MediaMetadata.METADATA_KEY_TITLE, title != null ? title : getString(top.niunaijun.blackbox.R.string.bcore_media_meta_title, appLabel))
+                    .putString(MediaMetadata.METADATA_KEY_ARTIST, artist != null ? artist : getString(top.niunaijun.blackbox.R.string.bcore_media_meta_artist))
                     .build());
             mMediaSession.setPlaybackState(new PlaybackState.Builder()
                     .setActions(PlaybackState.ACTION_PLAY
@@ -347,20 +347,20 @@ public class ProxyService extends Service {
                     ? new Notification.Builder(this, MEDIA_CHANNEL_ID)
                     : new Notification.Builder(this);
 
-            String notifTitle = appLabel + " · Wi-Fi 串流中";
+            String notifTitle = getString(top.niunaijun.blackbox.R.string.bcore_media_notif_title, appLabel);
             String notifText;
             if (sourceTitle != null && !sourceTitle.isEmpty()) {
                 notifText = (sourceText != null && !sourceText.isEmpty())
                         ? (sourceTitle + " — " + sourceText)
                         : sourceTitle;
             } else {
-                notifText = "DX Wi-Fi 音樂沙盒 · 息屏保活中";
+                notifText = getString(top.niunaijun.blackbox.R.string.bcore_media_notif_keepalive);
             }
 
             nb.setSmallIcon(smallIcon)
                     .setContentTitle(notifTitle)
                     .setContentText(notifText)
-                    .setSubText("DX Wi-Fi 音樂沙盒")
+                    .setSubText(getString(top.niunaijun.blackbox.R.string.bcore_daemon_notif_title))
                     .setOngoing(true)
                     .setVisibility(Notification.VISIBILITY_PUBLIC)
                     .setCategory(Notification.CATEGORY_TRANSPORT);

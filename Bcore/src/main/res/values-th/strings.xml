@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">ไอคอนแอป</string>
+
+    <string name="bcore_daemon_channel_name">บริการพื้นหลัง DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_channel_desc">ช่วยให้แซนด์บ็อกซ์และบริการเสียง Wi-Fi ทำงานได้อย่างเสถียร</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_notif_text">บริการแซนด์บ็อกซ์เสียง Wi-Fi แบบไม่สูญเสียคุณภาพกำลังทำงาน</string>
+
+    <string name="bcore_media_meta_title">%1$s (แซนด์บ็อกซ์ Wi-Fi Lossless)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi Music Sandbox · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · สตรีมมิ่ง Wi-Fi</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi Music Sandbox · คงการทำงานเมื่อปิดหน้าจอ</string>
+    <string name="bcore_media_default_title">YouTube Music · สตรีมมิ่ง Wi-Fi</string>
+    <string name="bcore_media_action_prev">ก่อนหน้า</string>
+    <string name="bcore_media_action_play_pause">เล่นหรือหยุดชั่วคราว</string>
+    <string name="bcore_media_action_next">ถัดไป</string>
+
+    <string name="bcore_channel_app_name">การแจ้งเตือนแอปในแซนด์บ็อกซ์</string>
+    <string name="bcore_channel_core_name">บริการหลักของแซนด์บ็อกซ์</string>
+
+    <string name="bcore_log_upload_failed_toast">อัปโหลดบันทึกไม่สำเร็จ: %1$s</string>
+    <string name="bcore_log_upload_failed_title">อัปโหลดบันทึกไม่สำเร็จ</string>
+    <string name="bcore_log_upload_success_toast">อัปโหลดบันทึกสำเร็จ</string>
+    <string name="bcore_log_upload_success_title">อัปโหลดบันทึก</string>
+    <string name="bcore_log_upload_success_text">ส่งบันทึกเรียบร้อยแล้ว</string>
+
+    <string name="bcore_vpn_channel_name">บริการ VPN แซนด์บ็อกซ์</string>
+    <string name="bcore_vpn_channel_desc">บริการ VPN สำหรับการเข้าถึงเครือข่ายของแซนด์บ็อกซ์</string>
+    <string name="bcore_vpn_notif_title">VPN แซนด์บ็อกซ์ทำงานอยู่</string>
+    <string name="bcore_vpn_notif_text">กำลังจัดการการเข้าถึงเครือข่ายสำหรับแอปในแซนด์บ็อกซ์</string>
+
+    <string name="bcore_xiaomi_main_channel_name">แกนแซนด์บ็อกซ์</string>
+    <string name="bcore_xiaomi_main_channel_desc">การแจ้งเตือนการทำงานหลักของแซนด์บ็อกซ์</string>
+    <string name="bcore_xiaomi_bg_channel_name">พื้นหลังแซนด์บ็อกซ์</string>
+    <string name="bcore_xiaomi_bg_channel_desc">การแจ้งเตือนบริการพื้นหลัง</string>
+</resources>

@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">DX Wi-Fi Music Sandbox</string>
     <string name="subtitle_host_pkg">Disguised as Fanqie/Soda Music Lite (Do NOT install it from vivo App Store)</string>
+    <string name="channel_media_player_name">Wi-Fi Music Playback Controls</string>
 
     <!-- Top Actions -->
     <string name="btn_guide">Guide</string>
@@ -27,6 +28,7 @@
     <!-- Active Playback Origin Detection (Sandbox vs Non-Sandbox) -->
     <string name="origin_idle">No active music playback</string>
     <string name="origin_sandbox">In-Sandbox: %1$s (Wi-Fi Audio Whitelisted)</string>
+    <string name="origin_sandbox_fallback">Sandbox</string>
     <string name="origin_external_named">Non-Sandbox App: %1$s (Outer system playback)</string>
     <string name="origin_external_unnamed">Non-Sandbox App Playing (Enable Shizuku to show app name)</string>
     <string name="external_warn_title">⚠ Non-Sandbox Music Playback Detected: %1$s</string>
@@ -78,6 +80,9 @@
     <string name="microg_manage_title">Manage Sandbox Google Account</string>
     <string name="microg_opt_add_account">➕ Add / Sign in to Google Account</string>
     <string name="microg_opt_open_settings">⚙ Open microG Settings &amp; Self-Check</string>
+    <string name="microg_error_install_failed">microG installation failed</string>
+    <string name="microg_error_login_not_registered">microG Sign-In component not registered after installation</string>
+    <string name="microg_error_incomplete_download">Incomplete download (%1$d bytes)</string>
 
     <!-- App Menu & Dialogs -->
     <string name="menu_sync_update">Sync Update from System App</string>
@@ -109,9 +114,17 @@
     <string name="action_confirm">Confirm</string>
     <string name="action_open_settings">App Permissions</string>
 
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">Unknown error</string>
+    <string name="error_generic">Operation failed</string>
+    <string name="error_network">Network error</string>
+    <string name="error_microg_setup">microG setup error</string>
+    <string name="error_microg_login_ui">Google Sign-In screen</string>
+    <string name="error_microg_ui">microG settings UI</string>
+
     <!-- Settings & Auto Update & About -->
     <string name="settings_title">Settings &amp; About</string>
-    <string name="pref_language">Language / 語言</string>
+    <string name="pref_language">Language</string>
     <string name="lang_system">System Default</string>
     <string name="lang_zh_tw">繁體中文</string>
     <string name="lang_en">English</string>
@@ -136,14 +149,24 @@
     <string name="update_checking">Checking GitHub Releases...</string>
     <string name="update_latest_toast">You are on the latest version (v%1$s).</string>
     <string name="update_found_title">New Version Available: %1$s</string>
+    <string name="update_default_changelog">Bug fixes and stability improvements.</string>
     <string name="update_btn_download">Download &amp; Install</string>
     <string name="update_btn_download_shizuku">Download &amp; Silent Install (Shizuku)</string>
     <string name="update_downloading">Downloading update (%1$d%%)...</string>
     <string name="update_shizuku_installing">Installing silently via Shizuku... App will restart automatically.</string>
     <string name="update_shizuku_fallback">Shizuku silent install failed (%1$s), switching to system installer.</string>
     <string name="update_error">Update check failed: %1$s</string>
+    <string name="update_error_no_apk">No APK asset in latest release</string>
+    <string name="update_error_download_failed">Download failed</string>
+    <string name="update_error_shizuku_not_granted">Shizuku permission not granted</string>
+    <string name="update_error_apk_empty">Downloaded APK file is empty</string>
+    <string name="update_error_install_create">Install session creation failed: %1$s</string>
+    <string name="update_error_install_write">Install package write failed: %1$s</string>
+    <string name="update_error_install_intent">Unable to open system installer</string>
 
-    <string name="about_title">About Developer / 關於我</string>
+    <string name="about_title">About Developer</string>
     <string name="about_body">Developer: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\nProject: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nContact: dx9901mk5@gmail.com\n\nIndependently crafted by DX Ecosystem for audiophiles using vivo TWS 5 Pro &amp; OriginOS Wi-Fi Audio (xPlay). Fixed release signature enabled for seamless OTA updates. Virtualization core powered by open-source BlackBox Bcore (Apache-2.0).</string>
+    <string name="about_version_line">Version: v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">Fixed Cert SHA-256: %1$s...</string>
     <string name="btn_open_github">Open GitHub</string>
 </resources>

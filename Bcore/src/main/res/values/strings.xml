@@ -1,5 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="black_box_service_name">:black</string>
-    <string name="app_icon">default icon</string>
+    <string name="black_box_service_name" translatable="false">:black</string>
+    <string name="app_icon">App icon</string>
+
+    <string name="bcore_daemon_channel_name">DX Wi-Fi Music Sandbox Background Service</string>
+    <string name="bcore_daemon_channel_desc">Keeps sandbox and Wi-Fi audio services running smoothly</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_notif_text">Wi-Fi lossless audio sandbox service is running</string>
+
+    <string name="bcore_media_meta_title">%1$s (Wi-Fi Lossless Sandbox)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi Music Sandbox · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Wi-Fi Streaming</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi Music Sandbox · Screen-Off Keep-Alive</string>
+    <string name="bcore_media_default_title">YouTube Music · Wi-Fi Streaming</string>
+    <string name="bcore_media_action_prev">Previous</string>
+    <string name="bcore_media_action_play_pause">Play or Pause</string>
+    <string name="bcore_media_action_next">Next</string>
+
+    <string name="bcore_channel_app_name">Sandbox App Notifications</string>
+    <string name="bcore_channel_core_name">Sandbox Core Service</string>
+
+    <string name="bcore_log_upload_failed_toast">Log upload failed: %1$s</string>
+    <string name="bcore_log_upload_failed_title">Log Upload Failed</string>
+    <string name="bcore_log_upload_success_toast">Log upload succeeded</string>
+    <string name="bcore_log_upload_success_title">Log Upload</string>
+    <string name="bcore_log_upload_success_text">Logs sent successfully</string>
+
+    <string name="bcore_vpn_channel_name">Sandbox VPN Service</string>
+    <string name="bcore_vpn_channel_desc">VPN service for sandbox network access</string>
+    <string name="bcore_vpn_notif_title">Sandbox VPN Active</string>
+    <string name="bcore_vpn_notif_text">Managing network access for sandboxed apps</string>
+
+    <string name="bcore_xiaomi_main_channel_name">Sandbox Core</string>
+    <string name="bcore_xiaomi_main_channel_desc">Core sandbox functionality notifications</string>
+    <string name="bcore_xiaomi_bg_channel_name">Sandbox Background</string>
+    <string name="bcore_xiaomi_bg_channel_desc">Background service notifications</string>
 </resources>

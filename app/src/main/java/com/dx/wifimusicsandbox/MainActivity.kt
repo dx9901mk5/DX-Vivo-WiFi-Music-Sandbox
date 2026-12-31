@@ -37,8 +37,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -521,6 +519,7 @@ class MainActivity : AppCompatActivity() {
             text = label
             setTextColor(Color.parseColor("#94A3B8"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
+            setPaddingRelative(0, 0, dp(8), 0)
             layoutParams = LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT)
         })
         val valView = TextView(this).apply {
@@ -796,7 +795,7 @@ class MainActivity : AppCompatActivity() {
 
             val infoCol = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(dp(12), 0, dp(8), 0)
+                setPaddingRelative(dp(12), 0, dp(8), 0)
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             infoCol.addView(TextView(this).apply {
@@ -966,7 +965,7 @@ class MainActivity : AppCompatActivity() {
 
             val col = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(dp(10), 0, dp(8), 0)
+                setPaddingRelative(dp(10), 0, dp(8), 0)
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             col.addView(TextView(this).apply {
@@ -978,7 +977,7 @@ class MainActivity : AppCompatActivity() {
                 ellipsize = TextUtils.TruncateAt.END
             })
             col.addView(TextView(this).apply {
-                text = "${item.packageName} · v${item.sandboxVersionName}"
+                text = "${item.packageName} · ${getString(R.string.ver_format, item.sandboxVersionName)}"
                 setTextColor(Color.parseColor("#64748B"))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f)
                 maxLines = 1
@@ -1002,7 +1001,7 @@ class MainActivity : AppCompatActivity() {
                 text = "⋮"
                 setTextColor(Color.parseColor("#94A3B8"))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-                setPadding(dp(10), dp(4), dp(6), dp(4))
+                setPaddingRelative(dp(10), dp(4), dp(6), dp(4))
                 setOnClickListener { v -> showAppItemMenu(v, item) }
             })
 
@@ -1029,7 +1028,7 @@ class MainActivity : AppCompatActivity() {
             val tv = TextView(this).apply {
                 text = getString(R.string.microg_status_preparing)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
-                setPadding(dp(14), 0, 0, 0)
+                setPaddingRelative(dp(14), 0, 0, 0)
             }
             statusTv = tv
             wrap.addView(bar)
@@ -1059,7 +1058,7 @@ class MainActivity : AppCompatActivity() {
             setupResult.onFailure { err ->
                 Toast.makeText(
                     this@MainActivity,
-                    getString(R.string.google_login_fail, err.message ?: "microG setup error"),
+                    getString(R.string.google_login_fail, err.message ?: getString(R.string.error_microg_setup)),
                     Toast.LENGTH_LONG
                 ).show()
                 return@launch
@@ -1083,7 +1082,7 @@ class MainActivity : AppCompatActivity() {
                 if (!ok) {
                     Toast.makeText(
                         this@MainActivity,
-                        getString(R.string.google_login_fail, "LoginActivity"),
+                        getString(R.string.google_login_fail, getString(R.string.error_microg_login_ui)),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -1104,7 +1103,7 @@ class MainActivity : AppCompatActivity() {
                             if (!ok) {
                                 Toast.makeText(
                                     this@MainActivity,
-                                    getString(R.string.google_login_fail, "microG UI"),
+                                    getString(R.string.google_login_fail, getString(R.string.error_microg_ui)),
                                     Toast.LENGTH_LONG
                                 ).show()
                             }
@@ -1208,14 +1207,14 @@ class MainActivity : AppCompatActivity() {
                 } else {
                     Toast.makeText(
                         this@MainActivity,
-                        getString(R.string.picker_import_fail, ir.msg ?: "Unknown"),
+                        getString(R.string.picker_import_fail, ir.msg ?: getString(R.string.error_unknown)),
                         Toast.LENGTH_LONG
                     ).show()
                 }
             }.onFailure { err ->
                 Toast.makeText(
                     this@MainActivity,
-                    getString(R.string.picker_import_fail, err.message ?: "Error"),
+                    getString(R.string.picker_import_fail, err.message ?: getString(R.string.error_generic)),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -1246,14 +1245,14 @@ class MainActivity : AppCompatActivity() {
                 } else {
                     Toast.makeText(
                         this@MainActivity,
-                        getString(R.string.picker_import_fail, ir.msg ?: "Unknown"),
+                        getString(R.string.picker_import_fail, ir.msg ?: getString(R.string.error_unknown)),
                         Toast.LENGTH_LONG
                     ).show()
                 }
             }.onFailure { err ->
                 Toast.makeText(
                     this@MainActivity,
-                    getString(R.string.picker_import_fail, err.message ?: "Error"),
+                    getString(R.string.picker_import_fail, err.message ?: getString(R.string.error_generic)),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -1427,7 +1426,7 @@ class MainActivity : AppCompatActivity() {
             }
             val col = LinearLayout(parent.context).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(dp(12), 0, 0, 0)
+                setPaddingRelative(dp(12), 0, 0, 0)
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             val t1 = TextView(parent.context).apply {
@@ -1456,7 +1455,7 @@ class MainActivity : AppCompatActivity() {
             holder.icon.setImageDrawable(item.icon)
             holder.title.text = if (item.isMusicLikely) "🎵 ${item.label}" else item.label
             val status = if (item.alreadyImported) " · ${getString(R.string.picker_tag_imported)}" else ""
-            holder.sub.text = "${item.packageName} (v${item.versionName})$status"
+            holder.sub.text = "${item.packageName} (${getString(R.string.ver_format, item.versionName)})$status"
             holder.root.setOnClickListener { onClick(item) }
         }
     }
@@ -1477,14 +1476,9 @@ class MainActivity : AppCompatActivity() {
         }
         scroll.addView(container)
 
-        // 1. Language selector
-        val sp = getSharedPreferences(SandboxApp.PREFS_SETTINGS, Context.MODE_PRIVATE)
-        val curLang = sp.getString("app_lang", "system") ?: "system"
-        val langLabel = when (curLang) {
-            "zh-TW" -> getString(R.string.lang_zh_tw)
-            "en" -> getString(R.string.lang_en)
-            else -> getString(R.string.lang_system)
-        }
+        // 1. Language selector (collapsed single row, opens picker on tap)
+        val curLang = AppLanguages.getSavedTag(this)
+        val langLabel = AppLanguages.getDisplayLabel(this, curLang)
         val btnLang = TextView(this).apply {
             text = "${getString(R.string.pref_language)}: $langLabel  ▾"
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f)
@@ -1602,7 +1596,9 @@ class MainActivity : AppCompatActivity() {
             setPadding(0, dp(20), 0, dp(6))
         })
         container.addView(TextView(this).apply {
-            text = "${getString(R.string.about_body)}\n\nVersion: v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\nFixed Cert SHA-256: ${BuildConfig.CERT_SHA256.take(23)}..."
+            text = "${getString(R.string.about_body)}\n\n" +
+                "${getString(R.string.about_version_line, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)}\n" +
+                getString(R.string.about_cert_sha256_line, BuildConfig.CERT_SHA256.take(23))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
             setLineSpacing(0f, 1.2f)
         })
@@ -1639,25 +1635,17 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnLang.setOnClickListener {
-            val options = arrayOf(
-                getString(R.string.lang_system),
-                getString(R.string.lang_zh_tw),
-                getString(R.string.lang_en)
-            )
-            val codes = arrayOf("system", "zh-TW", "en")
+            val (options, codes) = AppLanguages.getPickerEntries(this)
+            val checkedIndex = codes.indexOf(AppLanguages.getSavedTag(this)).coerceAtLeast(0)
             AlertDialog.Builder(this)
                 .setTitle(R.string.pref_language)
-                .setItems(options) { _, which ->
+                .setSingleChoiceItems(options, checkedIndex) { langDlg, which ->
                     val chosen = codes[which]
-                    sp.edit().putString("app_lang", chosen).apply()
+                    langDlg.dismiss()
                     dlg.dismiss()
-                    val loc = when (chosen) {
-                        "zh-TW" -> LocaleListCompat.forLanguageTags("zh-TW")
-                        "en" -> LocaleListCompat.forLanguageTags("en")
-                        else -> LocaleListCompat.getEmptyLocaleList()
-                    }
-                    AppCompatDelegate.setApplicationLocales(loc)
+                    AppLanguages.saveAndApply(this, chosen)
                 }
+                .setNegativeButton(R.string.action_cancel, null)
                 .show()
         }
 

@@ -107,6 +107,7 @@ object MicroGInstaller {
 
             if (needGmsDownload) {
                 downloadFileWithProgress(
+                    context = context,
                     urlStr = gmsUrl,
                     destFile = gmsApk,
                     minBytes = MIN_VALID_GMS_BYTES
@@ -117,6 +118,7 @@ object MicroGInstaller {
 
             if (needVendingDownload) {
                 downloadFileWithProgress(
+                    context = context,
                     urlStr = vendingUrl,
                     destFile = vendingApk,
                     minBytes = MIN_VALID_VENDING_BYTES
@@ -129,14 +131,14 @@ object MicroGInstaller {
             onStatus(context.getString(R.string.microg_status_installing))
             val gmsRes = core.installPackageAsUser(gmsApk, userId)
             if (!gmsRes.success) {
-                throw IllegalStateException(gmsRes.msg ?: "microG install failed")
+                throw IllegalStateException(gmsRes.msg ?: context.getString(R.string.microg_error_install_failed))
             }
             if (vendingApk.exists() && vendingApk.length() >= MIN_VALID_VENDING_BYTES) {
                 runCatching { core.installPackageAsUser(vendingApk, userId) }
             }
 
             if (!isMicroGInstalled(userId)) {
-                throw IllegalStateException("microG LoginActivity not registered after install")
+                throw IllegalStateException(context.getString(R.string.microg_error_login_not_registered))
             }
         }
     }
@@ -186,6 +188,7 @@ object MicroGInstaller {
     }
 
     private fun downloadFileWithProgress(
+        context: Context,
         urlStr: String,
         destFile: File,
         minBytes: Long,
@@ -228,8 +231,9 @@ object MicroGInstaller {
         }
 
         if (tmpFile.length() < minBytes) {
+            val bytes = tmpFile.length()
             tmpFile.delete()
-            throw IllegalStateException("Incomplete download (${tmpFile.length()} bytes)")
+            throw IllegalStateException(context.getString(R.string.microg_error_incomplete_download, bytes))
         }
         if (destFile.exists()) destFile.delete()
         if (!tmpFile.renameTo(destFile)) {

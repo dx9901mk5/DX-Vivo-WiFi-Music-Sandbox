@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">Icono de la app</string>
+
+    <string name="bcore_daemon_channel_name">Servicio en segundo plano de DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_channel_desc">Mantiene estables el sandbox y los servicios de audio Wi-Fi</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_notif_text">Servicio de audio Wi-Fi sin pérdida en ejecución</string>
+
+    <string name="bcore_media_meta_title">%1$s (Sandbox Wi-Fi sin pérdida)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi Music Sandbox · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Transmisión Wi-Fi</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi Music Sandbox · Activo con pantalla apagada</string>
+    <string name="bcore_media_default_title">YouTube Music · Transmisión Wi-Fi</string>
+    <string name="bcore_media_action_prev">Anterior</string>
+    <string name="bcore_media_action_play_pause">Reproducir o pausar</string>
+    <string name="bcore_media_action_next">Siguiente</string>
+
+    <string name="bcore_channel_app_name">Notificaciones de apps del sandbox</string>
+    <string name="bcore_channel_core_name">Servicio principal del sandbox</string>
+
+    <string name="bcore_log_upload_failed_toast">Error al subir registros: %1$s</string>
+    <string name="bcore_log_upload_failed_title">Error al subir registros</string>
+    <string name="bcore_log_upload_success_toast">Registros subidos correctamente</string>
+    <string name="bcore_log_upload_success_title">Subida de registros</string>
+    <string name="bcore_log_upload_success_text">Registros enviados correctamente</string>
+
+    <string name="bcore_vpn_channel_name">Servicio VPN del sandbox</string>
+    <string name="bcore_vpn_channel_desc">Servicio VPN para el acceso de red del sandbox</string>
+    <string name="bcore_vpn_notif_title">VPN del sandbox activo</string>
+    <string name="bcore_vpn_notif_text">Gestionando el acceso de red para apps del sandbox</string>
+
+    <string name="bcore_xiaomi_main_channel_name">Núcleo del sandbox</string>
+    <string name="bcore_xiaomi_main_channel_desc">Notificaciones de funciones principales del sandbox</string>
+    <string name="bcore_xiaomi_bg_channel_name">Segundo plano del sandbox</string>
+    <string name="bcore_xiaomi_bg_channel_desc">Notificaciones del servicio en segundo plano</string>
+</resources>

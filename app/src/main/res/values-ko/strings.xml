@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi 음악 샌드박스</string>
+    <string name="subtitle_host_pkg">Fanqie/Soda Music Lite로 위장됨 (vivo 앱 스토어에서 설치 금지)</string>
+    <string name="channel_media_player_name">Wi-Fi 음악 재생 컨트롤</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">안내</string>
+    <string name="btn_settings">설정</string>
+    <string name="btn_import_app">+ 시스템에서 음악 앱 가져오기</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">Wi-Fi 오디오 &amp; SRC 실시간 모니터</string>
+    <string name="monitor_refresh">새로고침</string>
+    <string name="monitor_shizuku_enable">Shizuku HAL 정밀 감지</string>
+    <string name="monitor_shizuku_active">HAL 정밀 감지 켜짐</string>
+    <string name="label_wifi_status">Wi-Fi 채널</string>
+    <string name="label_playing_app">활성 소스</string>
+    <string name="label_source_rate">원본 오디오</string>
+    <string name="label_output_rate">출력 오디오</string>
+    <string name="label_src_status">SRC 우회</string>
+
+    <string name="wifi_active_p2p">활성화됨 (5GHz Wi-Fi PCM · 통화는 BT AAC 전환)</string>
+    <string name="wifi_active_route">활성화됨 (Wi-Fi PCM 화이트리스트 · 통화는 BT AAC 전환)</string>
+    <string name="wifi_standby">대기 / 블루투스 (샌드박스 내 재생 시 자동 전환)</string>
+    <string name="wifi_switch_off">비활성화됨 (vivo 이어버드 설정에서 Wi-Fi 오디오 켜기)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">재생 중인 음악 없음</string>
+    <string name="origin_sandbox">샌드박스 재생: %1$s (Wi-Fi 화이트리스트 적용)</string>
+    <string name="origin_sandbox_fallback">샌드박스</string>
+    <string name="origin_external_named">외부 앱 재생: %1$s (호스트 시스템 직접 재생)</string>
+    <string name="origin_external_unnamed">외부 앱 오디오 재생 감지 (Shizuku 활성화 시 앱 이름 표시)</string>
+    <string name="external_warn_title">⚠ 샌드박스 외부 음악 재생 감지: %1$s</string>
+    <string name="external_warn_unnamed">외부 앱</string>
+    <string name="external_warn_desc">현재 샌드박스가 아닌 외부 시스템 앱에서 재생 중이므로, 화이트리스트에 없는 앱은 vivo 5GHz Wi-Fi 오디오를 사용할 수 없습니다.</string>
+    <string name="external_btn_switch_sandbox">샌드박스 버전 열기</string>
+    <string name="external_btn_import_now">샌드박스로 가져오기</string>
+    <string name="external_btn_grant_detect">앱 이름 감지 허용</string>
+
+    <string name="audio_idle">유휴 상태 (재생 대기 중)</string>
+    <string name="audio_external_unknown_rate">외부 스트림 활성 (정확한 Hz는 Shizuku 필요)</string>
+    <string name="src_bypassed">우회됨 (네이티브 샘플레이트 일치)</string>
+    <string name="src_bypassed_spatial">48kHz SRC 우회 (네이티브 Hz · Spatializer 켜짐)</string>
+    <string name="src_resampled">리샘플링됨 (%1$s → %2$s)</string>
+    <string name="src_waiting">재생 감지 대기 중</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">빠른 사용법 및 샌드박스 안내</string>
+    <string name="guide_body">⚠ 중요 위장 안내: 이 샌드박스는 vivo 최상위 Wi-Fi 오디오 화이트리스트 권한을 얻기 위해 패키지 ID를 \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\"로 위장합니다. 충돌을 피하려면 vivo 앱 스토어에서 해당 앱을 설치하거나 업데이트하지 마세요!\n\n1. 가져오기 및 재생: 하단의 \"+ 시스템에서 음악 앱 가져오기\"를 눌러 설치된 음악 앱을 샌드박스로 복사한 뒤 실행하면 vivo 5GHz Wi-Fi 오디오로 출력됩니다.\n\n2. 별도 로그인 (Google 및 음악 앱): 샌드박스는 독립 저장소를 사용합니다. 먼저 하단의 \"시스템 및 Google 서비스\" 영역에서 Google 계정에 로그인하세요. 다른 음악 앱은 이메일/비밀번호 또는 샌드박스 Google 계정 로그인이 가장 안정적입니다.\n\n3. 외부 재생 경고: 상단 모니터가 샌드박스 외부 음악 앱 재생을 자동 감지해 알려줍니다.\n\n4. 음악 앱 업데이트: 기기에서 음악 앱을 업데이트한 후 샌드박스에서 해당 앱 메뉴의 \"동기화 업데이트\"를 누르면 로그인과 데이터를 유지한 채 업그레이드됩니다.\n\n5. 홈 화면 바로가기 (V): 각 앱의 \"바로가기 (V)\"를 누르면 오른쪽 하단에 \"V\" 배지가 표시된 직접 실행 아이콘을 만들 수 있습니다 (vivo 설정에서 바로가기 권한 허용 필요).\n\n6. Wi-Fi 팁: 지원되는 중국판 OriginOS vivo/iQOO 기기에서 양쪽 이어버드 착용이 필요합니다. 가정용 5GHz Wi-Fi는 Ch 149–165(또는 2.4GHz)를 권장합니다.</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">샌드박스 음악 앱 (%1$d)</string>
+    <string name="empty_sandbox_hint">가져온 음악 앱이 없습니다.\n아래 \"+ 시스템에서 음악 앱 가져오기\"를 눌러 YT Music, KKBOX, Spotify, Tidal 등을 추가하세요.</string>
+    <string name="btn_play">재생</string>
+    <string name="btn_open_tool">열기</string>
+    <string name="btn_shortcut_v">바로가기 (V)</string>
+    <string name="btn_more">더보기</string>
+    <string name="badge_update_available">업데이트 가능 (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ 시스템 및 Google 서비스 (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ 시스템 및 Google 서비스 (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">샌드박스 내 Google 로그인 및 Play 서비스에 필요한 백그라운드 구성 요소입니다 (음악 앱과 분리됨).</string>
+    <string name="btn_google_login">🔑 Google 계정 로그인 (샌드박스)</string>
+    <string name="btn_enable_gms_first">⚡ 샌드박스 Google 서비스 활성화 및 로그인</string>
+    <string name="btn_clean_extra_gms">🧹 불필요한 구성 요소 정리 (%1$d)</string>
+    <string name="clean_extra_gms_done">불필요한 시스템 구성 요소 %1$d개를 정리했습니다.</string>
+    <string name="google_accounts_logged_in">로그인된 샌드박스 Google 계정: %1$s</string>
+    <string name="google_accounts_none">샌드박스에 로그인된 Google 계정이 없습니다</string>
+    <string name="google_login_launching">샌드박스에서 Google 로그인 화면을 여는 중...</string>
+    <string name="google_login_fail">샌드박스 Google 서비스 열기 실패: %1$s</string>
+    <string name="microg_dialog_title">샌드박스 Google 서비스 (microG) 설정 중</string>
+    <string name="microg_status_preparing">샌드박스 Google 서비스 확인 중...</string>
+    <string name="microg_status_cleaning_legacy">호환되지 않는 구형 GMS 패키지 정리 중...</string>
+    <string name="microg_status_downloading_core">경량 샌드박스 Google 서비스 (microG) 다운로드 중... %1$d%%</string>
+    <string name="microg_status_downloading_companion">샌드박스 Play 컴패니언 다운로드 중... %1$d%%</string>
+    <string name="microg_status_installing">microG 설치 및 Google 서명 스푸핑 활성화 중...</string>
+    <string name="microg_manage_title">샌드박스 Google 계정 관리</string>
+    <string name="microg_opt_add_account">➕ Google 계정 추가 / 로그인</string>
+    <string name="microg_opt_open_settings">⚙ microG 설정 및 자체 점검 열기</string>
+    <string name="microg_error_install_failed">microG 설치 실패</string>
+    <string name="microg_error_login_not_registered">설치 후 microG 로그인 구성 요소가 등록되지 않았습니다</string>
+    <string name="microg_error_incomplete_download">다운로드가 불완전합니다 (%1$d바이트)</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">시스템 앱에서 동기화 업데이트</string>
+    <string name="menu_stop_app">강제 종료</string>
+    <string name="menu_clear_data">샌드박스 데이터 삭제</string>
+    <string name="menu_remove_app">샌드박스에서 제거</string>
+
+    <string name="shortcut_dialog_title">홈 화면 바로가기 만들기 (V)</string>
+    <string name="shortcut_dialog_hint">바로가기 이름</string>
+    <string name="shortcut_dialog_desc">원래 아이콘 오른쪽 하단에 \"V\" 배지가 표시된 바로가기를 추가합니다. 표시되지 않으면 vivo 설정에서 \"데스크톱 바로가기\" 권한을 허용하세요.</string>
+    <string name="shortcut_created_toast">바로가기 \"%1$s\" 생성을 요청했습니다. 홈 화면을 확인하세요.</string>
+    <string name="shortcut_not_supported">현재 런처는 고정 바로가기를 지원하지 않습니다.</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">설치된 앱을 샌드박스로 가져오기</string>
+    <string name="picker_search_hint">앱 이름 또는 패키지 검색...</string>
+    <string name="picker_show_system">시스템 / 비음악 구성 요소 표시</string>
+    <string name="picker_btn_apk_file">📁 로컬 .APK 파일 가져오기 (예: 패치된 YT Music)</string>
+    <string name="picker_tag_imported">가져옴 (눌러서 동기화 업데이트)</string>
+    <string name="picker_importing">\"%1$s\"을(를) 샌드박스로 복사하는 중...</string>
+    <string name="picker_import_ok">\"%1$s\" 가져오기 / 업데이트 완료!</string>
+    <string name="picker_import_fail">가져오기 실패: %1$s</string>
+    <string name="launching_app">%1$s 실행 중...</string>
+    <string name="launch_failed">%1$s 실행 실패</string>
+    <string name="clear_confirm_msg">샌드박스 내 \"%1$s\"의 모든 로그인 및 캐시 데이터를 삭제할까요?</string>
+    <string name="remove_confirm_msg">샌드박스에서 \"%1$s\"을(를) 제거할까요?</string>
+    <string name="action_done">완료</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_confirm">확인</string>
+    <string name="action_open_settings">앱 권한</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">알 수 없는 오류</string>
+    <string name="error_generic">작업 실패</string>
+    <string name="error_network">네트워크 오류</string>
+    <string name="error_microg_setup">microG 설정 오류</string>
+    <string name="error_microg_login_ui">Google 로그인 화면</string>
+    <string name="error_microg_ui">microG 설정 화면</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">설정 및 정보</string>
+    <string name="pref_language">언어 / Language</string>
+    <string name="lang_system">시스템 기본값</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">샌드박스 Google 서비스 (GMS)</string>
+    <string name="pref_gms_desc">Google 로그인이 필요한 앱이 샌드박스 내에서 별도로 로그인할 수 있도록 Google Play 서비스를 활성화합니다.</string>
+    <string name="gms_installing">샌드박스 Google 서비스 구성 중...</string>
+    <string name="gms_enabled_toast">샌드박스 Google 서비스가 활성화되었습니다</string>
+    <string name="gms_disabled_toast">샌드박스 Google 서비스가 비활성화되었습니다</string>
+
+    <string name="pref_notif_detect">외부 플레이어 정확 감지 (알림/미디어 접근)</string>
+    <string name="pref_notif_detect_on">알림 / MediaSession 접근 권한 허용됨</string>
+    <string name="pref_notif_detect_off">알림 접근을 허용하면 Shizuku 없이도 외부 재생 앱 이름을 정확히 표시합니다</string>
+
+    <string name="pref_auto_update_switch">시작 시 업데이트 자동 확인</string>
+    <string name="pref_shizuku_granted">✅ Shizuku HAL 모니터: 허용됨</string>
+    <string name="pref_shizuku_request">⚡ Shizuku 권한 허용 (HAL 모니터)</string>
+    <string name="pref_shizuku_start_app">⚙ Shizuku를 열어 권한 요청 (선택 사항)</string>
+    <string name="shizuku_granted_toast">Shizuku 권한이 이미 허용되어 활성 상태입니다!</string>
+    <string name="shizuku_not_running_toast">Shizuku 서비스가 아직 실행되지 않았습니다. Shizuku 앱에서 시작하세요 (Wi-Fi 재생에는 선택 사항).</string>
+    <string name="pref_check_update_now">지금 업데이트 확인 (GitHub)</string>
+    <string name="update_checking">GitHub Releases 확인 중...</string>
+    <string name="update_latest_toast">최신 버전 (v%1$s)을 사용 중입니다.</string>
+    <string name="update_found_title">새 버전 사용 가능: %1$s</string>
+    <string name="update_default_changelog">버그 수정 및 안정성 개선.</string>
+    <string name="update_btn_download">다운로드 및 설치</string>
+    <string name="update_btn_download_shizuku">다운로드 및 무음 설치 (Shizuku)</string>
+    <string name="update_downloading">업데이트 다운로드 중 (%1$d%%)...</string>
+    <string name="update_shizuku_installing">Shizuku로 무음 설치 중... 완료 후 앱이 자동으로 재시작됩니다.</string>
+    <string name="update_shizuku_fallback">Shizuku 무음 설치 실패 (%1$s), 시스템 설치 프로그램으로 전환합니다.</string>
+    <string name="update_error">업데이트 확인 실패: %1$s</string>
+    <string name="update_error_no_apk">최신 릴리스에 APK 파일이 없습니다</string>
+    <string name="update_error_download_failed">다운로드 실패</string>
+    <string name="update_error_shizuku_not_granted">Shizuku 권한이 허용되지 않았습니다</string>
+    <string name="update_error_apk_empty">다운로드한 APK 파일이 비어 있습니다</string>
+    <string name="update_error_install_create">설치 세션 생성 실패: %1$s</string>
+    <string name="update_error_install_write">설치 패키지 쓰기 실패: %1$s</string>
+    <string name="update_error_install_intent">시스템 설치 프로그램을 열 수 없습니다</string>
+
+    <string name="about_title">개발자 정보</string>
+    <string name="about_body">개발자: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\n프로젝트: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\n문의: dx9901mk5@gmail.com\n\nvivo TWS 5 Pro 및 OriginOS Wi-Fi 오디오(xPlay) 사용자를 위해 DX Ecosystem이 독립 개발했습니다. 원활한 OTA 업데이트를 위한 고정 릴리스 서명이 적용되어 있으며, 가상화 코어는 오픈소스 BlackBox Bcore (Apache-2.0) 기반입니다.</string>
+    <string name="about_version_line">버전: v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">고정 인증서 SHA-256: %1$s...</string>
+    <string name="btn_open_github">GitHub 열기</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">App-Symbol</string>
+
+    <string name="bcore_daemon_channel_name">DX Wi-Fi Musik-Sandbox Hintergrunddienst</string>
+    <string name="bcore_daemon_channel_desc">Hält Sandbox- und Wi-Fi-Audiodienste stabil am Laufen</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi Musik-Sandbox</string>
+    <string name="bcore_daemon_notif_text">Verlustfreier Wi-Fi-Audio-Sandbox-Dienst aktiv</string>
+
+    <string name="bcore_media_meta_title">%1$s (Wi-Fi Lossless Sandbox)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi Musik-Sandbox · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Wi-Fi-Streaming</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi Musik-Sandbox · Bildschirm-Aus-Keep-Alive</string>
+    <string name="bcore_media_default_title">YouTube Music · Wi-Fi-Streaming</string>
+    <string name="bcore_media_action_prev">Vorheriger Titel</string>
+    <string name="bcore_media_action_play_pause">Wiedergabe oder Pause</string>
+    <string name="bcore_media_action_next">Nächster Titel</string>
+
+    <string name="bcore_channel_app_name">Sandbox-App-Benachrichtigungen</string>
+    <string name="bcore_channel_core_name">Sandbox-Kerndienst</string>
+
+    <string name="bcore_log_upload_failed_toast">Protokoll-Upload fehlgeschlagen: %1$s</string>
+    <string name="bcore_log_upload_failed_title">Protokoll-Upload fehlgeschlagen</string>
+    <string name="bcore_log_upload_success_toast">Protokoll erfolgreich hochgeladen</string>
+    <string name="bcore_log_upload_success_title">Protokoll-Upload</string>
+    <string name="bcore_log_upload_success_text">Protokolle erfolgreich gesendet</string>
+
+    <string name="bcore_vpn_channel_name">Sandbox-VPN-Dienst</string>
+    <string name="bcore_vpn_channel_desc">VPN-Dienst für den Netzwerkzugriff der Sandbox</string>
+    <string name="bcore_vpn_notif_title">Sandbox-VPN aktiv</string>
+    <string name="bcore_vpn_notif_text">Verwaltet den Netzwerkzugriff für Sandbox-Apps</string>
+
+    <string name="bcore_xiaomi_main_channel_name">Sandbox-Kern</string>
+    <string name="bcore_xiaomi_main_channel_desc">Benachrichtigungen zu Sandbox-Kernfunktionen</string>
+    <string name="bcore_xiaomi_bg_channel_name">Sandbox-Hintergrund</string>
+    <string name="bcore_xiaomi_bg_channel_desc">Benachrichtigungen für Hintergrunddienste</string>
+</resources>

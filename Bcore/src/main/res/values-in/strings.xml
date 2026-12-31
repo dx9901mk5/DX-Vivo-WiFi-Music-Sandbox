@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_icon">Ikon aplikasi</string>
+
+    <string name="bcore_daemon_channel_name">Layanan Latar Belakang DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_channel_desc">Menjaga sandbox dan layanan audio Wi-Fi tetap berjalan lancar</string>
+    <string name="bcore_daemon_notif_title">DX Wi-Fi Music Sandbox</string>
+    <string name="bcore_daemon_notif_text">Layanan sandbox audio Wi-Fi lossless sedang berjalan</string>
+
+    <string name="bcore_media_meta_title">%1$s (Sandbox Wi-Fi Lossless)</string>
+    <string name="bcore_media_meta_artist">DX Wi-Fi Music Sandbox · vivo xPlay</string>
+    <string name="bcore_media_notif_title">%1$s · Streaming Wi-Fi</string>
+    <string name="bcore_media_notif_keepalive">DX Wi-Fi Music Sandbox · Aktif Saat Layar Mati</string>
+    <string name="bcore_media_default_title">YouTube Music · Streaming Wi-Fi</string>
+    <string name="bcore_media_action_prev">Sebelumnya</string>
+    <string name="bcore_media_action_play_pause">Putar atau Jeda</string>
+    <string name="bcore_media_action_next">Berikutnya</string>
+
+    <string name="bcore_channel_app_name">Notifikasi Aplikasi Sandbox</string>
+    <string name="bcore_channel_core_name">Layanan Inti Sandbox</string>
+
+    <string name="bcore_log_upload_failed_toast">Gagal mengunggah log: %1$s</string>
+    <string name="bcore_log_upload_failed_title">Gagal Mengunggah Log</string>
+    <string name="bcore_log_upload_success_toast">Log berhasil diunggah</string>
+    <string name="bcore_log_upload_success_title">Unggah Log</string>
+    <string name="bcore_log_upload_success_text">Log berhasil dikirim</string>
+
+    <string name="bcore_vpn_channel_name">Layanan VPN Sandbox</string>
+    <string name="bcore_vpn_channel_desc">Layanan VPN untuk akses jaringan sandbox</string>
+    <string name="bcore_vpn_notif_title">VPN Sandbox Aktif</string>
+    <string name="bcore_vpn_notif_text">Mengelola akses jaringan untuk aplikasi sandbox</string>
+
+    <string name="bcore_xiaomi_main_channel_name">Inti Sandbox</string>
+    <string name="bcore_xiaomi_main_channel_desc">Notifikasi fungsi inti sandbox</string>
+    <string name="bcore_xiaomi_bg_channel_name">Latar Belakang Sandbox</string>
+    <string name="bcore_xiaomi_bg_channel_desc">Notifikasi layanan latar belakang</string>
+</resources>

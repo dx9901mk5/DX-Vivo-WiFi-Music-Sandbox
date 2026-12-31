@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DX Wi-Fi Music Sandbox</string>
+    <string name="subtitle_host_pkg">Ngụy trang thành Fanqie/Soda Music Lite (KHÔNG cài từ vivo App Store)</string>
+    <string name="channel_media_player_name">Điều khiển phát nhạc Wi-Fi</string>
+
+    <!-- Top Actions -->
+    <string name="btn_guide">Hướng dẫn</string>
+    <string name="btn_settings">Cài đặt</string>
+    <string name="btn_import_app">+ Nhập ứng dụng nhạc từ hệ thống</string>
+
+    <!-- Live Monitor Dashboard -->
+    <string name="monitor_title">Giám sát trực tiếp Âm thanh Wi-Fi &amp; SRC</string>
+    <string name="monitor_refresh">Làm mới</string>
+    <string name="monitor_shizuku_enable">Độ chính xác HAL Shizuku</string>
+    <string name="monitor_shizuku_active">Độ chính xác HAL BẬT</string>
+    <string name="label_wifi_status">Kênh Wi-Fi</string>
+    <string name="label_playing_app">Nguồn phát</string>
+    <string name="label_source_rate">Âm thanh nguồn</string>
+    <string name="label_output_rate">Âm thanh đầu ra</string>
+    <string name="label_src_status">Bỏ qua SRC</string>
+
+    <string name="wifi_active_p2p">Đang hoạt động (Wi-Fi 5GHz PCM · Cuộc gọi qua BT AAC)</string>
+    <string name="wifi_active_route">Đang hoạt động (Danh sách trắng Wi-Fi PCM · Cuộc gọi qua BT AAC)</string>
+    <string name="wifi_standby">Chờ / Bluetooth (Phát nhạc trong hộp cát để kích hoạt)</string>
+    <string name="wifi_switch_off">Đã tắt (Bật Âm thanh Wi-Fi trong cài đặt tai nghe vivo)</string>
+
+    <!-- Active Playback Origin Detection -->
+    <string name="origin_idle">Không có nhạc đang phát</string>
+    <string name="origin_sandbox">Trong hộp cát: %1$s (Đã vào danh sách trắng Wi-Fi)</string>
+    <string name="origin_sandbox_fallback">Hộp cát</string>
+    <string name="origin_external_named">Ứng dụng ngoài: %1$s (Phát từ hệ thống bên ngoài)</string>
+    <string name="origin_external_unnamed">Đang phát từ ứng dụng ngoài (Bật Shizuku để hiện tên)</string>
+    <string name="external_warn_title">⚠ Phát hiện phát nhạc ngoài hộp cát: %1$s</string>
+    <string name="external_warn_unnamed">Ứng dụng ngoài</string>
+    <string name="external_warn_desc">Bạn đang phát nhạc từ ứng dụng bên ngoài thay vì hộp cát, nên các ứng dụng ngoài danh sách trắng không thể kích hoạt Âm thanh Wi-Fi 5GHz của vivo.</string>
+    <string name="external_btn_switch_sandbox">Mở bản hộp cát</string>
+    <string name="external_btn_import_now">Nhập vào hộp cát</string>
+    <string name="external_btn_grant_detect">Bật nhận diện tên ứng dụng</string>
+
+    <string name="audio_idle">Chờ (Đang chờ phát nhạc)</string>
+    <string name="audio_external_unknown_rate">Luồng ngoài đang chạy (Bật Shizuku để xem Hz chính xác)</string>
+    <string name="src_bypassed">Đã bỏ qua (Khớp tần số lấy mẫu gốc)</string>
+    <string name="src_bypassed_spatial">Bỏ qua SRC 48kHz (Hz gốc · Spatializer BẬT)</string>
+    <string name="src_resampled">Đã lấy mẫu lại (%1$s → %2$s)</string>
+    <string name="src_waiting">Đang chờ phát nhạc</string>
+
+    <!-- Quick Guide -->
+    <string name="guide_title">Hướng dẫn nhanh &amp; Lưu ý hộp cát</string>
+    <string name="guide_body">⚠ Lưu ý quan trọng về ngụy trang: Hộp cát này ngụy trang ID gói thành \"Fanqie Music Lite / Soda Music Lite (番茄暢聽音樂版 / 汽水音樂極速版, com.xs.fm.lite)\" để mở đặc quyền danh sách trắng Âm thanh Wi-Fi cao nhất của vivo. KHÔNG cài đặt hoặc cập nhật ứng dụng đó từ vivo App Store để tránh xung đột!\n\n1. Nhập &amp; Phát: Chạm \"+ Nhập ứng dụng nhạc\" để sao chép ứng dụng nhạc đã cài vào hộp cát, sau đó mở từ đây để phát qua Âm thanh Wi-Fi 5GHz của vivo.\n\n2. Đăng nhập riêng (Google &amp; Ứng dụng nhạc): Bộ nhớ hộp cát được cách ly. Hãy đăng nhập trước tại mục \"Dịch vụ Hệ thống &amp; Google\". Với ứng dụng nhạc khác, ưu tiên Email/Mật khẩu hoặc tài khoản Google trong hộp cát để ổn định nhất.\n\n3. Cảnh báo phát ngoài: Bảng giám sát tự động phát hiện nếu ứng dụng ngoài hộp cát đang phát nhạc.\n\n4. Cập nhật ứng dụng nhạc: Sau khi cập nhật ứng dụng trên máy, mở hộp cát và chọn \"Đồng bộ cập nhật\" trong menu ứng dụng để giữ nguyên đăng nhập và dữ liệu.\n\n5. Lối tắt màn hình chính (V): Chạm \"Lối tắt (V)\" để tạo biểu tượng trực tiếp có huy hiệu \"V\" ở góc dưới phải (cấp quyền Lối tắt màn hình trong cài đặt vivo).\n\n6. Mẹo Wi-Fi: Đeo cả hai tai nghe trên điện thoại vivo/iQOO ROM Trung Quốc được hỗ trợ. Wi-Fi 5GHz tại nhà tốt nhất ở kênh 149–165 (hoặc 2.4GHz).</string>
+
+    <!-- App List -->
+    <string name="section_sandbox_apps">Ứng dụng nhạc trong hộp cát (%1$d)</string>
+    <string name="empty_sandbox_hint">Chưa nhập ứng dụng nhạc nào.\nChạm \"+ Nhập ứng dụng nhạc từ hệ thống\" bên dưới để sao chép YT Music, KKBOX, Spotify, Tidal, v.v.</string>
+    <string name="btn_play">Phát</string>
+    <string name="btn_open_tool">Mở</string>
+    <string name="btn_shortcut_v">Lối tắt (V)</string>
+    <string name="btn_more">Thêm</string>
+    <string name="badge_update_available">Có bản cập nhật (%1$s → %2$s)</string>
+    <string name="ver_format">v%1$s</string>
+
+    <!-- Dedicated System & Google (GMS) Section -->
+    <string name="section_system_gms_collapsed">⚙ Dịch vụ Hệ thống &amp; Google (%1$d)  ▸</string>
+    <string name="section_system_gms_expanded">⚙ Dịch vụ Hệ thống &amp; Google (%1$d)  ▾</string>
+    <string name="system_gms_card_desc">Các thành phần nền cần thiết cho đăng nhập Google và dịch vụ Play trong hộp cát (tách biệt với ứng dụng nhạc).</string>
+    <string name="btn_google_login">🔑 Đăng nhập tài khoản Google (Hộp cát)</string>
+    <string name="btn_enable_gms_first">⚡ Bật dịch vụ Google hộp cát &amp; Đăng nhập</string>
+    <string name="btn_clean_extra_gms">🧹 Dọn thành phần không cần thiết (%1$d)</string>
+    <string name="clean_extra_gms_done">Đã dọn %1$d thành phần hệ thống không cần thiết.</string>
+    <string name="google_accounts_logged_in">Tài khoản Google hộp cát: %1$s</string>
+    <string name="google_accounts_none">Chưa có tài khoản Google nào trong hộp cát</string>
+    <string name="google_login_launching">Đang mở đăng nhập Google trong hộp cát...</string>
+    <string name="google_login_fail">Không thể mở dịch vụ Google hộp cát: %1$s</string>
+    <string name="microg_dialog_title">Thiết lập dịch vụ Google hộp cát (microG)</string>
+    <string name="microg_status_preparing">Đang kiểm tra dịch vụ Google hộp cát...</string>
+    <string name="microg_status_cleaning_legacy">Đang dọn các gói GMS cũ không tương thích...</string>
+    <string name="microg_status_downloading_core">Đang tải microG gọn nhẹ... %1$d%%</string>
+    <string name="microg_status_downloading_companion">Đang tải Play Companion hộp cát... %1$d%%</string>
+    <string name="microg_status_installing">Đang cài đặt microG &amp; bật giả mạo chữ ký Google...</string>
+    <string name="microg_manage_title">Quản lý tài khoản Google hộp cát</string>
+    <string name="microg_opt_add_account">➕ Thêm / Đăng nhập tài khoản Google</string>
+    <string name="microg_opt_open_settings">⚙ Mở cài đặt &amp; tự kiểm tra microG</string>
+    <string name="microg_error_install_failed">Cài đặt microG thất bại</string>
+    <string name="microg_error_login_not_registered">Thành phần đăng nhập microG chưa được đăng ký sau khi cài đặt</string>
+    <string name="microg_error_incomplete_download">Tải xuống chưa hoàn tất (%1$d byte)</string>
+
+    <!-- App Menu & Dialogs -->
+    <string name="menu_sync_update">Đồng bộ cập nhật từ ứng dụng hệ thống</string>
+    <string name="menu_stop_app">Buộc dừng</string>
+    <string name="menu_clear_data">Xóa dữ liệu hộp cát</string>
+    <string name="menu_remove_app">Xóa khỏi hộp cát</string>
+
+    <string name="shortcut_dialog_title">Tạo lối tắt màn hình chính (V)</string>
+    <string name="shortcut_dialog_hint">Tên lối tắt</string>
+    <string name="shortcut_dialog_desc">Thêm lối tắt trực tiếp có huy hiệu \"V\" ở góc dưới phải biểu tượng gốc. Vui lòng cấp quyền \"Lối tắt màn hình\" trong Cài đặt vivo nếu không hiển thị.</string>
+    <string name="shortcut_created_toast">Đã yêu cầu tạo lối tắt \"%1$s\"! Hãy kiểm tra màn hình chính.</string>
+    <string name="shortcut_not_supported">Trình khởi chạy không hỗ trợ lối tắt ghim.</string>
+
+    <!-- Import Picker -->
+    <string name="picker_title">Nhập ứng dụng đã cài vào hộp cát</string>
+    <string name="picker_search_hint">Tìm tên ứng dụng hoặc tên gói...</string>
+    <string name="picker_show_system">Hiện thành phần hệ thống / không phải nhạc</string>
+    <string name="picker_btn_apk_file">📁 Nhập tệp .APK cục bộ (vd. YT Music đã vá)</string>
+    <string name="picker_tag_imported">Đã nhập (Chạm để đồng bộ cập nhật)</string>
+    <string name="picker_importing">Đang sao chép \"%1$s\" vào hộp cát...</string>
+    <string name="picker_import_ok">Đã nhập / cập nhật \"%1$s\"!</string>
+    <string name="picker_import_fail">Nhập thất bại: %1$s</string>
+    <string name="launching_app">Đang mở %1$s...</string>
+    <string name="launch_failed">Không thể mở %1$s</string>
+    <string name="clear_confirm_msg">Xóa toàn bộ dữ liệu đăng nhập và bộ nhớ đệm của \"%1$s\" trong hộp cát?</string>
+    <string name="remove_confirm_msg">Xóa \"%1$s\" khỏi hộp cát?</string>
+    <string name="action_done">Xong</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_confirm">Xác nhận</string>
+    <string name="action_open_settings">Quyền ứng dụng</string>
+
+    <!-- Common Error Fallbacks -->
+    <string name="error_unknown">Lỗi không xác định</string>
+    <string name="error_generic">Thao tác thất bại</string>
+    <string name="error_network">Lỗi mạng</string>
+    <string name="error_microg_setup">Lỗi thiết lập microG</string>
+    <string name="error_microg_login_ui">Màn hình đăng nhập Google</string>
+    <string name="error_microg_ui">Giao diện cài đặt microG</string>
+
+    <!-- Settings & Auto Update & About -->
+    <string name="settings_title">Cài đặt &amp; Giới thiệu</string>
+    <string name="pref_language">Ngôn ngữ / Language</string>
+    <string name="lang_system">Mặc định hệ thống</string>
+    <string name="lang_zh_tw">繁體中文</string>
+    <string name="lang_en">English</string>
+
+    <string name="pref_gms_title">Dịch vụ Google hộp cát (GMS)</string>
+    <string name="pref_gms_desc">Bật Dịch vụ Google Play bên trong hộp cát để các ứng dụng cần đăng nhập Google có thể đăng nhập riêng biệt.</string>
+    <string name="gms_installing">Đang cấu hình Dịch vụ Google hộp cát...</string>
+    <string name="gms_enabled_toast">Đã bật Dịch vụ Google hộp cát</string>
+    <string name="gms_disabled_toast">Đã tắt Dịch vụ Google hộp cát</string>
+
+    <string name="pref_notif_detect">Nhận diện chính xác trình phát ngoài (MediaSession)</string>
+    <string name="pref_notif_detect_on">Đã cấp quyền truy cập Thông báo / MediaSession</string>
+    <string name="pref_notif_detect_off">Chạm để cấp quyền Thông báo giúp hiển thị chính xác tên ứng dụng ngoài mà không cần Shizuku</string>
+
+    <string name="pref_auto_update_switch">Tự động kiểm tra cập nhật khi mở</string>
+    <string name="pref_shizuku_granted">✅ Giám sát HAL Shizuku: Đã cấp quyền</string>
+    <string name="pref_shizuku_request">⚡ Cấp quyền Shizuku (Giám sát HAL)</string>
+    <string name="pref_shizuku_start_app">⚙ Mở Shizuku để cấp quyền (Tùy chọn)</string>
+    <string name="shizuku_granted_toast">Shizuku đã được cấp quyền và đang hoạt động!</string>
+    <string name="shizuku_not_running_toast">Dịch vụ Shizuku chưa chạy. Hãy khởi động trong ứng dụng Shizuku (tùy chọn cho phát Wi-Fi).</string>
+    <string name="pref_check_update_now">Kiểm tra cập nhật ngay (GitHub)</string>
+    <string name="update_checking">Đang kiểm tra bản phát hành GitHub...</string>
+    <string name="update_latest_toast">Bạn đang dùng phiên bản mới nhất (v%1$s).</string>
+    <string name="update_found_title">Có phiên bản mới: %1$s</string>
+    <string name="update_default_changelog">Sửa lỗi và cải thiện độ ổn định.</string>
+    <string name="update_btn_download">Tải xuống &amp; Cài đặt</string>
+    <string name="update_btn_download_shizuku">Tải xuống &amp; Cài đặt im lặng (Shizuku)</string>
+    <string name="update_downloading">Đang tải bản cập nhật (%1$d%%)...</string>
+    <string name="update_shizuku_installing">Đang cài đặt im lặng qua Shizuku... Ứng dụng sẽ tự khởi động lại.</string>
+    <string name="update_shizuku_fallback">Cài đặt Shizuku thất bại (%1$s), chuyển sang trình cài đặt hệ thống.</string>
+    <string name="update_error">Kiểm tra cập nhật thất bại: %1$s</string>
+    <string name="update_error_no_apk">Không tìm thấy tệp APK trong bản phát hành mới nhất</string>
+    <string name="update_error_download_failed">Tải xuống thất bại</string>
+    <string name="update_error_shizuku_not_granted">Chưa cấp quyền Shizuku</string>
+    <string name="update_error_apk_empty">Tệp APK đã tải xuống bị trống</string>
+    <string name="update_error_install_create">Tạo phiên cài đặt thất bại: %1$s</string>
+    <string name="update_error_install_write">Ghi gói cài đặt thất bại: %1$s</string>
+    <string name="update_error_install_intent">Không thể mở trình cài đặt hệ thống</string>
+
+    <string name="about_title">Về nhà phát triển</string>
+    <string name="about_body">Nhà phát triển: DX Ecosystem (dx9901mk5)\nGitHub: https://github.com/dx9901mk5\nDự án: https://github.com/dx9901mk5/DX-Vivo-WiFi-Music-Sandbox\nLiên hệ: dx9901mk5@gmail.com\n\nĐược phát triển độc lập bởi DX Ecosystem dành cho người yêu âm thanh dùng vivo TWS 5 Pro &amp; OriginOS Wi-Fi Audio (xPlay). Bật chữ ký phát hành cố định để cập nhật OTA mượt mà. Nhân ảo hóa dựa trên mã nguồn mở BlackBox Bcore (Apache-2.0).</string>
+    <string name="about_version_line">Phiên bản: v%1$s (%2$d)</string>
+    <string name="about_cert_sha256_line">Chứng chỉ cố định SHA-256: %1$s...</string>
+    <string name="btn_open_github">Mở GitHub</string>
+</resources>

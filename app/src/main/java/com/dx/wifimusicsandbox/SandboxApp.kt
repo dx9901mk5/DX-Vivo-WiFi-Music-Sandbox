@@ -8,7 +8,6 @@ import android.content.IntentFilter
 import android.os.Build
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import top.niunaijun.blackbox.BlackBoxCore
 import top.niunaijun.blackbox.app.configuration.ClientConfiguration
 import top.niunaijun.blackbox.utils.AudioStreamTracker
@@ -99,15 +98,20 @@ class SandboxApp : Application() {
             Log.e(TAG, "BlackBoxCore.doCreate error: ${t.message}")
         }
 
+        if (BlackBoxCore.get().isMainProcess) {
+            applySavedLocale(this)
+            registerAudioReceiver()
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
             (BlackBoxCore.get().isMainProcess() || BlackBoxCore.get().isServerProcess())
         ) {
             try {
                 val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? android.app.NotificationManager
-                if (nm != null && nm.getNotificationChannel("dx_wifi_sandbox_media_player") == null) {
+                if (nm != null) {
                     val ch = android.app.NotificationChannel(
                         "dx_wifi_sandbox_media_player",
-                        "Wi-Fi 音樂播放控制列",
+                        getString(R.string.channel_media_player_name),
                         android.app.NotificationManager.IMPORTANCE_DEFAULT
                     ).apply {
                         setShowBadge(false)
@@ -120,11 +124,6 @@ class SandboxApp : Application() {
             } catch (t: Throwable) {
                 Log.w(TAG, "create media channel failed: ${t.message}")
             }
-        }
-
-        if (BlackBoxCore.get().isMainProcess) {
-            applySavedLocale(this)
-            registerAudioReceiver()
         }
     }
 
@@ -143,14 +142,7 @@ class SandboxApp : Application() {
 
     private fun applySavedLocale(ctx: Context) {
         try {
-            val lang = ctx.getSharedPreferences(PREFS_SETTINGS, Context.MODE_PRIVATE)
-                .getString("app_lang", "system") ?: "system"
-            val locales = when (lang) {
-                "zh-TW" -> LocaleListCompat.forLanguageTags("zh-TW")
-                "en" -> LocaleListCompat.forLanguageTags("en")
-                else -> LocaleListCompat.getEmptyLocaleList()
-            }
-            AppCompatDelegate.setApplicationLocales(locales)
+            AppLanguages.applySavedLocale(ctx)
         } catch (t: Throwable) {
             Log.w(TAG, "applySavedLocale: ${t.message}")
         }
