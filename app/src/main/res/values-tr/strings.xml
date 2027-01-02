@@ -169,4 +169,21 @@
     <string name="about_version_line">Sürüm: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">Sabit Sertifika SHA-256: %1$s...</string>
     <string name="btn_open_github">GitHub\'ı Aç</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">Güncelleme sonrasında yenilikleri göster</string>
+    <string name="pref_view_whats_new">Yenilikleri görüntüle</string>
+    <string name="whats_new_title">Yenilikler</string>
+    <string name="whats_new_version_header">v%1$s Değişiklikleri</string>
+    <string name="whats_new_history_collapsed">Önceki sürüm v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">Önceki sürüm v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">Gelecek güncellemelerde bir daha gösterme</string>
+    <string name="whats_new_btn_close">Kapat</string>
+    <string name="whats_new_1_1_15_item_1">Güncelleme sonrası yeniliklerin otomatik gösterimi: Bir güncellemeden sonra uygulama ilk kez açıldığında sürüm notları otomatik olarak açılır ve gelecek güncellemelerde göstermeme seçeneği sunar. Kapatıldığında veya Geri tuşuna basıldığında aynı sürümde tekrar gösterilmez.</string>
+    <string name="whats_new_1_1_15_item_2">Ayarlardan otomatik gösterim kontrolü: Ayarlar ve Hakkında penceresine \"Güncelleme sonrasında yenilikleri göster\" anahtarı (varsayılan olarak açık) eklendi. Tekrar açıldığında bir sonraki güncellemeden itibaren otomatik gösterilir.</string>
+    <string name="whats_new_1_1_15_item_3">Güncelleme geçmişini çevrimdışı görüntüleme: Ayarlar ve Hakkında penceresine otomatik gösterim ayarından bağımsız olarak her zaman açılabilen \"Yenilikleri görüntüle\" düğmesi eklendi.</string>
+    <string name="whats_new_1_1_14_item_1">17 arayüz dili ve \"Sistem Varsayılanı\" seçeneği desteği eklendi.</string>
+    <string name="whats_new_1_1_14_item_2">Ayarlar penceresi, dokunulduğunda tam listeyi açan daraltılmış dil seçicisine güncellendi.</string>
+    <string name="whats_new_1_1_14_item_3">Bildirimler, medya denetim çubuğu ve işlem/güncelleme uyarıları çok dilli kaynaklardan gösterilecek şekilde düzenlendi.</string>
+    <string name="whats_new_1_1_14_item_4">Arapça için sağdan sola (RTL) düzen desteği sağlamak üzere arayüz kenar boşlukları uyarlandı.</string>
 </resources>

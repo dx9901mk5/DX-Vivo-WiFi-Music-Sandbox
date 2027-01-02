@@ -169,4 +169,21 @@
     <string name="about_version_line">Versione: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">Certificato fisso SHA-256: %1$s...</string>
     <string name="btn_open_github">Apri GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">Mostra novità dopo gli aggiornamenti</string>
+    <string name="pref_view_whats_new">Visualizza novità</string>
+    <string name="whats_new_title">Novità</string>
+    <string name="whats_new_version_header">Modifiche della v%1$s</string>
+    <string name="whats_new_history_collapsed">Versione precedente v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">Versione precedente v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">Non mostrare più nei prossimi aggiornamenti</string>
+    <string name="whats_new_btn_close">Chiudi</string>
+    <string name="whats_new_1_1_15_item_1">Visualizzazione automatica delle novità dopo gli aggiornamenti: al primo avvio dopo un aggiornamento vengono mostrate le note di rilascio con l\'opzione per non visualizzarle nei futuri aggiornamenti. Chiudendo o premendo Indietro la finestra non riappare per la stessa versione.</string>
+    <string name="whats_new_1_1_15_item_2">Controllo nelle Impostazioni: aggiunto l\'interruttore \"Mostra novità dopo gli aggiornamenti\" (attivo per impostazione predefinita) in Impostazioni e Informazioni. Se riattivato, la visualizzazione automatica riprende dall\'aggiornamento successivo.</string>
+    <string name="whats_new_1_1_15_item_3">Cronologia consultabile offline in qualsiasi momento: aggiunto il pulsante \"Visualizza novità\" in Impostazioni e Informazioni per aprire manualmente le note di rilascio indipendentemente dall\'interruttore automatico.</string>
+    <string name="whats_new_1_1_14_item_1">Supporto per 17 lingue dell\'interfaccia e l\'opzione \"Predefinita di sistema\".</string>
+    <string name="whats_new_1_1_14_item_2">Selettore lingua compatto nelle impostazioni che apre l\'elenco completo al tocco.</string>
+    <string name="whats_new_1_1_14_item_3">Notifiche, controlli multimediali e messaggi di stato o aggiornamento ora gestiti tramite risorse multilingua.</string>
+    <string name="whats_new_1_1_14_item_4">Adeguamento dei margini relativi per supportare il layout da destra a sinistra (RTL) in arabo.</string>
 </resources>

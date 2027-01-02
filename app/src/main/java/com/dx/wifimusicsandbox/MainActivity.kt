@@ -153,7 +153,8 @@ class MainActivity : AppCompatActivity() {
 
         loadSandboxedApps()
 
-        if (!hasCheckedStartupUpdate && AutoUpdater.isAutoCheckEnabled(this)) {
+        val showedWhatsNew = WhatsNew.maybeShowOnStartup(this)
+        if (!showedWhatsNew && !hasCheckedStartupUpdate && AutoUpdater.isAutoCheckEnabled(this)) {
             hasCheckedStartupUpdate = true
             AutoUpdater.checkForUpdates(this, lifecycleScope, silentIfLatest = true)
         }
@@ -1566,16 +1567,26 @@ class MainActivity : AppCompatActivity() {
         }
         container.addView(btnShizukuSettings)
 
-        // 4. Auto-Update Switch & Check Now Button
+        // 4. Auto-Update & What's New Switches / Buttons
         val swAutoUpdate = Switch(this).apply {
             text = getString(R.string.pref_auto_update_switch)
             isChecked = AutoUpdater.isAutoCheckEnabled(this@MainActivity)
-            setPadding(0, dp(6), 0, dp(12))
+            setPaddingRelative(0, dp(6), 0, dp(10))
             setOnCheckedChangeListener { _, isChecked ->
                 AutoUpdater.setAutoCheckEnabled(this@MainActivity, isChecked)
             }
         }
         container.addView(swAutoUpdate)
+
+        val swWhatsNewAutoShow = Switch(this).apply {
+            text = getString(R.string.pref_whats_new_auto_show)
+            isChecked = WhatsNew.isAutoShowEnabled(this@MainActivity)
+            setPaddingRelative(0, dp(4), 0, dp(12))
+            setOnCheckedChangeListener { _, isChecked ->
+                WhatsNew.setAutoShowEnabled(this@MainActivity, isChecked)
+            }
+        }
+        container.addView(swWhatsNewAutoShow)
 
         val btnCheckNow = TextView(this).apply {
             text = "🔄 ${getString(R.string.pref_check_update_now)}"
@@ -1584,9 +1595,28 @@ class MainActivity : AppCompatActivity() {
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
             background = pillBg("#38BDF8", 14)
-            setPadding(dp(14), dp(11), dp(14), dp(11))
+            setPaddingRelative(dp(14), dp(11), dp(14), dp(11))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(10) }
         }
         container.addView(btnCheckNow)
+
+        val btnViewWhatsNew = TextView(this).apply {
+            text = getString(R.string.pref_view_whats_new)
+            setTextColor(Color.parseColor("#E2E8F0"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f)
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            background = cardBg("#1E293B", "", 14)
+            setPaddingRelative(dp(14), dp(11), dp(14), dp(11))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        }
+        container.addView(btnViewWhatsNew)
 
         // 5. About Developer (關於我)
         container.addView(TextView(this).apply {
@@ -1632,6 +1662,11 @@ class MainActivity : AppCompatActivity() {
         btnCheckNow.setOnClickListener {
             dlg.dismiss()
             AutoUpdater.checkForUpdates(this, lifecycleScope, silentIfLatest = false)
+        }
+
+        btnViewWhatsNew.setOnClickListener {
+            dlg.dismiss()
+            WhatsNew.showManual(this)
         }
 
         btnLang.setOnClickListener {

@@ -169,4 +169,21 @@
     <string name="about_version_line">Versão: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">Certificado fixo SHA-256: %1$s...</string>
     <string name="btn_open_github">Abrir GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">Mostrar novidades após atualizações</string>
+    <string name="pref_view_whats_new">Ver novidades</string>
+    <string name="whats_new_title">Novidades</string>
+    <string name="whats_new_version_header">Alterações da v%1$s</string>
+    <string name="whats_new_history_collapsed">Versão anterior v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">Versão anterior v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">Não mostrar novamente nas próximas atualizações</string>
+    <string name="whats_new_btn_close">Fechar</string>
+    <string name="whats_new_1_1_15_item_1">Exibição automática de novidades após atualizar: abre as notas da versão na primeira inicialização após uma atualização, com opção para não exibir nas próximas. Ao fechar ou pressionar Voltar, não aparece novamente para a mesma versão.</string>
+    <string name="whats_new_1_1_15_item_2">Controle nas Configurações: adicionada a opção \"Mostrar novidades após atualizações\" (ativada por padrão) em Configurações e Sobre. Ao reativar, a exibição automática retorna a partir da próxima atualização.</string>
+    <string name="whats_new_1_1_15_item_3">Consulta offline a qualquer momento: adicionado o botão \"Ver novidades\" em Configurações e Sobre para abrir o histórico manualmente, independentemente da opção automática.</string>
+    <string name="whats_new_1_1_14_item_1">Suporte a 17 idiomas de interface e à opção \"Padrão do sistema\".</string>
+    <string name="whats_new_1_1_14_item_2">Seletor de idioma recolhido nas configurações, exibindo a lista completa apenas ao tocar.</string>
+    <string name="whats_new_1_1_14_item_3">Notificações, controles de mídia e avisos de operação e atualização agora exibidos por recursos multilíngues.</string>
+    <string name="whats_new_1_1_14_item_4">Ajuste nas margens relativas do layout para compatibilidade com leitura da direita para a esquerda (RTL) em árabe.</string>
 </resources>

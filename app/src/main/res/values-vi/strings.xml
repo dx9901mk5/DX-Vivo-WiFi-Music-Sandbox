@@ -169,4 +169,21 @@
     <string name="about_version_line">Phiên bản: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">Chứng chỉ cố định SHA-256: %1$s...</string>
     <string name="btn_open_github">Mở GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">Hiển thị nội dung mới sau khi cập nhật</string>
+    <string name="pref_view_whats_new">Xem nội dung cập nhật</string>
+    <string name="whats_new_title">Có gì mới</string>
+    <string name="whats_new_version_header">Thay đổi ở v%1$s</string>
+    <string name="whats_new_history_collapsed">Phiên bản trước v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">Phiên bản trước v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">Không hiển thị lại cho các bản cập nhật sau</string>
+    <string name="whats_new_btn_close">Đóng</string>
+    <string name="whats_new_1_1_15_item_1">Tự động hiển thị nội dung mới sau khi cập nhật: lần đầu mở ứng dụng sau khi cập nhật sẽ hiện bảng thay đổi kèm tùy chọn không hiển thị lại cho các bản cập nhật sau. Khi đóng hoặc nhấn phím Quay lại, cửa sổ sẽ không lặp lại ở cùng phiên bản.</string>
+    <string name="whats_new_1_1_15_item_2">Điều khiển trong Cài đặt: thêm công tắc \"Hiển thị nội dung mới sau khi cập nhật\" (bật mặc định) trong mục Cài đặt &amp; Giới thiệu. Khi bật lại, cửa sổ sẽ tự động hiển thị kể từ bản cập nhật tiếp theo.</string>
+    <string name="whats_new_1_1_15_item_3">Xem lịch sử cập nhật ngoại tuyến bất cứ lúc nào: thêm nút \"Xem nội dung cập nhật\" trong Cài đặt &amp; Giới thiệu để mở thủ công mọi lúc, không phụ thuộc vào công tắc tự động.</string>
+    <string name="whats_new_1_1_14_item_1">Hỗ trợ 17 ngôn ngữ giao diện cùng tùy chọn \"Theo hệ thống\".</string>
+    <string name="whats_new_1_1_14_item_2">Hộp thoại cài đặt dùng bộ chọn ngôn ngữ thu gọn, chỉ mở danh sách đầy đủ khi chạm vào.</string>
+    <string name="whats_new_1_1_14_item_3">Thông báo, thanh điều khiển phát nhạc và các nhắc nhở thao tác/cập nhật được hiển thị từ tài nguyên đa ngôn ngữ.</string>
+    <string name="whats_new_1_1_14_item_4">Điều chỉnh hướng lề giao diện để hỗ trợ hiển thị từ phải sang trái (RTL) cho tiếng Ả Rập.</string>
 </resources>

@@ -169,4 +169,21 @@
     <string name="about_version_line">เวอร์ชัน: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">ใบรับรองคงที่ SHA-256: %1$s...</string>
     <string name="btn_open_github">เปิด GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">แสดงรายการอัปเดตหลังการอัปเดต</string>
+    <string name="pref_view_whats_new">ดูรายการอัปเดต</string>
+    <string name="whats_new_title">มีอะไรใหม่</string>
+    <string name="whats_new_version_header">การเปลี่ยนแปลงใน v%1$s</string>
+    <string name="whats_new_history_collapsed">เวอร์ชันก่อนหน้า v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">เวอร์ชันก่อนหน้า v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">ไม่ต้องแสดงอีกในการอัปเดตครั้งถัดไป</string>
+    <string name="whats_new_btn_close">ปิด</string>
+    <string name="whats_new_1_1_15_item_1">แสดงรายการอัปเดตอัตโนมัติหลังอัปเดต: เมื่อเปิดแอปครั้งแรกหลังการอัปเดต หน้าต่างสรุปการเปลี่ยนแปลงจะแสดงอัตโนมัติ พร้อมช่องเลือก \"ไม่ต้องแสดงอีกในการอัปเดตครั้งถัดไป\" เมื่อปิดหรือกดปุ่มย้อนกลับจะไม่แสดงซ้ำในเวอร์ชันเดิม</string>
+    <string name="whats_new_1_1_15_item_2">ควบคุมการแสดงอัตโนมัติได้ในการตั้งค่า: เพิ่มสวิตช์ \"แสดงรายการอัปเดตหลังการอัปเดต\" (เปิดไว้เป็นค่าเริ่มต้น) ในหน้าตั้งค่าและเกี่ยวกับ หากเปิดกลับอีกครั้งจะเริ่มแสดงอัตโนมัติตั้งแต่การอัปเดตครั้งถัดไป</string>
+    <string name="whats_new_1_1_15_item_3">ดูประวัติการอัปเดตแบบออฟไลน์ได้ตลอดเวลา: เพิ่มปุ่ม \"ดูรายการอัปเดต\" ในหน้าตั้งค่าและเกี่ยวกับ เพื่อเปิดดูด้วยตนเองได้ทุกเมื่อโดยไม่ขึ้นกับสวิตช์แสดงอัตโนมัติ</string>
+    <string name="whats_new_1_1_14_item_1">รองรับภาษาอินเทอร์เฟซ 17 ภาษา และตัวเลือก \"ตามค่าเริ่มต้นของระบบ\"</string>
+    <string name="whats_new_1_1_14_item_2">เปลี่ยนหน้าตั้งค่าเป็นเมนูเลือกภาษาแบบพับเก็บ และแสดงรายชื่อภาษาทั้งหมดเมื่อแตะ</string>
+    <string name="whats_new_1_1_14_item_3">การแจ้งเตือน แถบควบคุมสื่อ และข้อความแจ้งสถานะ/การอัปเดตแสดงผลจากชุดภาษาหลายภาษา</string>
+    <string name="whats_new_1_1_14_item_4">ปรับทิศทางระยะขอบของเลย์เอาต์เพื่อรองรับการแสดงผลจากขวาไปซ้าย (RTL) สำหรับภาษาอาหรับ</string>
 </resources>

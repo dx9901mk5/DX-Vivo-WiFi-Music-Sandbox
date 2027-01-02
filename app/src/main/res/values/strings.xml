@@ -169,4 +169,21 @@
     <string name="about_version_line">Version: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">Fixed Cert SHA-256: %1$s...</string>
     <string name="btn_open_github">Open GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">Show What\'s New after updates</string>
+    <string name="pref_view_whats_new">View What\'s New</string>
+    <string name="whats_new_title">What\'s New</string>
+    <string name="whats_new_version_header">v%1$s Changes</string>
+    <string name="whats_new_history_collapsed">Previous release v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">Previous release v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">Don\'t show again for future updates</string>
+    <string name="whats_new_btn_close">Close</string>
+    <string name="whats_new_1_1_15_item_1">Automatic What\'s New after updates: Displays release notes automatically on the first launch after an update, with an option to stop showing it for future updates. Closing the dialog or pressing Back prevents it from appearing again for the same version.</string>
+    <string name="whats_new_1_1_15_item_2">Auto-show toggle in Settings: Added a \"Show What\'s New after updates\" switch (enabled by default) in Settings &amp; About. Turning it back on resumes automatic display starting from the next update.</string>
+    <string name="whats_new_1_1_15_item_3">View release notes offline anytime: Added a \"View What\'s New\" button in Settings &amp; About so you can review changes at any time regardless of the auto-show setting.</string>
+    <string name="whats_new_1_1_14_item_1">Added support for 17 interface languages and a Follow System option.</string>
+    <string name="whats_new_1_1_14_item_2">Updated the settings dialog to use a collapsed language picker that opens the full list on tap.</string>
+    <string name="whats_new_1_1_14_item_3">Localized notifications, media controls, and operation/update prompts across all supported languages.</string>
+    <string name="whats_new_1_1_14_item_4">Adjusted layout spacing to support right-to-left (RTL) display in Arabic.</string>
 </resources>

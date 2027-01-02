@@ -169,4 +169,21 @@
     <string name="about_version_line">संस्करण: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">स्थिर प्रमाणपत्र SHA-256: %1$s...</string>
     <string name="btn_open_github">GitHub खोलें</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">अपडेट के बाद नए बदलाव दिखाएँ</string>
+    <string name="pref_view_whats_new">नए बदलाव देखें</string>
+    <string name="whats_new_title">नया क्या है</string>
+    <string name="whats_new_version_header">v%1$s के बदलाव</string>
+    <string name="whats_new_history_collapsed">पिछला संस्करण v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">पिछला संस्करण v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">भविष्य के अपडेट में फिर न दिखाएँ</string>
+    <string name="whats_new_btn_close">बंद करें</string>
+    <string name="whats_new_1_1_15_item_1">अपडेट के बाद नए बदलाव अपने-आप दिखेंगे: अपडेट के बाद पहली बार ऐप खोलने पर बदलावों की सूची खुलेगी, जिसमें भविष्य के अपडेट में न दिखाने का विकल्प होगा। बंद करने या बैक बटन दबाने पर उसी संस्करण में यह दोबारा नहीं खुलेगी।</string>
+    <string name="whats_new_1_1_15_item_2">सेटिंग्स में ऑटो-डिस्प्ले नियंत्रण: \"सेटिंग्स और परिचय\" में \"अपडेट के बाद नए बदलाव दिखाएँ\" स्विच (डिफ़ॉल्ट रूप से चालू) जोड़ा गया है। दोबारा चालू करने पर यह अगले अपडेट से अपने-आप दिखने लगेगा।</string>
+    <string name="whats_new_1_1_15_item_3">कभी भी ऑफ़लाइन अपडेट इतिहास देखें: \"सेटिंग्स और परिचय\" में \"नए बदलाव देखें\" बटन जोड़ा गया है, जिसे ऑटो-डिस्प्ले स्विच की स्थिति से स्वतंत्र रूप से कभी भी खोला जा सकता है।</string>
+    <string name="whats_new_1_1_14_item_1">17 इंटरफ़ेस भाषाओं और \"सिस्टम डिफ़ॉल्ट\" विकल्प का समर्थन जोड़ा गया।</string>
+    <string name="whats_new_1_1_14_item_2">सेटिंग्स विंडो में संक्षिप्त भाषा चयनकर्ता जोड़ा गया, जो टैप करने पर पूरी सूची खोलता है।</string>
+    <string name="whats_new_1_1_14_item_3">सूचनाएँ, मीडिया नियंत्रण बार और सभी संचालन/अपडेट संदेश बहुभाषी संसाधनों से दिखाए जाते हैं।</string>
+    <string name="whats_new_1_1_14_item_4">अरबी में दाएँ-से-बाएँ (RTL) लेआउट के समर्थन के लिए इंटरफ़ेस की दूरियाँ समायोजित की गईं।</string>
 </resources>

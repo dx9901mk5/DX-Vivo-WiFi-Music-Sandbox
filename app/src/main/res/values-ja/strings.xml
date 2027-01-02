@@ -169,4 +169,21 @@
     <string name="about_version_line">バージョン：v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">固定証明書 SHA-256：%1$s...</string>
     <string name="btn_open_github">GitHub を開く</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">更新後に更新内容を表示</string>
+    <string name="pref_view_whats_new">更新内容を表示</string>
+    <string name="whats_new_title">更新内容</string>
+    <string name="whats_new_version_header">v%1$s の変更点</string>
+    <string name="whats_new_history_collapsed">以前のバージョン v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">以前のバージョン v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">今後の更新では表示しない</string>
+    <string name="whats_new_btn_close">閉じる</string>
+    <string name="whats_new_1_1_15_item_1">更新後の初回起動時に更新内容を自動表示：ダイアログ内で「今後の更新では表示しない」を選択でき、閉じるボタンまたは戻るキーで閉じると同じバージョンでは再表示されません。</string>
+    <string name="whats_new_1_1_15_item_2">設定から自動表示を切り替え可能：「設定とアプリ情報」に「更新後に更新内容を表示」スイッチ（既定でオン）を追加しました。再度オンにすると次回の更新から自動表示されます。</string>
+    <string name="whats_new_1_1_15_item_3">オフラインでいつでも更新履歴を閲覧可能：「設定とアプリ情報」に「更新内容を表示」ボタンを追加しました。自動表示スイッチの設定にかかわらず手動で確認できます。</string>
+    <string name="whats_new_1_1_14_item_1">17 種類の表示言語と「システムに従う」オプションに対応しました。</string>
+    <string name="whats_new_1_1_14_item_2">設定ダイアログを折りたたみ式の言語選択メニューに変更し、タップで全言語リストを表示するようにしました。</string>
+    <string name="whats_new_1_1_14_item_3">通知、メディア操作バー、各種操作・更新メッセージを多言語リソースから表示するようにしました。</string>
+    <string name="whats_new_1_1_14_item_4">レイアウトの余白方向を調整し、アラビア語の右から左（RTL）表示に対応しました。</string>
 </resources>

@@ -169,4 +169,21 @@
     <string name="about_version_line">الإصدار: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">الشهادة الثابتة SHA-256: %1$s...</string>
     <string name="btn_open_github">فتح GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">عرض المستجدات بعد التحديث</string>
+    <string name="pref_view_whats_new">عرض سجل التحديثات</string>
+    <string name="whats_new_title">المستجدات</string>
+    <string name="whats_new_version_header">تغييرات الإصدار v%1$s</string>
+    <string name="whats_new_history_collapsed">الإصدار السابق v%1$s  ◂</string>
+    <string name="whats_new_history_expanded">الإصدار السابق v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">عدم العرض مرة أخرى في التحديثات القادمة</string>
+    <string name="whats_new_btn_close">إغلاق</string>
+    <string name="whats_new_1_1_15_item_1">عرض المستجدات تلقائيًا بعد التحديث: تظهر ملاحظات الإصدار تلقائيًا عند فتح التطبيق لأول مرة بعد التحديث مع خيار «عدم العرض مرة أخرى في التحديثات القادمة». عند الإغلاق أو الضغط على زر الرجوع لا تظهر مجددًا لنفس الإصدار.</string>
+    <string name="whats_new_1_1_15_item_2">التحكم بالعرض التلقائي من الإعدادات: تمت إضافة مفتاح «عرض المستجدات بعد التحديث» (مفعّل افتراضيًا) في نافذة الإعدادات وحول التطبيق. عند إعادة تفعيله يستأنف العرض التلقائي بدءًا من التحديث التالي.</string>
+    <string name="whats_new_1_1_15_item_3">تصفح سجل التحديثات دون اتصال في أي وقت: تمت إضافة زر «عرض سجل التحديثات» في الإعدادات وحول التطبيق لفتحه يدويًا في أي وقت بغض النظر عن حالة العرض التلقائي.</string>
+    <string name="whats_new_1_1_14_item_1">دعم 17 لغة للواجهة مع خيار «افتراضي النظام».</string>
+    <string name="whats_new_1_1_14_item_2">تحديث نافذة الإعدادات لاستخدام منتقي لغة مطوي يفتح القائمة الكاملة عند النقر عليه.</string>
+    <string name="whats_new_1_1_14_item_3">عرض الإشعارات وشريط التحكم بالوسائط ورسائل التشغيل والتحديث عبر موارد متعددة اللغات.</string>
+    <string name="whats_new_1_1_14_item_4">تعديل اتجاه الهوامش في الواجهة لدعم العرض من اليمين إلى اليسار (RTL) باللغة العربية.</string>
 </resources>

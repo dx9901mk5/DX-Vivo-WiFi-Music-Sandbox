@@ -169,4 +169,21 @@
     <string name="about_version_line">版本：v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">固定签名 SHA-256：%1$s...</string>
     <string name="btn_open_github">打开 GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">更新后显示更新项目</string>
+    <string name="pref_view_whats_new">查看更新项目</string>
+    <string name="whats_new_title">更新项目</string>
+    <string name="whats_new_version_header">v%1$s 更新内容</string>
+    <string name="whats_new_history_collapsed">历史版本 v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">历史版本 v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">以后更新不再显示</string>
+    <string name="whats_new_btn_close">关闭</string>
+    <string name="whats_new_1_1_15_item_1">更新后自动显示更新项目：更新后首次打开应用会自动弹出更新说明，窗口内可勾选“以后更新不再显示”，关闭或按返回键后不再重复显示。</string>
+    <string name="whats_new_1_1_15_item_2">设置内可控制自动显示：设置与关于窗口新增“更新后显示更新项目”开关（默认开启），重新开启后会从下一次更新开始自动显示。</string>
+    <string name="whats_new_1_1_15_item_3">离线随时查看更新记录：设置与关于窗口新增“查看更新项目”按钮，随时可手动打开浏览，不受自动显示开关影响。</string>
+    <string name="whats_new_1_1_14_item_1">支持 17 种界面语言与“跟随系统”选项。</string>
+    <string name="whats_new_1_1_14_item_2">设置窗口改用折叠式语言菜单，点开后才列出完整语言列表。</string>
+    <string name="whats_new_1_1_14_item_3">通知、媒体控制栏与各类操作／更新提示改由多语言资源显示。</string>
+    <string name="whats_new_1_1_14_item_4">调整界面边距方向，支持阿拉伯语从右到左（RTL）排版。</string>
 </resources>

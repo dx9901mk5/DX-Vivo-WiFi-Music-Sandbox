@@ -169,4 +169,21 @@
     <string name="about_version_line">Versión: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">Certificado fijo SHA-256: %1$s...</string>
     <string name="btn_open_github">Abrir GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">Mostrar novedades tras actualizar</string>
+    <string name="pref_view_whats_new">Ver novedades</string>
+    <string name="whats_new_title">Novedades</string>
+    <string name="whats_new_version_header">Cambios en v%1$s</string>
+    <string name="whats_new_history_collapsed">Versión anterior v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">Versión anterior v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">No volver a mostrar en futuras actualizaciones</string>
+    <string name="whats_new_btn_close">Cerrar</string>
+    <string name="whats_new_1_1_15_item_1">Mostrar novedades automáticamente tras actualizar: al abrir la app por primera vez después de una actualización aparece el resumen de cambios, con opción para no volver a mostrarlo. Al cerrarlo o pulsar Atrás no se repite para la misma versión.</string>
+    <string name="whats_new_1_1_15_item_2">Control en Ajustes: se añadió el interruptor «Mostrar novedades tras actualizar» (activado por defecto) en Ajustes y Acerca de. Al volver a activarlo, se mostrará automáticamente a partir de la próxima actualización.</string>
+    <string name="whats_new_1_1_15_item_3">Historial disponible sin conexión: se añadió el botón «Ver novedades» en Ajustes y Acerca de para consultarlo manualmente en cualquier momento, sin depender del interruptor automático.</string>
+    <string name="whats_new_1_1_14_item_1">Compatibilidad con 17 idiomas de interfaz y la opción «Predeterminado del sistema».</string>
+    <string name="whats_new_1_1_14_item_2">Selector de idioma contraído en Ajustes que despliega la lista completa al tocarlo.</string>
+    <string name="whats_new_1_1_14_item_3">Notificaciones, controles multimedia y avisos de estado o actualización traducidos mediante recursos multilingües.</string>
+    <string name="whats_new_1_1_14_item_4">Ajuste de márgenes relativos para admitir la disposición de derecha a izquierda (RTL) en árabe.</string>
 </resources>

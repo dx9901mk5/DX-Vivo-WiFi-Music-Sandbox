@@ -169,4 +169,21 @@
     <string name="about_version_line">版本：v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">固定簽章 SHA-256：%1$s...</string>
     <string name="btn_open_github">開啟 GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">更新後顯示更新項目</string>
+    <string name="pref_view_whats_new">查看更新項目</string>
+    <string name="whats_new_title">更新項目</string>
+    <string name="whats_new_version_header">v%1$s 更新內容</string>
+    <string name="whats_new_history_collapsed">前版紀錄 v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">前版紀錄 v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">以後更新不再顯示</string>
+    <string name="whats_new_btn_close">關閉</string>
+    <string name="whats_new_1_1_15_item_1">更新後自動顯示更新項目：更新後第一次開啟 App 會自動跳出更新說明，視窗內可勾選「以後更新不再顯示」，關閉或按返回鍵後不再重複顯示。</string>
+    <string name="whats_new_1_1_15_item_2">設定內可控制自動顯示：設定與關於視窗新增「更新後顯示更新項目」開關（預設開啟），重新開啟後會從下一次更新開始自動顯示。</string>
+    <string name="whats_new_1_1_15_item_3">離線隨時查看更新紀錄：設定與關於視窗新增「查看更新項目」按鈕，隨時可手動打開瀏覽，不受自動顯示開關影響。</string>
+    <string name="whats_new_1_1_14_item_1">支援 17 種介面語言與「跟隨系統」選項。</string>
+    <string name="whats_new_1_1_14_item_2">設定視窗改用收合式語言選單，點開後才列出完整語言清單。</string>
+    <string name="whats_new_1_1_14_item_3">通知、媒體控制列與各類操作／更新提示改由多語系資源顯示。</string>
+    <string name="whats_new_1_1_14_item_4">調整介面邊距方向，支援阿拉伯文由右至左（RTL）排版。</string>
 </resources>

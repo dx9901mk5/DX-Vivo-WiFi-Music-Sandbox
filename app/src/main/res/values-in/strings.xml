@@ -169,4 +169,21 @@
     <string name="about_version_line">Versi: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">Sertifikat Tetap SHA-256: %1$s...</string>
     <string name="btn_open_github">Buka GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">Tampilkan pembaruan setelah update</string>
+    <string name="pref_view_whats_new">Lihat catatan pembaruan</string>
+    <string name="whats_new_title">Yang Baru</string>
+    <string name="whats_new_version_header">Perubahan v%1$s</string>
+    <string name="whats_new_history_collapsed">Versi sebelumnya v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">Versi sebelumnya v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">Jangan tampilkan lagi pada pembaruan berikutnya</string>
+    <string name="whats_new_btn_close">Tutup</string>
+    <string name="whats_new_1_1_15_item_1">Tampilan otomatis catatan pembaruan: saat aplikasi pertama kali dibuka setelah pembaruan, daftar perubahan akan tampil otomatis dengan pilihan untuk tidak menampilkannya lagi di pembaruan berikutnya. Setelah ditutup atau menekan tombol Kembali, jendela tidak muncul lagi untuk versi yang sama.</string>
+    <string name="whats_new_1_1_15_item_2">Kontrol tampilan otomatis di Pengaturan: ditambahkan sakelar \"Tampilkan pembaruan setelah update\" (aktif secara default) di Pengaturan &amp; Tentang. Jika diaktifkan kembali, jendela akan tampil otomatis mulai pembaruan berikutnya.</string>
+    <string name="whats_new_1_1_15_item_3">Lihat riwayat pembaruan secara offline kapan saja: ditambahkan tombol \"Lihat catatan pembaruan\" di Pengaturan &amp; Tentang yang dapat dibuka secara manual kapan pun, tanpa terpengaruh status sakelar otomatis.</string>
+    <string name="whats_new_1_1_14_item_1">Mendukung 17 bahasa antarmuka beserta opsi \"Default Sistem\".</string>
+    <string name="whats_new_1_1_14_item_2">Pemilih bahasa di Pengaturan dibuat ringkas dan hanya menampilkan daftar lengkap saat diketuk.</string>
+    <string name="whats_new_1_1_14_item_3">Notifikasi, bilah kontrol media, serta pesan operasi dan pembaruan kini ditampilkan dari sumber daya multibahasa.</string>
+    <string name="whats_new_1_1_14_item_4">Penyesuaian arah jarak tata letak untuk mendukung tampilan kanan-ke-kiri (RTL) dalam bahasa Arab.</string>
 </resources>

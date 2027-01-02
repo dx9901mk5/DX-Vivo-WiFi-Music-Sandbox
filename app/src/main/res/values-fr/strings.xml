@@ -169,4 +169,21 @@
     <string name="about_version_line">Version : v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">Certificat fixe SHA-256 : %1$s...</string>
     <string name="btn_open_github">Ouvrir GitHub</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">Afficher les nouveautés après une mise à jour</string>
+    <string name="pref_view_whats_new">Voir les nouveautés</string>
+    <string name="whats_new_title">Nouveautés</string>
+    <string name="whats_new_version_header">Modifications de la v%1$s</string>
+    <string name="whats_new_history_collapsed">Version précédente v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">Version précédente v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">Ne plus afficher lors des prochaines mises à jour</string>
+    <string name="whats_new_btn_close">Fermer</string>
+    <string name="whats_new_1_1_15_item_1">Affichage automatique des nouveautés après une mise à jour : les notes de version s\'ouvrent automatiquement au premier lancement après une mise à jour, avec une case pour ne plus les afficher. La fenêtre ne réapparaît plus pour la même version après fermeture ou appui sur Retour.</string>
+    <string name="whats_new_1_1_15_item_2">Contrôle dans les paramètres : ajout de l\'interrupteur « Afficher les nouveautés après une mise à jour » (activé par défaut) dans Paramètres et À propos. S\'il est réactivé, l\'affichage automatique reprendra à partir de la mise à jour suivante.</string>
+    <string name="whats_new_1_1_15_item_3">Consultation hors ligne à tout moment : ajout du bouton « Voir les nouveautés » dans Paramètres et À propos pour consulter l\'historique manuellement, quel que soit le réglage d\'affichage automatique.</string>
+    <string name="whats_new_1_1_14_item_1">Prise en charge de 17 langues d\'interface et de l\'option « Suivre le système ».</string>
+    <string name="whats_new_1_1_14_item_2">Sélecteur de langue compact dans les paramètres, affichant la liste complète uniquement au toucher.</string>
+    <string name="whats_new_1_1_14_item_3">Notifications, commandes multimédias et messages d\'état ou de mise à jour désormais fournis par les ressources multilingues.</string>
+    <string name="whats_new_1_1_14_item_4">Ajustement des marges pour prendre en charge l\'affichage de droite à gauche (RTL) en arabe.</string>
 </resources>

@@ -169,4 +169,21 @@
     <string name="about_version_line">Version: v%1$s (%2$d)</string>
     <string name="about_cert_sha256_line">Festes Zertifikat SHA-256: %1$s...</string>
     <string name="btn_open_github">GitHub öffnen</string>
+
+    <!-- What's New -->
+    <string name="pref_whats_new_auto_show">Neuerungen nach Updates anzeigen</string>
+    <string name="pref_view_whats_new">Neuerungen ansehen</string>
+    <string name="whats_new_title">Neuerungen</string>
+    <string name="whats_new_version_header">Änderungen in v%1$s</string>
+    <string name="whats_new_history_collapsed">Vorherige Version v%1$s  ▸</string>
+    <string name="whats_new_history_expanded">Vorherige Version v%1$s  ▾</string>
+    <string name="whats_new_dont_show_again">Bei zukünftigen Updates nicht mehr anzeigen</string>
+    <string name="whats_new_btn_close">Schließen</string>
+    <string name="whats_new_1_1_15_item_1">Neuerungen nach Updates automatisch anzeigen: Beim ersten Start nach einem Update werden die Versionshinweise automatisch angezeigt, inklusive Option zum Ausblenden bei künftigen Updates. Nach dem Schließen oder Drücken der Zurück-Taste erscheint das Fenster für dieselbe Version nicht erneut.</string>
+    <string name="whats_new_1_1_15_item_2">Automatische Anzeige in den Einstellungen steuern: Unter „Einstellungen &amp; Info“ wurde der Schalter „Neuerungen nach Updates anzeigen“ (standardmäßig aktiv) hinzugefügt. Nach erneutem Aktivieren wird das Fenster ab dem nächsten Update wieder angezeigt.</string>
+    <string name="whats_new_1_1_15_item_3">Versionsverlauf jederzeit offline ansehen: Unter „Einstellungen &amp; Info“ gibt es nun die Schaltfläche „Neuerungen ansehen“, die unabhängig von der automatischen Anzeige jederzeit geöffnet werden kann.</string>
+    <string name="whats_new_1_1_14_item_1">Unterstützung für 17 Oberflächensprachen sowie die Option „Systemstandard“ hinzugefügt.</string>
+    <string name="whats_new_1_1_14_item_2">Einstellungsdialog auf eine eingeklappte Sprachauswahl umgestellt, die erst beim Antippen die vollständige Liste öffnet.</string>
+    <string name="whats_new_1_1_14_item_3">Benachrichtigungen, Mediensteuerung und Status-/Update-Hinweise vollständig über mehrsprachige Ressourcen bereitgestellt.</string>
+    <string name="whats_new_1_1_14_item_4">Abstände auf richtungsabhängige Attribute umgestellt, um Rechts-nach-links-Layout (RTL) für Arabisch zu unterstützen.</string>
 </resources>
